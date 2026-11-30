@@ -200,8 +200,7 @@ One-time setup for web push:
    off), or Supabase → Edge Functions → *Deploy a new function* → `send-reminders`, paste
    `supabase/functions/send-reminders/index.ts` and switch **Verify JWT** off. The check has to be off
    because the project's publishable key isn't a JWT; the function checks the job's token instead.
-   Then Edge Functions → **Secrets**: paste the three lines from step 1 (the first *Name* box takes a
-   whole `.env` block).
+   Then Edge Functions → **Secrets**: add the three from step 1.
 4. **Schedule**: in the SQL Editor, run this with your project URL and the `PUSH_JOB_TOKEN` filled in
    (the function's second argument is the job's token, sent as `Authorization: Bearer …`):
 
