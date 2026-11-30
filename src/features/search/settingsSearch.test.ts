@@ -23,6 +23,7 @@ describe('settings search', () => {
     expect(top('put a picture behind everything')[0]).toBe('background-photo')
     expect(top('turn off the chime when I stretch')[0]).toBe('extra-stretchSounds')
     expect(top('mute the stretching sounds')[0]).toBe('extra-stretchSounds')
+    expect(top('turn off the chime when rest is over')[0]).toBe('extra-stretchSounds')
   })
 
   it('finds both weekly things that pop up on Home', () => {
