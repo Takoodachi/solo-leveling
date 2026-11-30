@@ -63,8 +63,8 @@ export interface ReminderFacts {
 
 /**
  * Home, ticking that day's creatine or magnesium as it opens (useSupplementLink): what a tap on
- * that reminder opens in the Android app. A query and not a #hash, which the app drops from a
- * notification's link.
+ * that reminder opens, in the Android app and by web push. A query and not a #hash, which the
+ * Android app drops from a notification's link.
  */
 export const tickLink = (kind: 'creatine' | 'magnesium', day: string) => `/home?log=${kind}&day=${day}`
 

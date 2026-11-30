@@ -7,8 +7,8 @@ import { isSupplement, tickCheckin, toggleCheckin } from './useCheckins'
 
 /**
  * Mounted on Home. /home?log=creatine&day=YYYY-MM-DD (or log=magnesium), what a tap on that
- * reminder opens in the Android app (`tickLink` in reminders.ts; November 2026, at the owner's
- * request: the tap that opens the app does the ticking too), ticks that day, today without one,
+ * reminder opens in the Android app and by web push (`tickLink` in reminders.ts; November 2026, at
+ * the owner's request: the tap that opens the app does the ticking too), ticks that day, today without one,
  * and lands on the card. Tick only, like the reminder's own button, with an Undo in case the tap
  * was a slip.
  */

@@ -25,7 +25,7 @@ function idOf(key: string): number {
   return ID_FROM + (hash % (ID_TO - ID_FROM))
 }
 
-const fingerprint = (plan: PlannedReminder[]) => plan.map(p => `${p.key}@${p.at}:${p.title}`).join('|')
+const fingerprint = (plan: PlannedReminder[]) => plan.map(p => `${p.key}@${p.at}:${p.title}:${p.body}:${p.url}`).join('|')
 
 /**
  * Reminders whose notification can log the thing itself (a button that works with the app closed).
@@ -33,7 +33,7 @@ const fingerprint = (plan: PlannedReminder[]) => plan.map(p => `${p.key}@${p.at}
  */
 const isQuickLog = (p: PlannedReminder, build: number) => p.kind === 'creatine' || p.kind === 'water' || (p.kind === 'magnesium' && build >= 10)
 
-/** In the app a tap on the creatine or magnesium reminder itself ticks it too, as it opens Home; a web push keeps the plain link. */
+/** A tap on the creatine or magnesium reminder ticks it too, as it opens Home: in the app, and by web push (no buttons on an iPhone). */
 const appUrl = (p: PlannedReminder) => (p.kind === 'creatine' || p.kind === 'magnesium' ? tickLink(p.kind, p.key.slice(-10)) : p.url)
 
 function quickLogItem(p: PlannedReminder): QuickLogReminder {
@@ -79,7 +79,7 @@ async function toQueue(plan: PlannedReminder[], userId: string | null): Promise<
   if (localStorage.getItem(QUEUE_PLAN_KEY) === print) return
 
   const queue = supabase.from('push_queue')
-  const rows = plan.map(p => ({ key: p.key, fireAt: p.at, title: p.title, body: p.body, url: p.url }))
+  const rows = plan.map(p => ({ key: p.key, fireAt: p.at, title: p.title, body: p.body, url: appUrl(p) }))
   const { error } = rows.length ? await queue.upsert(rows, { onConflict: 'user_id,key' }) : { error: null }
   if (error) {
     // PGRST205 / 42P01: the table doesn't exist yet
