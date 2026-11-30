@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Bell, ChevronRight, ClipboardList, Cloud, DatabaseBackup, Dumbbell, Footprints, LayoutGrid, Palette, PanelBottom, Scale, Smartphone, ToggleRight, Trophy } from 'lucide-react'
+import { Bell, ChevronRight, ClipboardList, Cloud, DatabaseBackup, Dumbbell, Footprints, HeartPulse, LayoutGrid, Palette, PanelBottom, Scale, Smartphone, ToggleRight, Trophy } from 'lucide-react'
 import UnitsCard from '@/features/settings/components/UnitsCard'
 import { unitsOf } from '@/features/settings/units'
 import PageHeader from '@/components/PageHeader'
@@ -30,9 +30,10 @@ import { HOME_WIDGETS, homeWidgetsFrom } from '@/features/dashboard/homeWidgets'
 import ShareCard from '@/features/leaderboard/components/ShareCard'
 import { isSharing } from '@/features/leaderboard/api'
 import HealthStepsCard from '@/features/health/components/HealthStepsCard'
+import AppleHealthCard from '@/features/shortcuts/components/AppleHealthCard'
 import RemindersCard from '@/features/reminders/components/RemindersCard'
 import { REMINDERS, reminderPrefs } from '@/features/reminders/reminders'
-import { isAndroidApp } from '@/lib/native'
+import { isAndroidApp, isApple } from '@/lib/native'
 import { isSupabaseConfigured } from '@/lib/supabase'
 
 const APP_VERSION = '0.6.0'
@@ -71,6 +72,11 @@ export default function SettingsPage() {
           {signedIn && (
             <SettingsSection id="sharing" title="Leaderboard" summary={isSharing(settings) ? 'Sharing with friends' : 'Not sharing'} Icon={Trophy}>
               <ShareCard />
+            </SettingsSection>
+          )}
+          {signedIn && isApple() && (
+            <SettingsSection id="apple-health" title="Apple Health" summary="Steps, water and supplements from Shortcuts" Icon={HeartPulse}>
+              <AppleHealthCard />
             </SettingsSection>
           )}
           {isAndroidApp() && (

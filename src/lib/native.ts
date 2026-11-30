@@ -16,6 +16,11 @@ export function isAndroidApp(): boolean {
   return bridge()?.getPlatform?.() === 'android'
 }
 
+/** An iPhone or iPad (an iPad asks for the desktop site, so it reads as a Mac with a touch screen). */
+export function isApple(): boolean {
+  return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+}
+
 /** Whether this APK's own plugin has a method: ones added since it was built are missing. */
 export function soloHas(method: string): boolean {
   return bridge()?.PluginHeaders?.find(p => p.name === 'Solo')?.methods.some(m => m.name === method) ?? false

@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { toast } from 'sonner'
-import { isAndroidApp, openAndroidApp, soloHas } from '@/lib/native'
+import { isAndroidApp, isApple, openAndroidApp, soloHas } from '@/lib/native'
 
 /**
  * The workout screen's music button (November 2026): one tap to the user's own music app, to change
@@ -32,8 +32,6 @@ export const MUSIC_APPS: MusicApp[] = [
   { id: 'samsung-music', name: 'Samsung Music', android: 'com.sec.android.app.music' },
   { id: 'default', name: 'My phone’s music player', android: '' },
 ]
-
-const isApple = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
 
 /** The apps that can be opened from here: by package (or web address) in the Android app, by app link on an iPhone, as a web player elsewhere. */
 export function musicAppsHere(): MusicApp[] {

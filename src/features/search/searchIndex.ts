@@ -1,13 +1,13 @@
 import {
   Award, Bell, ClipboardList, BicepsFlexed, CalendarCheck, CalendarDays, ChartColumn, CirclePause, ChartLine, ChartPie, Cloud, Dumbbell, Eye,
-  Footprints, GlassWater, Goal, History, House, LayoutGrid, Lightbulb, ListPlus, Medal, Music2, PanelBottom, Palette, PersonStanding,
+  Footprints, GlassWater, Goal, HeartPulse, History, House, LayoutGrid, Lightbulb, ListPlus, Medal, Music2, PanelBottom, Palette, PersonStanding,
   Play, Radar, Ruler, Scale, Settings, Smartphone, Target, Timer, ToggleRight, TrendingUp, Trophy, UserRound, UtensilsCrossed, Zap,
   type LucideIcon,
 } from 'lucide-react'
 import { ACHIEVEMENT_DEFS } from '@/features/gamification/achievements'
 import { THEMES } from '@/features/settings/themes'
 import { EXTRAS } from '@/features/settings/extras'
-import { isAndroidApp } from '@/lib/native'
+import { isAndroidApp, isApple } from '@/lib/native'
 import type { Exercise } from '@/types'
 
 /** Things a result can do besides opening a page (they open sheets on Home). */
@@ -43,6 +43,7 @@ export const SETTING_ENTRIES: Entry[] = [
   { id: 'account', title: 'Account & sync', subtitle: 'Settings', keywords: 'sign in sign out log in login logout email password cloud sync devices', Icon: Cloud, to: '/settings#account', only: 'account' },
   { id: 'sharing', title: 'Leaderboard sharing', subtitle: 'Settings › Leaderboard', keywords: 'privacy private share sharing visible hide friends public', Icon: Eye, to: '/settings#sharing', only: 'signedIn' },
   { id: 'share-routines', title: 'Show my routines', subtitle: 'Settings › Leaderboard', keywords: 'routines plan share friends copy privacy private visible', Icon: Eye, to: '/settings#sharing', only: 'signedIn' },
+  ...(isApple() ? [{ id: 'apple-health', title: 'Apple Health steps', subtitle: 'Settings › Apple Health', keywords: 'steps apple health shortcuts shortcut automation siri watch iphone ipad import send sync walking water creatine magnesium log key', Icon: HeartPulse, to: '/settings#apple-health', only: 'signedIn' as const }] : []),
   ...(isAndroidApp() ? [{ id: 'health-steps', title: 'Samsung Health steps', subtitle: 'Settings › Steps', keywords: 'steps health connect samsung watch sync background import walking heart rate', Icon: Footprints, to: '/settings#steps' }] : []),
   { id: 'reminders', title: 'Reminders', subtitle: 'Settings', keywords: 'notifications notify push alert alarm remind nudge workout stretch stretching creatine magnesium glycinate supplement food weigh weight water recap time', Icon: Bell, to: '/settings#reminders' },
   { id: 'weight-unit', title: 'Weight in kg or lb', subtitle: 'Settings › Units', keywords: 'units unit kg kgs kilograms kilos lb lbs pounds metric imperial weight weights bodyweight lifting lifted heavy', Icon: Scale, to: '/settings#units--weight' },

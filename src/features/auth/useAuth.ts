@@ -5,6 +5,7 @@ import { useAuthStore } from './authStore'
 import { LOCAL_OWNER_KEY } from './useAuthInit'
 import { unsubscribePush } from '@/features/reminders/push'
 import { clearPhoneReminders } from '@/features/reminders/deliver'
+import { forgetKey } from '@/features/shortcuts/shortcutKey'
 
 type Result = { error: string | null }
 
@@ -62,7 +63,10 @@ async function signOut(): Promise<void> {
   syncService.setUser(null)
   await supabase.auth.signOut({ scope: 'local' })
   await wipeLocalData()
-  if (userId) clearSyncCursors(userId)
+  if (userId) {
+    clearSyncCursors(userId)
+    forgetKey(userId) // the Shortcut key (Settings → Apple Health) goes with the account's data
+  }
   localStorage.removeItem(LOCAL_OWNER_KEY)
 }
 
