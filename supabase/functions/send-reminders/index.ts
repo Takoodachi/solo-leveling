@@ -3,8 +3,11 @@
 // pg_cron). It has no database access and keeps nothing: it signs each message with the VAPID
 // key and passes it to the browser's push service.
 //
-// Deploy:  supabase functions deploy send-reminders   (or paste it in Dashboard → Edge Functions)
+// Deploy:  supabase functions deploy send-reminders --no-verify-jwt   (or paste it in Dashboard →
+//          Edge Functions and switch "Verify JWT" off): the project's publishable key isn't a JWT,
+//          so the job's token below is what keeps everyone else out.
 // Secrets: VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY (node scripts/generate-vapid.mjs prints a pair)
+//          PUSH_JOB_TOKEN: a random token, the same one the cron job passes (README)
 //          VAPID_SUBJECT (optional): a https:// or mailto: contact the push services may use
 //
 // Free tier: one invocation per minute at most, and only when a reminder is due.
@@ -28,6 +31,7 @@ interface Message {
 
 const publicKey = Deno.env.get('VAPID_PUBLIC_KEY')
 const privateKey = Deno.env.get('VAPID_PRIVATE_KEY')
+const jobToken = Deno.env.get('PUSH_JOB_TOKEN')
 const subject = Deno.env.get('VAPID_SUBJECT') ?? 'https://solo-leveling.takoodachi.workers.dev'
 
 const json = (body: unknown, status = 200) =>
@@ -35,7 +39,9 @@ const json = (body: unknown, status = 200) =>
 
 Deno.serve(async req => {
   if (req.method !== 'POST') return json({ error: 'POST only' }, 405)
-  if (!publicKey || !privateKey) return json({ error: 'VAPID keys are not set' }, 500)
+  if (!publicKey || !privateKey || !jobToken) return json({ error: 'Secrets are not set' }, 500)
+  // Its URL is public and it signs whatever it's handed, so only the push job may use it
+  if (req.headers.get('Authorization') !== `Bearer ${jobToken}`) return json({ error: 'Unauthorized' }, 401)
 
   let messages: Message[]
   try {

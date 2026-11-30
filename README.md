@@ -43,7 +43,7 @@ Workers & Pages → Create → *Import a repository* → this repo. Settings:
 | Build command | `npm run build` |
 | Deploy command | `npx wrangler deploy` |
 | Non-production branch deploy command | `npx wrangler versions upload` |
-| **Build** variables (Settings → Build → Variables and secrets) | `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` (optional: `VITE_VAPID_PUBLIC_KEY`, see *Reminder notifications*) |
+| **Build** variables (Settings → Build → Variables and secrets) | `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` (the web push key is in `.env.production`, see *Reminder notifications*) |
 
 - `wrangler.jsonc` serves `dist/` as static assets, with `not_found_handling: "single-page-application"` so
   deep links like `/workouts/active` load the app. Don't add a `_redirects` file: Cloudflare rejects
@@ -183,32 +183,38 @@ Wearable → Watch settings → Notifications can leave Solo Leveling out for th
 
 ## Reminder notifications
 
-Settings → Reminders picks what to be reminded of (workout, creatine, food, weigh-in, water, weekly
-recap) and when. Those choices sync with the account. Showing them is per device:
+Settings → Reminders picks what to be reminded of (workout, stretching, creatine, magnesium, food,
+weigh-in, water, weekly recap) and when. Those choices sync with the account. Showing them is per device:
 
 - **Android app**: works as soon as notifications are switched on there. Nothing to set up.
-- **iPhone home-screen app, browsers**: web push, which needs the one-time setup below. Until it's
-  done, those devices just say reminders aren't available. Everything is on Supabase's free tier.
+- **iPhone home-screen app, browsers**: web push, set up once (done on 2026-11-30, steps below in case
+  it's ever needed again). Everything is on Supabase's free tier.
 
 One-time setup for web push:
 
-1. **Keys**: run `node scripts/generate-vapid.mjs`. It prints a public and a private key.
+1. **Secrets**: `node scripts/generate-vapid.mjs > push-secrets.env` (outside the repo). It writes a key
+   pair and a random token: `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `PUSH_JOB_TOKEN`.
 2. **Database**: run `supabase/migrations/20260930000000_reminders_push.sql` in the SQL Editor
    (do this before deploying, like every migration).
-3. **Function**: Supabase → Edge Functions → *Deploy a new function* → name it `send-reminders`
-   and paste `supabase/functions/send-reminders/index.ts` (or `supabase functions deploy send-reminders`).
-   Under the function's **Secrets**, add `VAPID_PUBLIC_KEY` and `VAPID_PRIVATE_KEY` from step 1.
-4. **Schedule**: in the SQL Editor, run this with your project URL and publishable (anon) key filled in:
+3. **Function**: `supabase functions deploy send-reminders` (`supabase/config.toml` turns its JWT check
+   off), or Supabase → Edge Functions → *Deploy a new function* → `send-reminders`, paste
+   `supabase/functions/send-reminders/index.ts` and switch **Verify JWT** off. The check has to be off
+   because the project's publishable key isn't a JWT; the function checks the job's token instead.
+   Then Edge Functions → **Secrets**: paste the three lines from step 1 (the first *Name* box takes a
+   whole `.env` block).
+4. **Schedule**: in the SQL Editor, run this with your project URL and the `PUSH_JOB_TOKEN` filled in
+   (the function's second argument is the job's token, sent as `Authorization: Bearer …`):
 
    ```sql
    select cron.schedule('solo-reminders', '* * * * *',
-     $$select public.sl_send_due_pushes('https://YOUR-PROJECT.supabase.co/functions/v1/send-reminders', 'YOUR-ANON-KEY')$$);
+     $$select public.sl_send_due_pushes('https://YOUR-PROJECT.supabase.co/functions/v1/send-reminders', 'YOUR-PUSH-JOB-TOKEN')$$);
    select cron.schedule('solo-cron-cleanup', '17 3 * * *',
      $$delete from cron.job_run_details where end_time < now() - interval '3 days'$$);
    ```
 
    It checks the queue every minute and only calls the function when a reminder is due.
-5. **Site**: add the public key as a Cloudflare **build** variable `VITE_VAPID_PUBLIC_KEY`, then redeploy.
+5. **Site**: put the public key in `.env.production` as `VITE_VAPID_PUBLIC_KEY` and deploy. Then delete
+   `push-secrets.env`: the private key and the token now live only in Supabase.
 
 Each person then opens Settings → Reminders on their phone and switches notifications on. On an
 iPhone this only works in the installed home-screen app (iOS 16.4+), not in Safari.

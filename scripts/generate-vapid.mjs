@@ -1,11 +1,11 @@
-// Prints a new VAPID key pair for web push (reminder notifications). Run once: node scripts/generate-vapid.mjs
+// Prints new secrets for web push (reminder notifications). Run once: node scripts/generate-vapid.mjs > push-secrets.env
 //
-// - The PUBLIC key goes in the site's build variables as VITE_VAPID_PUBLIC_KEY (Cloudflare, and
-//   .env.local for local builds) and in the send-reminders function's secrets as VAPID_PUBLIC_KEY.
-// - The PRIVATE key goes only in the function's secrets as VAPID_PRIVATE_KEY. Don't commit it.
+// - All three lines go in the send-reminders function's secrets (Supabase → Edge Functions → Secrets).
+// - The PUBLIC key also goes in .env.production as VITE_VAPID_PUBLIC_KEY (committed: it's public).
+// - The PRIVATE key and the token go nowhere else, except the token into the cron job (README). Don't commit them.
 //
 // Changing the keys later signs every device out of push: each has to switch reminders on again.
-import { generateKeyPairSync } from 'crypto'
+import { generateKeyPairSync, randomBytes } from 'crypto'
 
 const { publicKey, privateKey } = generateKeyPairSync('ec', { namedCurve: 'prime256v1' })
 const pub = publicKey.export({ format: 'jwk' })
@@ -16,3 +16,5 @@ const point = Buffer.concat([Buffer.from([4]), Buffer.from(pub.x, 'base64url'), 
 
 console.log(`VAPID_PUBLIC_KEY=${point.toString('base64url')}`)
 console.log(`VAPID_PRIVATE_KEY=${priv.d}`)
+// The cron job sends it and the function checks it: the function runs without Supabase's JWT check
+console.log(`PUSH_JOB_TOKEN=${randomBytes(32).toString('base64url')}`)

@@ -1,4 +1,5 @@
 project_id = "solo-leveling"
 
+# Off: the cron job calls it with its own token (PUSH_JOB_TOKEN), not a JWT, and the function checks it
 [functions.send-reminders]
-verify_jwt = true
+verify_jwt = false
