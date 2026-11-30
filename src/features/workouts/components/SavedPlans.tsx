@@ -1,0 +1,68 @@
+import { useState } from 'react'
+import { Ellipsis, Plus } from 'lucide-react'
+import { toast } from 'sonner'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
+import type { Routine, WeekPlan } from '@/types'
+import { WEEKDAY_SHORT, WEEK_ORDER } from '../categories'
+import { choosePlan, daysOf } from '../plans'
+import PlanNameDialog from './PlanNameDialog'
+
+interface Props {
+  plans: WeekPlan[]
+  routines: Routine[]
+}
+
+/**
+ * The saved weekly plans on the Plan page (the owner's pick of three drawn layouts): a card each,
+ * with its training days as dots, "In use" on the one the schedule holds and Use on the others.
+ */
+export default function SavedPlans({ plans, routines }: Props) {
+  const [editing, setEditing] = useState<WeekPlan | null>()
+  const inUse = plans.find(p => p.active)
+
+  async function use(plan: WeekPlan) {
+    await choosePlan(plan.id)
+    toast(`Now using “${plan.name}”`)
+  }
+
+  return (
+    <section id="plans" className="flex flex-col gap-3">
+      <h2 className="text-lg font-semibold">Your plans</h2>
+      {plans.map(p => {
+        const days = daysOf(p, routines)
+        const name = (id: string | null) => routines.find(r => r.uuid === id)?.name ?? 'rest'
+        return (
+          <div key={p.id} className={cn('rounded-3xl bg-card p-4', p.active && 'ring-2 ring-primary')}>
+            <div className="flex items-center gap-2">
+              <p className="min-w-0 flex-1 truncate font-semibold">{p.name}</p>
+              {p.active
+                ? <Badge variant="tag">In use</Badge>
+                : <Button className="h-10 px-4" onClick={() => void use(p)} aria-label={`Use ${p.name}`}>Use</Button>}
+              <button type="button" onClick={() => setEditing(p)} aria-label={`Edit ${p.name}`} className="-mr-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-accent">
+                <Ellipsis size={18} />
+              </button>
+            </div>
+            <p className="sr-only">{WEEK_ORDER.map(d => `${WEEKDAY_SHORT[d]} ${name(days[d])}`).join(', ')}</p>
+            <div aria-hidden="true" className="mt-2 flex gap-1.5">
+              {WEEK_ORDER.map(d => (
+                <span key={d} className="flex w-7 flex-col items-center gap-1 text-xs text-muted-foreground">
+                  {WEEKDAY_SHORT[d][0]}
+                  <span className={cn('size-1.5 rounded-full', days[d] ? 'bg-primary' : 'bg-foreground/15')} />
+                </span>
+              ))}
+            </div>
+          </div>
+        )
+      })}
+      <button type="button" onClick={() => setEditing(null)} className="flex items-center justify-center gap-2 rounded-3xl bg-card p-4 font-semibold text-primary">
+        <Plus size={18} /> {plans.length === 0 ? 'Save this week as a plan' : 'New plan'}
+      </button>
+      {plans.length === 0 && (
+        <p className="-mt-1 px-1 text-xs text-muted-foreground">Save a few weeks (a split, a lighter week) and switch between them: Home, reminders and the quest follow the plan in use.</p>
+      )}
+      <PlanNameDialog plan={editing} inUse={inUse} fallbackName={plans.length === 0 ? 'My plan' : `Plan ${plans.length + 1}`} onClose={() => setEditing(undefined)} />
+    </section>
+  )
+}

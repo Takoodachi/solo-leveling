@@ -40,18 +40,21 @@ export async function copyTemplate(tpl: RoutineTemplate, scheduleDays: number[] 
   return uuid
 }
 
+/**
+ * Give each weekday in `days` its routine (one routine a day), or rest with null; other days stay
+ * as they are. Run it inside a transaction that has `routines`; the caller requests the sync.
+ */
+export async function assignDays(days: Map<number, string | null>, now = Date.now()): Promise<void> {
+  const all = await db.routines.toArray()
+  for (const r of all) {
+    if (![...days].some(([d, uuid]) => r.scheduleDays.includes(d) !== (uuid === r.uuid))) continue
+    const scheduleDays = [0, 1, 2, 3, 4, 5, 6].filter(d => (days.has(d) ? days.get(d) === r.uuid : r.scheduleDays.includes(d)))
+    await db.routines.put({ ...r, scheduleDays, updatedAt: now, syncPending: true })
+  }
+}
+
 /** Assign a routine to a weekday (one routine per day), or clear the day with null. */
 export async function setDayRoutine(day: number, routineUuid: string | null): Promise<void> {
-  const now = Date.now()
-  await db.transaction('rw', db.routines, async () => {
-    const all = await db.routines.toArray()
-    for (const r of all) {
-      const has = r.scheduleDays.includes(day)
-      const want = r.uuid === routineUuid
-      if (has === want) continue
-      const scheduleDays = want ? [...r.scheduleDays, day].sort((a, b) => a - b) : r.scheduleDays.filter(d => d !== day)
-      await db.routines.put({ ...r, scheduleDays, updatedAt: now, syncPending: true })
-    }
-  })
+  await db.transaction('rw', db.routines, () => assignDays(new Map([[day, routineUuid]])))
   requestSync()
 }
