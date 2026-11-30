@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { buzz } from '@/lib/haptics'
+import { chime, unlockSound } from '@/lib/sound'
 import { nativeNotifyState, replaceScheduled, requestNativeNotify } from '@/lib/localNotifications'
 
 const STORAGE_KEY = 'solo:restTimer'
@@ -54,8 +55,17 @@ function scheduleOnPhone(endAt: number | null): void {
   void replaceScheduled(REST_ALARM_ID, REST_ALARM_ID + 1, endAt == null ? [] : [alarm]).catch(() => {})
 }
 
-function alertRestDone(): void {
-  buzz([200, 100, 200]) // Android; iPhones can't vibrate from a timer
+/** Where a rest's end chimes: wherever no buzz can be felt (an iPhone, an iPad, a computer). Android buzzes. */
+export const restChimes = (userAgent = navigator.userAgent): boolean => !/Android/i.test(userAgent)
+
+// A timer the phone held back while the app was away fires on its return: by then the screen says it
+const LATE_MS = 3000
+
+/** The rest that ended at `endAt` is over: a buzz on Android, a chime where there's none (Settings → Extras → Sounds). */
+export function alertRestDone(endAt: number, now = Date.now()): void {
+  if (now - endAt > LATE_MS) return
+  buzz([200, 100, 200])
+  if (restChimes()) chime()
 }
 
 /** Must be called from a tap (iOS only shows the prompt in response to a user gesture). */
@@ -67,6 +77,7 @@ export function requestNotificationPermission(): void {
 }
 
 function save(next: Persisted | null): void {
+  if (next && restChimes()) unlockSound() // inside the tap that starts or stretches it, so its end can be heard
   persist(next)
   scheduleInServiceWorker(next?.endAt ?? null)
   scheduleOnPhone(next?.endAt ?? null)
@@ -109,7 +120,7 @@ export function useRestTimer() {
       if (document.visibilityState === 'visible') scheduleOnPhone(null)
     }, Math.max(0, left - 800))
     const t = setTimeout(() => {
-      alertRestDone()
+      alertRestDone(timer.endAt)
       persist(null)
       setTimer(null)
     }, left)
