@@ -1,11 +1,14 @@
 import { useState } from 'react'
-import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { toast } from 'sonner'
 import FullScreen from '@/components/FullScreen'
 import PageHeader from '@/components/PageHeader'
 import RoutineForm, { type RoutineDraft } from '@/features/workouts/components/RoutineForm'
 import { useRoutineOrTemplate, saveRoutine, deleteRoutine } from '@/features/workouts/hooks/useRoutines'
 import { forgetUnsaved } from '@/hooks/useUnsavedChanges'
+
+/** Where this screen sits in the app's history (React Router keeps it in history.state). */
+const historyIndex = () => (window.history.state as { idx?: number } | null)?.idx ?? 0
 
 function blankRoutine(uuid: string): RoutineDraft {
   return { uuid, name: '', category: 'strength', level: 'intermediate', exercises: [], scheduleDays: [] }
@@ -16,6 +19,9 @@ export default function RoutineEditPage() {
   const navigate = useNavigate()
   const [params] = useSearchParams()
   const existing = useRoutineOrTemplate(id)
+  // Opened from the routine's own page: Save goes back to that page and Delete back past it, so
+  // Back from there isn't the same page again, or a routine that's gone
+  const fromPage = (useLocation().state as { fromRoutine?: boolean } | null)?.fromRoutine === true
   // Stable id for a new routine (or a copy) across re-renders.
   const [newId] = useState(() => crypto.randomUUID())
 
@@ -33,7 +39,8 @@ export default function RoutineEditPage() {
     await saveRoutine(r)
     forgetUnsaved('routine')
     toast.success(isNew ? 'Routine created' : 'Routine saved')
-    navigate(`/workouts/routine/${r.uuid}`, { replace: true })
+    if (fromPage && !isNew) navigate(-1)
+    else navigate(`/workouts/routine/${r.uuid}`, { replace: true })
   }
 
   async function handleDelete() {
@@ -41,7 +48,8 @@ export default function RoutineEditPage() {
     await deleteRoutine(initial.uuid)
     forgetUnsaved('routine')
     toast.success('Routine deleted')
-    navigate('/workouts', { replace: true })
+    if (fromPage && historyIndex() >= 2) navigate(-2)
+    else navigate('/workouts', { replace: true })
   }
 
   return (

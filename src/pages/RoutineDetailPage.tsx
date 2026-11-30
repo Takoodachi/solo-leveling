@@ -80,7 +80,7 @@ export default function RoutineDetailPage() {
                 <Link to={`/workouts/routine/${routine.uuid}/edit?copy=1`} className="flex h-11 w-11 items-center justify-center rounded-full bg-background/40 backdrop-blur" aria-label="Make a copy">
                   <Copy size={18} />
                 </Link>
-                <Link to={`/workouts/routine/${routine.uuid}/edit`} className="flex h-11 w-11 items-center justify-center rounded-full bg-background/40 backdrop-blur" aria-label="Edit routine">
+                <Link to={`/workouts/routine/${routine.uuid}/edit`} state={{ fromRoutine: true }} className="flex h-11 w-11 items-center justify-center rounded-full bg-background/40 backdrop-blur" aria-label="Edit routine">
                   <Pencil size={18} />
                 </Link>
               </div>
