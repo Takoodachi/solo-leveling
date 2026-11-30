@@ -175,6 +175,7 @@ export interface Settings {
   achievementGoals?: string[] // achievement keys picked as goals (features/gamification/goals.ts)
   health?: HealthPrefs // the Android app's Samsung Health link, so a fresh install asks for background access again by itself
   extras?: Extras // what the app does by itself, each switchable (Settings → Extras; unset = all on)
+  weekPlans?: WeekPlan[] // saved weekly plans, at most one in use (features/workouts/plans.ts)
   updatedAt?: number
   syncPending?: boolean
 }
@@ -248,6 +249,18 @@ export interface Routine {
   image?: string
   updatedAt: number
   syncPending?: boolean
+}
+
+/**
+ * A saved week: a routine (or rest) for each weekday. The plan in use is the routines' own
+ * `scheduleDays`, which everything else reads; its `days` are only brought up to date when
+ * another plan is put in use (features/workouts/plans.ts).
+ */
+export interface WeekPlan {
+  id: string
+  name: string
+  days: (string | null)[] // 7 routine uuids or null for rest, Sunday first (index = getDay())
+  active?: boolean
 }
 
 export interface Workout {

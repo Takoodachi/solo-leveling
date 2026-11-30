@@ -26,6 +26,12 @@ describe('settings search', () => {
     expect(top('turn off the chime when rest is over')[0]).toBe('extra-stretchSounds')
   })
 
+  it('finds the saved weekly plans', () => {
+    expect(top('switch to my other plan')[0]).toBe('saved-plans')
+    expect(top('save my PPL split')[0]).toBe('saved-plans')
+    expect(top('weekly plan')).toContain('plan')
+  })
+
   it('finds both weekly things that pop up on Home', () => {
     const ids = top('I don’t want the weekly popup on monday')
     expect(ids.slice(0, 2).sort()).toEqual(['extra-checkIn', 'extra-recapBanner'])

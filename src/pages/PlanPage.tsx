@@ -14,6 +14,7 @@ import { CATEGORY_META, WEEKDAY_SHORT, WEEK_ORDER } from '@/features/workouts/ca
 import RoutineArt from '@/features/workouts/components/RoutineArt'
 import DayRoutineSheet from '@/features/workouts/components/DayRoutineSheet'
 import PauseTraining from '@/features/workouts/components/PauseTraining'
+import SavedPlans from '@/features/workouts/components/SavedPlans'
 import { usePausedUntil } from '@/features/workouts/pause'
 import { useNow } from '@/hooks/useNow'
 import { toDateStr } from '@/lib/date'
@@ -37,6 +38,8 @@ export default function PlanPage() {
   const weeklyMinutes = trainingDays.reduce<number>((sum, d) => sum + minutesFor(byDay.get(d)!), 0)
   const goal = settings?.weeklyWorkoutGoal ?? Math.max(trainingDays.length, 3)
   const workoutReminder = reminderPrefs(settings).workout
+  const plans = settings?.weekPlans ?? []
+  const inUse = plans.find(p => p.active)
 
   return (
     <FullScreen className="flex flex-col gap-6">
@@ -54,7 +57,7 @@ export default function PlanPage() {
         <RoutineArt category="core" />
         <div className="relative flex flex-col gap-3">
           <Badge variant="tag" className="w-fit gap-1.5"><CalendarDays size={13} /> Weekly</Badge>
-          <h2 className="mt-4 text-lg font-semibold">My personal plan</h2>
+          <h2 className="mt-4 text-lg font-semibold">{inUse?.name ?? 'My personal plan'}</h2>
           <p className="text-sm text-foreground/85">{trainingDays.length} sessions · ~{weeklyMinutes} min per week</p>
         </div>
       </div>
@@ -63,8 +66,12 @@ export default function PlanPage() {
         {pausedTill !== undefined && <PauseTraining today={today} until={pausedTill} />}
       </section>
 
+      {settings && <SavedPlans plans={plans} routines={routines} />}
+
       <section id="schedule" className="flex flex-col gap-3">
-        <h2 className="text-lg font-semibold">Schedule</h2>
+        <h2 className="text-lg font-semibold">
+          Schedule{inUse && <span className="font-normal text-muted-foreground"> · {inUse.name}</span>}
+        </h2>
         <div className="overflow-hidden rounded-3xl bg-card">
           {WEEK_ORDER.map(d => {
             const r = byDay.get(d)

@@ -13,11 +13,13 @@ import { Button } from '@/components/ui/button'
 import type { RoutineCategory } from '@/types'
 import { ROUTINE_TEMPLATES } from '@/data/routineTemplates'
 import { useRoutines } from '@/features/workouts/hooks/useRoutines'
-import { useRoutineMinutes } from '@/features/workouts/hooks/useExercises'
+import { useExerciseMap, useRoutineMinutes } from '@/features/workouts/hooks/useExercises'
 import { useWorkoutList } from '@/features/workouts/hooks/useWorkoutHistory'
-import { CATEGORIES, WEEKDAY_SHORT, WEEK_ORDER } from '@/features/workouts/categories'
+import { CATEGORIES, CATEGORY_META, WEEKDAY_SHORT, WEEK_ORDER } from '@/features/workouts/categories'
+import { matchScore } from '@/lib/search'
 import CategoryChips from '@/features/workouts/components/CategoryChips'
 import RoutineCard from '@/features/workouts/components/RoutineCard'
+import RoutineSearch from '@/features/workouts/components/RoutineSearch'
 import ResumeBanner from '@/features/workouts/components/ResumeBanner'
 import StartWorkoutSheet from '@/features/workouts/components/StartWorkoutSheet'
 import WorkoutHistoryRow from '@/features/workouts/components/WorkoutHistoryRow'
@@ -40,9 +42,18 @@ export default function WorkoutsPage() {
   // Templates wait behind a button; open, they stay open for Back from one
   const [browsing, setBrowsing] = useEntryState('workouts-templates', !!linked)
 
+  const [query, setQuery] = useEntryState('workouts-routine-search', '')
+  const exerciseOf = useExerciseMap()
+
   const byCategory = <T extends { category: RoutineCategory }>(list: T[]) =>
     category ? list.filter(r => r.category === category) : list
-  const myRoutines = byCategory(routines)
+  const q = query.trim()
+  // Found by name first, then by kind or by an exercise in them ("squat")
+  const myRoutines = !q ? byCategory(routines) : byCategory(routines)
+    .map(r => ({ r, score: matchScore(q, r.name, `${CATEGORY_META[r.category].label} ${r.exercises.map(e => exerciseOf.get(e.exerciseId)?.name).join(' ')}`) }))
+    .filter(x => x.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .map(x => x.r)
   const templates = byCategory(ROUTINE_TEMPLATES)
   const isTab = useIsNavTab('/workouts')
   const todayRoutine = routines.find(r => r.scheduleDays.includes(new Date().getDay()))
@@ -114,13 +125,14 @@ export default function WorkoutsPage() {
 
       {newcomer && templatesButton}
 
-      <section className="flex flex-col gap-3">
+      <section id="routines" className="flex flex-col gap-3">
         <SectionHeader actionLabel="+ New" to="/workouts/routine/new">My routines</SectionHeader>
+        {routines.length > 0 && <RoutineSearch query={query} onQuery={setQuery} />}
         {myRoutines.length === 0 ? (
           <p className="rounded-3xl bg-card p-5 text-sm text-muted-foreground">
             {routines.length === 0
               ? 'No routines yet. Build your own, or start from a template above.'
-              : 'No routines in this category.'}
+              : q ? `None of your routines${category ? ' in this category' : ''} match “${q}”.` : 'No routines in this category.'}
           </p>
         ) : (
           myRoutines.map(r => (
