@@ -4,7 +4,7 @@ import { resetDb } from '@/test/db'
 
 // A server that takes everything and has nothing new, and notes what it was asked
 const requests = vi.hoisted(() => [] as string[])
-const server = vi.hoisted(() => ({ onPush: undefined as (() => Promise<void>) | undefined }))
+const server = vi.hoisted(() => ({ onPush: undefined as (() => Promise<void>) | undefined, rows: {} as Record<string, unknown[]> }))
 vi.mock('./supabase', () => {
   const answer = (data: unknown) => Promise.resolve({ data, error: null })
   const from = (table: string) => {
@@ -23,7 +23,7 @@ vi.mock('./supabase', () => {
         single = true
         return query
       },
-      retry: () => answer(single ? null : []),
+      retry: () => answer(single ? null : (server.rows[table] ?? [])),
       eq: () => query, order: () => query, limit: () => query, gte: () => query, or: () => query,
     }
     return query
@@ -64,6 +64,7 @@ describe('a sync run', () => {
   beforeEach(async () => {
     await resetDb()
     requests.length = 0
+    server.rows = {}
     syncService.setUser('user-1')
   })
 
@@ -99,6 +100,27 @@ describe('a sync run', () => {
     syncService.requestAll()
     await syncService.whenIdle()
     expect(pushes()).toEqual(['push food_log 1'])
+  })
+
+  it('takes the rows an iPhone Shortcut wrote on the server, as shortcut_log leaves them', async () => {
+    await db.dailyActivity.put({ uuid: 'steps-2026-11-29', date: '2026-11-29', steps: 3000, updatedAt: 100, syncPending: false })
+    // Past the row's last updatedAt, stamped by the trigger (supabase/migrations/20261130000000_shortcut_keys.sql)
+    const stamped = { user_id: 'user-1', updatedAt: 200, serverUpdatedAt: 200, deleted: false }
+    server.rows = {
+      daily_activity: [
+        { ...stamped, uuid: 'steps-2026-11-29', date: '2026-11-29', steps: 8000 },
+        { ...stamped, uuid: 'steps-2026-11-30', date: '2026-11-30', steps: 5000 },
+      ],
+      checkins: [
+        { ...stamped, uuid: 'water-2026-11-30', date: '2026-11-30', key: 'water', done: true, amount: 500 },
+        { ...stamped, uuid: 'creatine-2026-11-30', date: '2026-11-30', key: 'creatine', done: true, amount: null },
+      ],
+    }
+    await syncService.sync('user-1')
+    expect(await db.dailyActivity.get('steps-2026-11-29')).toEqual({ uuid: 'steps-2026-11-29', date: '2026-11-29', steps: 8000, updatedAt: 200, syncPending: false })
+    expect((await db.dailyActivity.where('date').equals('2026-11-30').first())?.steps).toBe(5000)
+    expect(await db.checkins.get('water-2026-11-30')).toMatchObject({ key: 'water', done: true, amount: 500, syncPending: false })
+    expect(await db.checkins.get('creatine-2026-11-30')).toEqual({ uuid: 'creatine-2026-11-30', date: '2026-11-30', key: 'creatine', done: true, updatedAt: 200, syncPending: false })
   })
 
   it('pushes a write that lands mid-run without pulling a second time', async () => {
