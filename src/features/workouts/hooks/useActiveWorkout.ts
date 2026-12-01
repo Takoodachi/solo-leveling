@@ -97,6 +97,7 @@ export function useActiveWorkout() {
         unit,
         lastPreload,
         recovery,
+        routineNote: re.note,
         sets: cardio
           ? [prefillCardio(base, Math.max(1, re.sets) * re.reps)]
           : Array.from({ length: Math.max(1, re.sets) }, (_, j) => prefillSet(base, j, re.reps)),

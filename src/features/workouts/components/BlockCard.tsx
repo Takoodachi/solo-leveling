@@ -5,6 +5,7 @@ import type { BlockDraft } from '../types'
 import type { HoldHandle } from '../hooks/useHoldToMove'
 import BlockHeader from './BlockHeader'
 import ExerciseNote from './ExerciseNote'
+import RoutineNote from './RoutineNote'
 
 /** What every logger card is given, whatever the exercise is logged with. */
 export interface BlockCardProps {
@@ -29,7 +30,7 @@ interface Props extends BlockCardProps {
   footer?: ReactNode
 }
 
-/** A logger card: the header (fold, move, remove), your note with the way to swap the exercise out, then its fields. */
+/** A logger card: the header (fold, move, remove), the routine's note and your own with the way to swap the exercise out, then its fields. */
 export default function BlockCard({ block, blockIdx, isFirst, isLast, onShowInfo, onReplace, hold, folded, subtitle, children, footer }: Props) {
   return (
     <section className="rounded-3xl bg-card p-4">
@@ -46,17 +47,20 @@ export default function BlockCard({ block, blockIdx, isFirst, isLast, onShowInfo
       {!folded && (
         <Collapse open={!block.collapsed}>
           {/* The space under the header is in here, not on the row that closes: padding can't shrink to nothing */}
-          <div className="mb-3 flex items-start gap-2 pt-3">
-            <ExerciseNote exerciseId={block.exercise.uuid} cardio={block.exercise.type === 'cardio'} brief={!!onReplace} className="min-w-0 flex-1" />
-            {onReplace && (
-              <button
-                type="button"
-                onClick={onReplace}
-                className="flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-secondary px-3 text-xs font-semibold text-foreground/80 hover:bg-accent"
-              >
-                <ArrowLeftRight size={14} /> Replace
-              </button>
-            )}
+          <div className="mb-3 flex flex-col gap-2 pt-3">
+            <RoutineNote text={block.routineNote} />
+            <div className="flex items-start gap-2">
+              <ExerciseNote exerciseId={block.exercise.uuid} cardio={block.exercise.type === 'cardio'} brief={!!onReplace} className="min-w-0 flex-1" />
+              {onReplace && (
+                <button
+                  type="button"
+                  onClick={onReplace}
+                  className="flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-secondary px-3 text-xs font-semibold text-foreground/80 hover:bg-accent"
+                >
+                  <ArrowLeftRight size={14} /> Replace
+                </button>
+              )}
+            </div>
           </div>
           {children}
         </Collapse>

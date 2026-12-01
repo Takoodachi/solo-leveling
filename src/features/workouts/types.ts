@@ -71,6 +71,8 @@ export type BlockDraft = {
   unit?: WeightUnit
   /** Folded away in the logger: only its header shows. */
   collapsed?: boolean
+  /** The note the routine the workout was started from has on this exercise (RoutineExercise.note). */
+  routineNote?: string
 }
 
 /** What a new logger card takes from history (blockHistory). */
