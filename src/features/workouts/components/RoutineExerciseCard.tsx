@@ -1,6 +1,7 @@
 import { Clock, Dumbbell, Play } from 'lucide-react'
 import type { Exercise, RoutineExercise } from '@/types'
 import { exerciseMinutes, setModeFor } from '@/lib/workoutMath'
+import RoutineNote from './RoutineNote'
 
 interface Props {
   index: number
@@ -9,7 +10,7 @@ interface Props {
   onOpen: () => void
 }
 
-/** Exercise row on the routine detail screen, with a media placeholder thumbnail. */
+/** Exercise row on the routine detail screen, with the routine's note on it and a media placeholder thumbnail. */
 export default function RoutineExerciseCard({ index, item, exercise, onOpen }: Props) {
   const minutes = Math.max(1, Math.round(exerciseMinutes(item, exercise)))
   const mode = exercise ? setModeFor(exercise) : 'load'
@@ -27,6 +28,7 @@ export default function RoutineExerciseCard({ index, item, exercise, onOpen }: P
           <span className="flex items-center gap-1.5"><Clock size={16} className="text-foreground/70" /> {minutes} min</span>
           <span className="flex items-center gap-1.5"><Dumbbell size={16} className="text-foreground/70" /> {target}</span>
         </div>
+        {item.note && <span className="mt-3 block"><RoutineNote text={item.note} /></span>}
       </div>
       {/* Media placeholder — exercise videos aren't bundled (keeps the app free and offline). */}
       <div className="relative flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-secondary to-foreground/25 dark:to-black">
