@@ -4,10 +4,12 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import type { Exercise, Routine, RoutineExercise } from '@/types'
-import { cn, swapped } from '@/lib/utils'
+import { cn, moved } from '@/lib/utils'
 import { CATEGORIES, CATEGORY_META, LEVELS, LEVEL_META, WEEKDAY_SHORT, WEEK_ORDER } from '../categories'
 import { useExerciseMap } from '../hooks/useExercises'
+import { useHoldToMove } from '../hooks/useHoldToMove'
 import { DEFAULT_HOLD_SECONDS } from '../units'
+import ExerciseInfoSheet from './ExerciseInfoSheet'
 import ExercisePickerSheet from './ExercisePickerSheet'
 import RoutineExerciseEditor from './RoutineExerciseEditor'
 import RoutinePhotoField from './RoutinePhotoField'
@@ -34,13 +36,15 @@ const chip = (active: boolean) =>
 export default function RoutineForm({ initial, onSave, onDelete }: Props) {
   const [r, setR] = useState<RoutineDraft>(initial)
   const [pickerOpen, setPickerOpen] = useState(false)
+  const [info, setInfo] = useState<Exercise | null>(null)
   const [saving, setSaving] = useState(false)
   const exerciseMap = useExerciseMap()
   useUnsavedChanges('routine', JSON.stringify(r) !== JSON.stringify(initial), 'this routine')
 
   const patch = (p: Partial<RoutineDraft>) => setR(prev => ({ ...prev, ...p }))
   const setItem = (i: number, next: RoutineExercise) => patch({ exercises: r.exercises.map((x, j) => (j === i ? next : x)) })
-  const move = (i: number, d: -1 | 1) => patch({ exercises: swapped(r.exercises, i, i + d) })
+  const move = (from: number, to: number) => setR(prev => ({ ...prev, exercises: moved(prev.exercises, from, to) }))
+  const { attach, handle, style, from } = useHoldToMove(move)
   const toggleDay = (d: number) =>
     patch({ scheduleDays: r.scheduleDays.includes(d) ? r.scheduleDays.filter(x => x !== d) : [...r.scheduleDays, d].sort((a, b) => a - b) })
 
@@ -48,7 +52,12 @@ export default function RoutineForm({ initial, onSave, onDelete }: Props) {
     e.preventDefault()
     setSaving(true)
     try {
-      await onSave({ ...r, name: r.name.trim() || 'Untitled routine', estDurationMin: undefined })
+      await onSave({
+        ...r,
+        name: r.name.trim() || 'Untitled routine',
+        estDurationMin: undefined,
+        exercises: r.exercises.map(({ note, ...x }) => (note?.trim() ? { ...x, note: note.trim() } : x)),
+      })
     } finally {
       setSaving(false)
     }
@@ -96,18 +105,31 @@ export default function RoutineForm({ initial, onSave, onDelete }: Props) {
 
       <div className="flex flex-col gap-3">
         <Label>Exercises</Label>
-        {r.exercises.map((item, i) => (
-          <RoutineExerciseEditor
-            key={`${item.exerciseId}-${i}`}
-            item={item}
-            exercise={exerciseMap.get(item.exerciseId)}
-            isFirst={i === 0}
-            isLast={i === r.exercises.length - 1}
-            onChange={next => setItem(i, next)}
-            onMove={d => move(i, d)}
-            onRemove={() => patch({ exercises: r.exercises.filter((_, j) => j !== i) })}
-          />
-        ))}
+        {r.exercises.length > 0 && (
+          <div ref={attach} className="relative flex flex-col gap-3">
+            {r.exercises.map((item, i) => (
+              <div
+                key={`${item.exerciseId}-${i}`}
+                style={style(i)}
+                className={cn('scroll-mt-24 rounded-3xl', from === i && 'wallpaper-solid bg-card shadow-2xl ring-2 ring-primary/60')}
+              >
+                <RoutineExerciseEditor
+                  item={item}
+                  exercise={exerciseMap.get(item.exerciseId)}
+                  isFirst={i === 0}
+                  isLast={i === r.exercises.length - 1}
+                  // While one card is in the air they all fold to their names, so the routine fits the screen
+                  folded={from != null}
+                  hold={handle(i)}
+                  onShowInfo={setInfo}
+                  onChange={next => setItem(i, next)}
+                  onMove={d => move(i, i + d)}
+                  onRemove={() => patch({ exercises: r.exercises.filter((_, j) => j !== i) })}
+                />
+              </div>
+            ))}
+          </div>
+        )}
         <Button type="button" variant="secondary" className="gap-2" onClick={() => setPickerOpen(true)}>
           <Plus size={16} /> Add exercise
         </Button>
@@ -127,6 +149,7 @@ export default function RoutineForm({ initial, onSave, onDelete }: Props) {
         onOpenChange={setPickerOpen}
         onSelect={ex => patch({ exercises: [...r.exercises, newRoutineExercise(ex)] })}
       />
+      <ExerciseInfoSheet exercise={info} onClose={() => setInfo(null)} />
     </form>
   )
 }

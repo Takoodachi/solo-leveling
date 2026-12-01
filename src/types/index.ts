@@ -234,6 +234,8 @@ export interface RoutineExercise {
   sets: number
   reps: number // target reps (minutes for cardio and timed sets, seconds for a stretch)
   restSec: number
+  /** Your note on the exercise in this routine only ("bar on hook 5" at home), shown on its card in the workout. Private: never shared. */
+  note?: string
 }
 
 export interface Routine {

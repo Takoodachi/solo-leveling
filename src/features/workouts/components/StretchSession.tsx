@@ -8,6 +8,7 @@ import { useWorkoutStore } from '../store'
 import { useStretchSession } from '../hooks/useStretchSession'
 import { holdLength, nextHold, secondsLeft } from '../stretchSession'
 import StretchRing from './StretchRing'
+import RoutineNote from './RoutineNote'
 
 /** A stretch done one side at a time says so in its instructions ("Switch sides for the next set"). */
 const ONE_SIDED = /\b(switch|swap) (sides|legs|arms|hands|the legs|which)\b/i
@@ -87,6 +88,7 @@ export default function StretchSession({ onShowInfo, onFinish }: Props) {
         </p>
       )}
 
+      <RoutineNote text={block.routineNote} />
       {block.exercise.instructions && (
         <p className="rounded-3xl bg-card p-4 text-sm leading-relaxed text-muted-foreground">{block.exercise.instructions}</p>
       )}

@@ -37,7 +37,7 @@ async function weekTotals(weekStart: string): Promise<LeaderboardSnapshot['week'
   }
 }
 
-/** Your routines as friends see them, their custom exercises described (a friend's device doesn't have them) and their notes left out. */
+/** Your routines as friends see them, their custom exercises described (a friend's device doesn't have them) and their notes, the routine's and each exercise's, left out. */
 async function myRoutines(): Promise<SharedRoutine[]> {
   const [routines, exerciseOf] = await Promise.all([db.routines.orderBy('name').toArray(), exercisesById()])
   return routines.map(r => ({
