@@ -51,6 +51,12 @@ export type Preload = { sets: number; after: string[]; total?: number }
 /** Work on an exercise's muscles in the two days before a workout, in sets, and the workouts it came from, most first (fatigue.ts). */
 export type Recent = { sets: number; after: string[] }
 
+/** How much stronger (or weaker) a machine lift got at another gym since it was last done at this one (gyms.ts). */
+export type Transfer = { ratio: number; from: string }
+
+/** A machine lift's last session at another gym, when it was never done at this one (gyms.ts). */
+export type Elsewhere = { from: string; sets: LastSet[] }
+
 export type BlockDraft = {
   exercise: Exercise
   restSec: number
@@ -73,10 +79,14 @@ export type BlockDraft = {
   collapsed?: boolean
   /** The note the routine the workout was started from has on this exercise (RoutineExercise.note). */
   routineNote?: string
+  /** A machine lift: how it moved at another gym since it was last done at this one (gyms.ts). */
+  transfer?: Transfer
+  /** A machine lift never done at this gym: its last session at another (gyms.ts). */
+  elsewhere?: Elsewhere
 }
 
 /** What a new logger card takes from history (blockHistory). */
-export type BlockHistory = Pick<BlockDraft, 'lastSets' | 'trend' | 'best' | 'unit' | 'lastPreload' | 'recovery'>
+export type BlockHistory = Pick<BlockDraft, 'lastSets' | 'trend' | 'best' | 'unit' | 'lastPreload' | 'recovery' | 'transfer' | 'elsewhere'>
 
 /** A saved workout being edited in the logger (instead of a live session). */
 export type EditingInfo = {
@@ -98,6 +108,8 @@ export type WorkoutDraft = {
   editing?: EditingInfo
   /** The exercise whose last set was ticked most recently: its card asks how many reps were left. */
   justDone?: string
+  /** The gym it's at (unset = the first gym; gyms.ts). */
+  gym?: string
 }
 
 export function emptySet(prefill?: Partial<SetDraft>): SetDraft {

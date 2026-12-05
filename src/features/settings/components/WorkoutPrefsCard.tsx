@@ -8,10 +8,11 @@ import { setWorkoutLayout, useWorkoutLayout, type Edge } from '@/features/workou
 import { useSettings } from '../hooks/useSettings'
 import MusicAppSheet from '@/features/workouts/components/MusicAppSheet'
 import { chooseMusicApp, musicApp, useMusicApp } from '@/features/workouts/music'
+import GymsCard from './GymsCard'
 
 const EDGES: { value: Edge; label: string }[] = [{ value: 'top', label: 'Top' }, { value: 'bottom', label: 'Bottom' }]
 
-/** Settings → Workouts: the tips in the logger, the music app, where the workout screen puts things, and the way to the plan. */
+/** Settings → Workouts: the tips in the logger, your gyms, the music app, where the workout screen puts things, and the way to the plan. */
 export default function WorkoutPrefsCard() {
   const { settings, updateSettings } = useSettings()
   const musicId = useMusicApp(s => s.id)
@@ -36,6 +37,7 @@ export default function WorkoutPrefsCard() {
           aria-label="Show tips during workouts"
         />
       </div>
+      <GymsCard />
       <button type="button" onClick={() => setPickingMusic(true)} className="flex items-center gap-3 rounded-3xl bg-card p-4 text-left">
         <span className="min-w-0 flex-1">
           <span className="block font-medium">Music app</span>

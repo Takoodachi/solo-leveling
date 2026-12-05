@@ -37,7 +37,7 @@ export default function RecapHighlights({ recap }: { recap: Recap }) {
           </p>
           <ul className="px-4 pb-2">
             {bests.map(b => (
-              <li key={b.exerciseId} className="flex items-baseline justify-between gap-3 border-b border-foreground/5 py-2.5 text-sm last:border-0">
+              <li key={b.name} className="flex items-baseline justify-between gap-3 border-b border-foreground/5 py-2.5 text-sm last:border-0">
                 <span className="min-w-0 truncate font-medium">{b.name}</span>
                 <span className="shrink-0 tabular-nums text-muted-foreground">
                   {b.kind === '1rm' ? 'est. 1RM ' : 'longest '}

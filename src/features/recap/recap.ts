@@ -1,10 +1,11 @@
 import { addDays } from 'date-fns'
 import { db } from '@/db'
 import { exercisesById, foodsById, setsOfWorkouts, workoutsById } from '@/db/read'
-import type { Checkin, Workout, WorkoutSet } from '@/types'
+import type { Checkin, Gym, Workout, WorkoutSet } from '@/types'
 import { est1RM, setVolume } from '@/lib/workoutMath'
 import { loadStepBurns } from '@/lib/stepCalories'
 import { computeRanks } from '@/features/ranks/computeRanks'
+import { gymKey, gymName, gymsOf, splitsByGym } from '@/features/workouts/gyms'
 import type { RankInfo } from '@/features/ranks/tiers'
 import { DEFAULT_STEP_GOAL, DEFAULT_WATER_GOAL_ML } from '@/features/settings/hooks/useSettings'
 import { periodDates, periodStart, shiftPeriod, type RecapPeriod } from './period'
@@ -75,20 +76,27 @@ const best1RM = (sets: WorkoutSet[]) => Math.max(0, ...sets.filter(s => s.weight
 const longest = (sets: WorkoutSet[]) => Math.max(0, ...sets.map(s => s.distanceKm ?? 0))
 
 /** Lifts and runs whose best in the period beat everything logged before it. */
-async function bestsOf(periodSets: WorkoutSet[], first: string, last: string, cardio: Set<string>): Promise<RecapBest[]> {
+async function bestsOf(periodSets: WorkoutSet[], first: string, last: string, cardio: Set<string>, gyms: Gym[]): Promise<RecapBest[]> {
   const bests: RecapBest[] = []
   const [workoutOf, exerciseOf] = await Promise.all([workoutsById(), exercisesById()])
   for (const exerciseId of new Set(periodSets.map(s => s.exerciseId))) {
-    const all = await db.workoutSets.where('exerciseId').equals(exerciseId).toArray()
+    const sets = await db.workoutSets.where('exerciseId').equals(exerciseId).toArray()
     const dateOf = (s: WorkoutSet) => workoutOf.get(s.workoutId)?.date
-    const before = all.filter(s => (dateOf(s) ?? last) < first)
-    const during = all.filter(s => { const d = dateOf(s); return !!d && d >= first && d <= last })
+    const gymOf = (s: WorkoutSet) => gymKey(workoutOf.get(s.workoutId))
+    const exercise = exerciseOf.get(exerciseId)
     const isCardio = cardio.has(exerciseId)
-    const [from, to] = isCardio ? [longest(before), longest(during)] : [best1RM(before), best1RM(during)]
-    // A first-ever session has nothing to beat
-    if (from <= 0 || to <= from) continue
-    const name = exerciseOf.get(exerciseId)?.name ?? 'Exercise'
-    bests.push({ exerciseId, name, from: Math.round(from * 10) / 10, to: Math.round(to * 10) / 10, kind: isCardio ? 'distance' : '1rm' })
+    // A machine's bests are its own at each gym (workouts/gyms.ts)
+    const at = !isCardio && exercise && splitsByGym(exercise) ? [...new Set(sets.map(gymOf))] : [undefined]
+    for (const gym of at) {
+      const all = gym ? sets.filter(s => gymOf(s) === gym) : sets
+      const before = all.filter(s => (dateOf(s) ?? last) < first)
+      const during = all.filter(s => { const d = dateOf(s); return !!d && d >= first && d <= last })
+      const [from, to] = isCardio ? [longest(before), longest(during)] : [best1RM(before), best1RM(during)]
+      // A first-ever session has nothing to beat
+      if (from <= 0 || to <= from) continue
+      const name = `${exercise?.name ?? 'Exercise'}${gym && gyms.length > 1 ? ` · ${gymName(gyms, gym)}` : ''}`
+      bests.push({ exerciseId, name, from: Math.round(from * 10) / 10, to: Math.round(to * 10) / 10, kind: isCardio ? 'distance' : '1rm' })
+    }
   }
   return bests.sort((a, b) => b.to / b.from - a.to / a.from)
 }
@@ -161,7 +169,7 @@ export async function buildRecap(period: RecapPeriod, start: string): Promise<Re
     training,
     previous: { ...trainingOf(earlier, setsOf(earlier), cardio, stretches), steps: previousSteps },
     workoutGoal: Math.round(((settings?.weeklyWorkoutGoal ?? Math.max(3, scheduled.size)) * (dates.length - paused)) / 7),
-    bests: await bestsOf(periodSets, first, last, cardio),
+    bests: await bestsOf(periodSets, first, last, cardio, gymsOf(settings)),
     rank: rankAfter.overall ? { from: rankBefore.overall, to: rankAfter.overall } : null,
     steps: {
       total: periodSteps.reduce((n, d) => n + d.steps, 0),

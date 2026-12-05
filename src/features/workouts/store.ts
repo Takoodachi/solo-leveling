@@ -4,7 +4,7 @@ import { moved } from '@/lib/utils'
 import { setModeFor } from '@/lib/workoutMath'
 import type { Exercise, SetKind, WeightUnit } from '@/types'
 import { applyFill, dropWeight, type HintFill } from './progression'
-import { type WorkoutDraft, type BlockDraft, type BlockHistory, type SetDraft, cardioSet, emptySet, numText, setHasValue } from './types'
+import { type WorkoutDraft, type BlockDraft, type BlockHistory, type LastSet, type SetDraft, cardioSet, emptySet, numText, setHasValue } from './types'
 import { DEFAULT_HOLD_SECONDS, convertWeightText, holdText, weightText } from './units'
 import type { Effort } from './effort'
 import { chainEnd, isMainSet, lastMain, mainOf } from './setKinds'
@@ -29,6 +29,11 @@ interface WorkoutStore {
   discard: () => void
   rename: (name: string) => void
   setNotes: (notes: string) => void
+  /**
+   * The workout is at another gym (gyms.ts): its machine lifts take that gym's history (`histories`,
+   * by exercise id), and a weight not done yet that was still last time's becomes last time's there.
+   */
+  setGym: (gym: string, histories: ReadonlyMap<string, BlockHistory>) => void
 
   addBlock: (exercise: Exercise, opts?: BlockHistory & { restSec?: number }) => void
   /** Takes the block out and hands it back, so the removal can be undone. */
@@ -85,6 +90,23 @@ export const useWorkoutStore = create<WorkoutStore>((set, get) => ({
   rename: name => set(s => (s.draft ? { draft: { ...s.draft, name } } : s)),
   setNotes: notes => set(s => (s.draft ? { draft: { ...s.draft, notes } } : s)),
 
+  setGym: (gym, histories) =>
+    set(s => {
+      if (!s.draft) return s
+      const blocks = s.draft.blocks.map(b => {
+        const h = histories.get(b.exercise.uuid)
+        if (!h) return b
+        // What a set at this place starts from (as the routine's and Add exercise's sets do)
+        const guess = (lastSets: LastSet[] | undefined, i: number) => weightText((lastSets?.[i] ?? lastSets?.at(-1))?.weight, b.unit)
+        return {
+          ...b,
+          lastSets: h.lastSets, trend: h.trend, best: h.best, lastPreload: h.lastPreload, recovery: h.recovery, transfer: h.transfer, elsewhere: h.elsewhere,
+          sets: b.sets.map((st, i) => (st.done || st.kind || st.weight !== guess(b.lastSets, i) ? st : { ...st, weight: guess(h.lastSets, i) })),
+        }
+      })
+      return { draft: { ...s.draft, gym, blocks } }
+    }),
+
   addBlock: (exercise, opts) =>
     set(s => {
       if (!s.draft) return s
@@ -100,7 +122,7 @@ export const useWorkoutStore = create<WorkoutStore>((set, get) => ({
       return {
         draft: {
           ...s.draft,
-          blocks: [...s.draft.blocks, { exercise, restSec: stretch ? 0 : opts?.restSec ?? 90, sets: [first], lastSets: opts?.lastSets, trend: opts?.trend, best: opts?.best, unit: opts?.unit, lastPreload: opts?.lastPreload, recovery: opts?.recovery }],
+          blocks: [...s.draft.blocks, { exercise, restSec: stretch ? 0 : opts?.restSec ?? 90, sets: [first], lastSets: opts?.lastSets, trend: opts?.trend, best: opts?.best, unit: opts?.unit, lastPreload: opts?.lastPreload, recovery: opts?.recovery, transfer: opts?.transfer, elsewhere: opts?.elsewhere }],
         },
       }
     }),

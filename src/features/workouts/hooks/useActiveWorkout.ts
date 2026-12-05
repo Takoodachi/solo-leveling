@@ -23,6 +23,7 @@ import { liftRpe } from '../effort'
 import { CARRY_ON_CREDIT, lastMain } from '../setKinds'
 import { blockHistory, findNewBests, readWorkoutAhead, type NewBest } from './useWorkoutHistory'
 import { showsPlateaus, workoutPlateaus, type LiftPlateau } from '../plateau'
+import { gymKey, startingGym } from '../gyms'
 
 export interface FinishOptions {
   durationMin: number
@@ -74,15 +75,18 @@ export function useActiveWorkout() {
 
   async function startFromRoutine(routine: Routine | RoutineTemplate, isTemplate = false): Promise<void> {
     if (guardExistingDraft()) return
-    const exercises = await db.exercises.bulkGet(routine.exercises.map(e => e.exerciseId))
+    const [exercises, gym] = await Promise.all([
+      db.exercises.bulkGet(routine.exercises.map(e => e.exerciseId)),
+      startingGym(isTemplate ? undefined : routine.uuid),
+    ])
     // All of them at once: one after the other, a seven-exercise routine waited seven times to open
-    const histories = await Promise.all(exercises.map(e => (e ? blockHistory(e.uuid) : undefined)))
+    const histories = await Promise.all(exercises.map(e => (e ? blockHistory(e.uuid, gymKey({ gym })) : undefined)))
     const blocks: BlockDraft[] = []
     for (const [i, re] of routine.exercises.entries()) {
       const exercise = exercises[i]
       const history = histories[i]
       if (!exercise || !history) continue
-      const { lastSets, trend, best, unit, lastPreload, recovery } = history
+      const { lastSets, trend, best, unit, lastPreload, recovery, transfer, elsewhere } = history
       const base = { exercise, lastSets, unit }
       const cardio = setModeFor(exercise) === 'cardio'
       blocks.push({
@@ -97,6 +101,8 @@ export function useActiveWorkout() {
         unit,
         lastPreload,
         recovery,
+        transfer,
+        elsewhere,
         routineNote: re.note,
         sets: cardio
           ? [prefillCardio(base, Math.max(1, re.sets) * re.reps)]
@@ -110,13 +116,15 @@ export function useActiveWorkout() {
       category: routine.category,
       notes: '',
       blocks,
+      gym,
     })
     navigate('/workouts/active')
   }
 
-  function startEmpty(): void {
+  async function startEmpty(): Promise<void> {
     if (guardExistingDraft()) return
-    useWorkoutStore.getState().start({ startedAt: Date.now(), name: 'Workout', notes: '', blocks: [] })
+    const gym = await startingGym()
+    useWorkoutStore.getState().start({ startedAt: Date.now(), name: 'Workout', notes: '', blocks: [], gym })
     navigate('/workouts/active')
   }
 
@@ -172,6 +180,7 @@ export function useActiveWorkout() {
         createdAt: startedAt,
         avgHeartRate: opts.avgHeartRate,
         kcalEst,
+        gym: draft.gym,
         updatedAt: now,
         syncPending: true,
       })

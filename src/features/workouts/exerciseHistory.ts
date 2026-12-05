@@ -7,6 +7,7 @@ import { est1RM } from '@/lib/workoutMath'
 import { describeSet } from './describeSet'
 import { exerciseUnit } from './hooks/useExerciseNote'
 import { holdSeconds, shownWeight } from './units'
+import { gymKey, gymName, gymsOf, splitsByGym } from './gyms'
 
 /** How many past sessions the info sheet lists. */
 const SESSIONS_SHOWN = 5
@@ -17,12 +18,16 @@ export interface HistorySession {
   day: string
   /** Its sets in order, as they were logged ("82.5×8"). */
   sets: string[]
+  /** Where, for a machine once there are two gyms (gyms.ts). */
+  gym?: string
 }
 
 export interface HistoryBest {
   label: string
   value: string
   day: string
+  /** Where, for a machine once there are two gyms: each keeps its own bests (gyms.ts). */
+  gym?: string
 }
 
 export interface ExerciseHistory {
@@ -83,22 +88,35 @@ function bestsOf(sets: DatedSet[], exercise: Exercise, unit: WeightUnit, day: (d
 
 /** What the info sheet shows of an exercise's past: the latest sessions and the best it has seen. */
 export async function exerciseHistory(exercise: Exercise): Promise<ExerciseHistory> {
-  const unit = await exerciseUnit(exercise.uuid)
-  const sets = await db.workoutSets.where('exerciseId').equals(exercise.uuid).toArray()
-  const workoutOf = await workoutsById()
+  const [unit, sets, workoutOf, settings] = await Promise.all([
+    exerciseUnit(exercise.uuid),
+    db.workoutSets.where('exerciseId').equals(exercise.uuid).toArray(),
+    workoutsById(),
+    db.settings.get(1),
+  ])
   const workouts = [...new Set(sets.map(s => s.workoutId))].flatMap(id => workoutOf.get(id) ?? []).sort((a, b) => b.createdAt - a.createdAt)
   const dateOf = new Map(workouts.map(w => [w.uuid, w.date]))
   const thisYear = format(new Date(), 'yyyy')
   const day = (date: string) => format(parseISO(date), date.startsWith(thisYear) ? 'EEE d MMM' : 'd MMM yyyy')
 
   const dated = sets.flatMap(s => (dateOf.has(s.workoutId) ? [{ ...s, date: dateOf.get(s.workoutId)! }] : []))
+  // A machine's numbers are its own at each gym (gyms.ts): its bests are kept apart, and each says where
+  const gyms = gymsOf(settings)
+  const split = gyms.length > 1 && splitsByGym(exercise)
+  const gymOf = (workoutId: string) => gymKey(workoutOf.get(workoutId))
+  const bests = split
+    // The gym trained at most recently first
+    ? [...new Set(workouts.map(w => gymKey(w)))].flatMap(gym =>
+        bestsOf(dated.filter(s => gymOf(s.workoutId) === gym), exercise, unit, day).map(b => ({ ...b, gym: gymName(gyms, gym) })))
+    : bestsOf(dated, exercise, unit, day)
   return {
     total: workouts.length,
     unit,
-    bests: bestsOf(dated, exercise, unit, day),
+    bests,
     sessions: workouts.slice(0, SESSIONS_SHOWN).map(w => ({
       workoutId: w.uuid,
       day: day(w.date),
+      gym: split ? gymName(gyms, gymKey(w)) : undefined,
       sets: sets.filter(s => s.workoutId === w.uuid).sort((a, b) => a.setIndex - b.setIndex).map(s => describeSet(s, exercise, unit)),
     })),
   }

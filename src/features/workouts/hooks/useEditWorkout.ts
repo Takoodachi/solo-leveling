@@ -15,6 +15,7 @@ import { emptySet, parsePositive, type BlockDraft, numText } from '../types'
 import { durationOf, holdText, weightKg, weightText } from '../units'
 import { effortFromRpe, liftRpe, type Effort } from '../effort'
 import { lastMain } from '../setKinds'
+import { gymKey, splitsByGym } from '../gyms'
 import { exerciseUnit } from './useExerciseNote'
 import { getWorkoutWithSets, lastSessionSets, readWorkoutAhead } from './useWorkoutHistory'
 import type { FinishOptions } from './useActiveWorkout'
@@ -66,7 +67,8 @@ export function useEditWorkout() {
       blocks.push({
         exercise,
         restSec: cardio ? 0 : DEFAULT_REST_SECONDS,
-        lastSets: await lastSessionSets(exercise.uuid, workout.createdAt),
+        // A machine's from the same gym (gyms.ts)
+        lastSets: await lastSessionSets(exercise.uuid, workout.createdAt, splitsByGym(exercise) ? gymKey(workout) : undefined),
         unit,
         // "None" left is the last set's failure mark; 3+ and 1–2 stay the block's answer
         effort: cardio ? undefined : notHard(effortFromRpe(sets[lastMain(sets)]?.rpe)),
@@ -92,6 +94,7 @@ export function useEditWorkout() {
       category: routine?.category,
       notes: workout.notes,
       blocks,
+      gym: workout.gym ?? undefined,
       editing: {
         workoutId,
         date: workout.date,
@@ -158,6 +161,7 @@ export function useEditWorkout() {
         durationMin: opts.durationMin,
         avgHeartRate: opts.avgHeartRate,
         kcalEst,
+        ...(draft.gym ? { gym: draft.gym } : {}),
         updatedAt: now,
         syncPending: true,
       })

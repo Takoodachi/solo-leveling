@@ -8,6 +8,7 @@ import { est1RM, totalVolume } from '@/lib/workoutMath'
 import { trendOf } from '../progression'
 import type { BlockHistory, LastSet, PastSession, Recent } from '../types'
 import { overlap, preload, workDone } from '../fatigue'
+import { FIRST_GYM, gymKey, gymsOf, historyAt, splitsByGym, type GymView } from '../gyms'
 import { exerciseUnit } from './useExerciseNote'
 import { shownWeight } from '../units'
 
@@ -88,34 +89,40 @@ export async function deleteWorkout(uuid: string): Promise<void> {
   await deleteSynced(db.workouts, 'workouts', [uuid])
 }
 
-export type Session = PastSession & { workoutId: string }
+export type Session = PastSession & { workoutId: string; gym: string }
 
-/** Earlier workouts that included this exercise, newest first, with its sets in order. */
-export async function pastSessions(exerciseId: string, beforeCreatedAt = Infinity, limit = 8): Promise<Session[]> {
+/** Earlier workouts that included this exercise, newest first, with its sets in order; with `gym`, that gym's only (gyms.ts). */
+export async function pastSessions(exerciseId: string, beforeCreatedAt = Infinity, limit = 8, gym?: string): Promise<Session[]> {
   const sets = await db.workoutSets.where('exerciseId').equals(exerciseId).toArray()
-  return sets.length === 0 ? [] : sessionsFrom(sets, await workoutsById(), beforeCreatedAt, limit)
+  return sets.length === 0 ? [] : sessionsFrom(sets, await workoutsById(), beforeCreatedAt, limit, gym)
 }
 
 /** `pastSessions` from one exercise's sets already in hand (the plateaus on Home read them all at once). */
-export function sessionsFrom(sets: readonly WorkoutSet[], workoutOf: ReadonlyMap<string, Workout>, beforeCreatedAt = Infinity, limit = 8): Session[] {
-  const workouts = [...new Set(sets.map(s => s.workoutId))]
+export function sessionsFrom(sets: readonly WorkoutSet[], workoutOf: ReadonlyMap<string, Workout>, beforeCreatedAt = Infinity, limit = 8, gym?: string): Session[] {
+  const byWorkout = new Map<string, WorkoutSet[]>()
+  for (const s of sets) {
+    const list = byWorkout.get(s.workoutId)
+    if (list) list.push(s)
+    else byWorkout.set(s.workoutId, [s])
+  }
+  const workouts = [...byWorkout.keys()]
     .flatMap(id => workoutOf.get(id) ?? [])
-    .filter(w => w.createdAt < beforeCreatedAt)
+    .filter(w => w.createdAt < beforeCreatedAt && (gym == null || gymKey(w) === gym))
     .sort((a, b) => b.createdAt - a.createdAt)
     .slice(0, limit)
   return workouts.map(w => ({
     at: w.createdAt,
     workoutId: w.uuid,
-    sets: sets
-      .filter(s => s.workoutId === w.uuid)
+    gym: gymKey(w),
+    sets: byWorkout.get(w.uuid)!
       .sort((a, b) => a.setIndex - b.setIndex)
       .map(s => ({ weight: s.weight, reps: s.reps, duration: s.duration, distanceKm: s.distanceKm, rpe: s.rpe, kind: s.kind })),
   }))
 }
 
-/** Sets from the most recent earlier workout that included this exercise. */
-export async function lastSessionSets(exerciseId: string, beforeCreatedAt = Infinity): Promise<LastSet[] | undefined> {
-  return (await pastSessions(exerciseId, beforeCreatedAt, 1))[0]?.sets
+/** Sets from the most recent earlier workout that included this exercise (at `gym`, when given). */
+export async function lastSessionSets(exerciseId: string, beforeCreatedAt = Infinity, gym?: string): Promise<LastSet[] | undefined> {
+  return (await pastSessions(exerciseId, beforeCreatedAt, 1, gym))[0]?.sets
 }
 
 const DAY_MS = 86_400_000
@@ -166,19 +173,30 @@ async function lastTime(exerciseId: string, last: { at: number; workoutId: strin
   return { lastPreload, recovery: { today, last: before } }
 }
 
-/** What a new logger block needs from history: the "Previous" column, the progression facts, the unit it's logged in and what came before it last time. */
-export async function blockHistory(exerciseId: string): Promise<BlockHistory> {
-  const past = await pastSessions(exerciseId)
+/**
+ * What a new logger block needs from history: the "Previous" column, the progression facts, the unit
+ * it's logged in and what came before it last time. A machine lift reads `gym`'s history (gyms.ts).
+ */
+export async function blockHistory(exerciseId: string, gym = FIRST_GYM): Promise<BlockHistory> {
+  const [sets, workoutOf, exerciseOf, settings] = await Promise.all([
+    db.workoutSets.where('exerciseId').equals(exerciseId).toArray(),
+    workoutsById(),
+    exercisesById(),
+    db.settings.get(1),
+  ])
+  const now = Date.now()
+  const exercise = exerciseOf.get(exerciseId)
+  const split = !!exercise && splitsByGym(exercise)
+  const all = sessionsFrom(sets, workoutOf, Infinity, split ? Infinity : 8)
+  const { past, trend, transfer, elsewhere }: GymView<Session> = split ? historyAt(all, gym, gymsOf(settings), now) : { past: all, trend: trendOf(all, now) }
   // The last workout that had it is the first of those: found once, not looked up again
-  const [unit, last, best] = await Promise.all([exerciseUnit(exerciseId), lastTime(exerciseId, past[0]), bestEst1RM(exerciseId)])
-  return { lastSets: past[0]?.sets, trend: trendOf(past, Date.now()), best, unit, ...last }
+  const [unit, last] = await Promise.all([exerciseUnit(exerciseId), lastTime(exerciseId, past[0])])
+  const best = bestEst1RM(split ? sets.filter(s => gymKey(workoutOf.get(s.workoutId)) === gym) : sets)
+  return { lastSets: past[0]?.sets, trend, best, unit, transfer, elsewhere, ...last }
 }
 
-/** An exercise's best est. 1RM ever (kg), as the summary's new bests count it; 0 with nothing weighed. */
-async function bestEst1RM(exerciseId: string): Promise<number> {
-  const sets = await db.workoutSets.where('exerciseId').equals(exerciseId).toArray()
-  return sets.reduce((best, s) => (s.kind ? best : Math.max(best, est1RM(s.weight ?? 0, s.reps ?? 0))), 0)
-}
+/** The best est. 1RM (kg) among some sets of an exercise, as the summary's new bests count it; 0 with nothing weighed. */
+const bestEst1RM = (sets: WorkoutSet[]) => sets.reduce((best, s) => (s.kind ? best : Math.max(best, est1RM(s.weight ?? 0, s.reps ?? 0))), 0)
 
 export type BestKind = '1rm' | 'distance' | 'speed'
 
@@ -216,9 +234,11 @@ export async function findNewBests(workout: WorkoutWithSets): Promise<NewBest[]>
   for (const exerciseId of new Set(workout.sets.map(s => s.exerciseId))) {
     const sets = workout.sets.filter(s => s.exerciseId === exerciseId)
     const history = await db.workoutSets.where('exerciseId').equals(exerciseId).toArray()
+    // A machine lift is only set against the same gym's (gyms.ts)
+    const gym = splitsByGym(sets[0].exercise) ? gymKey(workout) : undefined
     const earlier = history.filter(h => {
       const w = workoutOf.get(h.workoutId)
-      return !!w && w.uuid !== workout.uuid && w.createdAt < workout.createdAt
+      return !!w && w.uuid !== workout.uuid && w.createdAt < workout.createdAt && (gym == null || gymKey(w) === gym)
     })
     const exerciseName = sets[0].exercise.name
     const add = (kind: BestKind, current: number, previous: number, step: number) => {
