@@ -1,7 +1,7 @@
 import type { Exercise, WeightUnit } from '@/types'
 import { standardFor } from '@/features/ranks/standards'
 import { resolveBodyKg, setModeFor } from '@/lib/workoutMath'
-import type { LastSet, LiftTrend, PastSession, SetDraft } from './types'
+import type { Elsewhere, LastSet, LiftTrend, PastSession, SetDraft, Transfer } from './types'
 import type { OrderEffect } from './fatigue'
 import { effortFromRpe, type Effort } from './effort'
 import { fromKg, isLb, lastSetsIn, stepFromKg } from './units'
@@ -81,6 +81,10 @@ export interface ProgressInput {
   sets?: Pick<SetDraft, 'weight' | 'reps' | 'done' | 'kind'>[]
   /** What the block's rest timer is set to, in seconds. */
   restSec?: number
+  /** How much stronger it got at another gym since it was last done at this one (gyms.ts). */
+  transfer?: Transfer
+  /** Its last session at another gym, when it was never done at this one. */
+  elsewhere?: Elsewhere
 }
 
 /** Same cap as the rank scoring: past this, Epley measures endurance. */
@@ -114,6 +118,14 @@ function gearOf(name: string): Gear {
 
 /** Loaded with plates on a bar (the logger's plate calculator). */
 export const isBarbell = (name: string) => gearOf(name.toLowerCase()) === 'barbell'
+
+/** A machine, a cable stack or a Smith machine, whose number differs from one gym's to another's (gyms.ts). */
+export function onMachine(name: string): boolean {
+  const n = name.toLowerCase()
+  const gear = gearOf(n)
+  // "calf" reads as a machine, but a single-leg calf raise is a step and a dumbbell
+  return (gear === 'machine' && !n.includes('single-leg calf')) || gear === 'cable' || n.includes('smith')
+}
 
 /** A drop set starts at this share of the weight before it (setKinds.ts). */
 const DROP_SHARE = 0.8
@@ -198,13 +210,30 @@ function orderShift(reps: number[], order: OrderEffect | undefined): { expect: n
 }
 
 /**
- * Last time's reps as today should allow them: moved by the order, and counted for more where the
- * last set left three or more in the tank. `left` goes after last time's numbers wherever they're named.
+ * Last time's reps at this gym, moved by how much stronger (or weaker) the lift got at another gym
+ * since (gyms.ts): Epley's reps at the same weight for an est. 1RM that much higher. The numbers
+ * never cross from one gym's machine to another's, only the share.
  */
-function expected(reps: number[], order: OrderEffect | undefined, effort: Effort | undefined): { expect: number[]; note: string; left: string } {
-  const { expect, note } = orderShift(reps, order)
-  if (effort !== 'easy') return { expect, note, left: '' }
-  return { expect: expect.map(r => r + EASY_REPS), note, left: ' with 3+ reps left' }
+function carried(reps: number[], transfer: Transfer | undefined): { expect: number[]; note: string } {
+  if (!transfer) return { expect: reps, note: '' }
+  const { ratio, from } = transfer
+  const expect = reps.map(r => Math.max(0, ratio * r + 30 * (ratio - 1)))
+  const n = Math.round(Math.abs(sum(expect) - sum(reps)) / reps.length)
+  const more = ratio > 1
+  const then = n > 0 ? `, so expect about ${n} rep${n === 1 ? '' : 's'} ${more ? 'more' : 'fewer'}` : ''
+  return { expect, note: ` ${more ? 'Up' : 'Down'} about ${Math.round(Math.abs(ratio - 1) * 100)}% at ${from} since you were last here${then}.` }
+}
+
+/**
+ * Last time's reps as today should allow them: carried over from another gym, moved by the order,
+ * and counted for more where the last set left three or more in the tank. `left` goes after last
+ * time's numbers wherever they're named.
+ */
+function expected(reps: number[], order: OrderEffect | undefined, effort: Effort | undefined, transfer?: Transfer): { expect: number[]; note: string; left: string } {
+  const carry = carried(reps, transfer)
+  const shifted = orderShift(carry.expect, order)
+  const expect = effort === 'easy' ? shifted.expect.map(r => r + EASY_REPS) : shifted.expect
+  return { expect, note: carry.note + shifted.note, left: effort === 'easy' ? ' with 3+ reps left' : '' }
 }
 
 /**
@@ -268,7 +297,22 @@ export function trendOf(sessions: PastSession[], now: number): LiftTrend | undef
   }
 }
 
-export function suggestProgress({ exercise, lastSets, trend, targetReps, bodyKg, unit, order, sets: todayRows, restSec }: ProgressInput): ProgressHint | null {
+/**
+ * First time at this gym, done at another (gyms.ts): no numbers from there carry over, since its
+ * machines read differently, so only what was done there, to find a weight by.
+ */
+function firstHere(name: string, elsewhere: ProgressInput['elsewhere'], unit: WeightUnit | undefined, targetReps: number | undefined): ProgressHint | null {
+  const work = workOf((lastSetsIn(elsewhere?.sets, unit) ?? []).filter(s => (s.reps ?? 0) > 0 && !s.kind))
+  if (!elsewhere || work.reps.length === 0) return null
+  const there = work.weight > 0 ? `${list(work.reps)} at ${kg(work.weight)} ${isLb(unit) ? 'lb' : 'kg'}` : list(work.reps)
+  return {
+    kind: 'start',
+    title: 'First time at this gym',
+    why: `Last time at ${elsewhere.from}: ${there}. Machines differ between gyms, so find a weight here for about ${Math.round(targetReps ?? targetFor(name))} reps.`,
+  }
+}
+
+export function suggestProgress({ exercise, lastSets, trend, targetReps, bodyKg, unit, order, sets: todayRows, restSec, transfer, elsewhere }: ProgressInput): ProgressHint | null {
   if (setModeFor(exercise) !== 'load') return null
   // From here on every weight is in the unit the exercise is logged in
   const lb = isLb(unit)
@@ -276,7 +320,7 @@ export function suggestProgress({ exercise, lastSets, trend, targetReps, bodyKg,
   // The sets themselves: drop sets, rest-pause and partials only carry them on (setKinds.ts)
   const sets = (lastSetsIn(lastSets, unit) ?? []).filter(s => (s.reps ?? 0) > 0 && !s.kind)
   const today = todayRows?.filter(s => !s.kind)
-  if (sets.length === 0) return null
+  if (sets.length === 0) return firstHere(exercise.name, elsewhere, unit, targetReps)
 
   const name = exercise.name.toLowerCase()
   const std = standardFor(exercise.uuid)
@@ -297,8 +341,8 @@ export function suggestProgress({ exercise, lastSets, trend, targetReps, bodyKg,
   const straight = sets.every(s => s.weight === top)
   const least = Math.min(...work)
   const every = work.length > 1 ? ' on every set' : ''
-  // What today's place in the workout, and how last time felt, should allow at that weight
-  const { expect, note, left } = expected(work, order, effort)
+  // What today's place in the workout, how last time felt, and the other gym since should allow at that weight
+  const { expect, note, left } = expected(work, order, effort, assisted ? undefined : transfer)
   const likely = Math.min(...expect)
 
   // Bodyweight moves lift part of the body too, so a small plate is a small jump
@@ -343,13 +387,16 @@ export function suggestProgress({ exercise, lastSets, trend, targetReps, bodyKg,
     for (let w = loadable(to + walk, top, lb); w > to && !assisted && repsWith(to, likely) >= target && repsWith(w, likely) >= low && moved(w) <= limit; w = loadable(w + walk, top, lb)) to = w
     const big = after(likely) < low
     const at = `${kg(top)} ${u}${assisted ? ' of assistance' : ''}`
-    const got = to !== next
+    const bigger = to !== next
+    // Past the target by last time's reps alone, or only once today's expectation (`note`) is added
+    const got = bigger && !note
       ? `Last time ${list(work)} at ${at}${left}, well past ${target}, so it’s a bigger step than usual.`
       : least >= need ? `You got ${need}${work.some(r => r > need) ? '+' : ''} reps${every} at ${at}${left}.` : `Last time ${list(work)} at ${at}${left}.`
+    const then = bigger && note ? ` That’s well past ${target}, so it’s a bigger step than usual.` : ''
     return {
       kind: 'weight',
       title: !assisted ? `Go up to ${kg(to)} ${u}` : next > 0 ? `Take some help off: ${kg(next)} ${u}` : 'Try it without assistance',
-      why: `${got}${note} ${big ? 'It’s a big jump, so fewer reps at first is fine.' : `Aim for ${low}–${target} reps.`}`,
+      why: `${got}${note}${then} ${big ? 'It’s a big jump, so fewer reps at first is fine.' : `Aim for ${low}–${target} reps.`}`,
       fill: to > 0 ? { weight: to, from: top } : undefined,
     }
   }

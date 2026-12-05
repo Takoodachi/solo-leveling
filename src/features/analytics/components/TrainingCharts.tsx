@@ -10,6 +10,7 @@ import { useWeeklyVolume, useLiftedExercises, useOneRmHistory } from '../hooks/u
 import { tooltipStyle, axisTick, compactNumber, dayLabel, scrub, lineCursor, barCursor } from '../chartStyles'
 import ChartCard from './ChartCard'
 import LiftPicker from './LiftPicker'
+import Segmented from '@/components/Segmented'
 
 export function WeeklyVolumeCard() {
   const weeks = useWeeklyVolume(8)
@@ -60,7 +61,11 @@ export function OneRmCard() {
   const [params] = useSearchParams()
   const [picked, setPicked] = useState<string | null>(() => params.get('lift'))
   const exerciseId = picked && lifts?.some(l => l.exercise.uuid === picked) ? picked : lifts?.[0]?.exercise.uuid
-  const points = useOneRmHistory(exerciseId)
+  const lines = useOneRmHistory(exerciseId)
+  // A machine at two gyms or more: one line each, the gym picked last kept from lift to lift
+  const [gym, setGym] = useState<string>()
+  const line = lines?.find(l => l.gym === gym) ?? lines?.[0]
+  const points = line?.points
   const unit = useUnits(s => s.weight)
 
   return (
@@ -70,6 +75,15 @@ export function OneRmCard() {
       ) : (
         <>
           <LiftPicker lifts={lifts} selectedId={exerciseId} onSelect={setPicked} />
+          {lines && lines.length > 1 && line?.gym && (
+            <Segmented
+              size="sm"
+              value={line.gym}
+              options={lines.flatMap(l => (l.gym ? [{ value: l.gym, label: l.name ?? '' }] : []))}
+              onChange={setGym}
+              className="mb-2"
+            />
+          )}
           <div className="h-48">
             <AfterSlide className="h-full">
               <ResponsiveContainer width="100%" height="100%">

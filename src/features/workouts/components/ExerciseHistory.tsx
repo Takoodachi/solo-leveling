@@ -25,11 +25,14 @@ export default function ExerciseHistory({ exercise }: { exercise: Exercise }) {
         <>
           <h4 className={heading}>Best</h4>
           <ul className="flex flex-col gap-1.5 rounded-2xl bg-secondary px-3 py-2.5 text-sm">
-            {history.bests.map(b => (
-              <li key={b.label} className="flex items-baseline gap-2">
+            {history.bests.map((b, i) => (
+              <li key={i} className="flex items-baseline gap-2">
                 <span className="w-16 shrink-0 text-xs text-muted-foreground">{b.label}</span>
                 <span className="min-w-0 flex-1 font-semibold">{b.value}</span>
-                <span className="shrink-0 text-xs text-muted-foreground">{b.day}</span>
+                <span className="shrink-0 text-right text-xs text-muted-foreground">
+                  {b.day}
+                  {b.gym && <span className="block">{b.gym}</span>}
+                </span>
               </li>
             ))}
           </ul>
@@ -42,7 +45,10 @@ export default function ExerciseHistory({ exercise }: { exercise: Exercise }) {
       <ul className="flex flex-col divide-y divide-foreground/5">
         {history.sessions.map(s => (
           <li key={s.workoutId} className="flex gap-3 py-2 text-sm first:pt-0 last:pb-0">
-            <span className="w-20 shrink-0 text-muted-foreground">{s.day}</span>
+            <span className="w-20 shrink-0 text-muted-foreground">
+              {s.day}
+              {s.gym && <span className="block truncate text-xs">{s.gym}</span>}
+            </span>
             <span className="min-w-0 flex-1 font-medium">{s.sets.join('  ·  ')}</span>
           </li>
         ))}

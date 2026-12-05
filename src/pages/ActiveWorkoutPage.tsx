@@ -33,6 +33,8 @@ import { extraOn } from '@/features/settings/extras'
 import { restAfterSet } from '@/features/workouts/autoRest'
 import type { BlockDraft } from '@/features/workouts/types'
 import { useRanks } from '@/features/ranks/useRanks'
+import { gymKey, gymsOf, rankedGym, splitsByGym } from '@/features/workouts/gyms'
+import GymPill from '@/features/workouts/components/GymPill'
 import type { Exercise } from '@/types'
 
 /** The session clock, on its own: its tick every second draws this again and not the whole workout. */
@@ -85,15 +87,18 @@ export default function ActiveWorkoutPage() {
   const rankOf = new Map(ranks?.lifts.map(l => [l.exerciseId, l.rank]))
   const rankContext = ranks?.sex && ranks.bodyKg ? { sex: ranks.sex, bodyKg: ranks.bodyKg } : null
 
+  // Machines are ranked at one gym only (gyms.ts)
+  const ranksHere = (exercise: Exercise) => !splitsByGym(exercise) || gymKey(draft) === rankedGym(gymsOf(settings))
+
   async function handleAddExercise(exercise: Exercise) {
-    addBlock(exercise, { restSec: defaultRest, ...(await blockHistory(exercise.uuid)) })
+    addBlock(exercise, { restSec: defaultRest, ...(await blockHistory(exercise.uuid, gymKey(draft))) })
   }
 
   // The new exercise takes the old one's place; sets already ticked stay logged under the old one
   async function handleReplace(exercise: Exercise) {
     if (!replacing || replacing.exercise.uuid === exercise.uuid) return
     const { idx } = replacing
-    const history = await blockHistory(exercise.uuid)
+    const history = await blockHistory(exercise.uuid, gymKey(draft))
     const old = useWorkoutStore.getState().draft?.blocks[idx]
     if (!old || old.exercise.uuid !== replacing.exercise.uuid) return
     const undo = replaceBlock(idx, replacementBlock(old, exercise, history))
@@ -157,6 +162,7 @@ export default function ActiveWorkoutPage() {
                   </>
                 )}
                 <span>· {doneSets}/{allSets.length} sets</span>
+                <GymPill />
               </p>
             </div>
             {!editing && <MusicButton />}
@@ -221,7 +227,7 @@ export default function ActiveWorkoutPage() {
                         sex={ranks?.status === 'ready' ? ranks.sex ?? undefined : undefined}
                       />
                     ) : (
-                      <ExerciseLogCard {...card} onSetDone={handleSetDone} liftRank={rankOf.get(block.exercise.uuid)} rankContext={rankContext} lifts={ranks?.lifts} />
+                      <ExerciseLogCard {...card} onSetDone={handleSetDone} liftRank={rankOf.get(block.exercise.uuid)} rankContext={rankContext} lifts={ranks?.lifts} ranked={ranksHere(block.exercise)} />
                     )}
                   </div>
                 )

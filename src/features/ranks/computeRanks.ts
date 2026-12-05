@@ -3,6 +3,7 @@ import { db } from '@/db'
 import { allSets, cached, exercisesById, workoutsById } from '@/db/read'
 import type { BodyMetric, WeightUnit, Workout } from '@/types'
 import { fromKg, shownWeight } from '@/features/workouts/units'
+import { gymKey, gymsOf, rankedGym, splitsByGym } from '@/features/workouts/gyms'
 import { XP } from '@/lib/xp'
 import { toDateStr } from '@/lib/date'
 import { formatClock, formatKm } from '@/lib/cardio'
@@ -104,6 +105,12 @@ const loadInputs = cached([db.settings, db.bodyMetrics, db.workoutSets, db.worko
   // exercises (`anyOf`) walked them a row at a time, seven times slower
   const [sets, workoutOf, exerciseOf] = await Promise.all([allSets(), workoutsById(), exercisesById()])
   const bodyOn = bodyweightLookup(weights)
+  // Machines are ranked at one gym only: another's read differently (workouts/gyms.ts)
+  const ranked = rankedGym(gymsOf(settings))
+  const otherMachine = (exerciseId: string, workout: Workout) => {
+    const exercise = gymKey(workout) !== ranked ? exerciseOf.get(exerciseId) : undefined
+    return !!exercise && splitsByGym(exercise)
+  }
 
   const rated: RatedSet[] = []
   const runs: RatedRun[] = []
@@ -116,7 +123,7 @@ const loadInputs = cached([db.settings, db.bodyMetrics, db.workoutSets, db.worko
     }
     const std = standardFor(s.exerciseId)
     // A drop set, rest-pause or partials row carries a set on and never ranks (workouts/setKinds.ts)
-    if (!workout || !std || s.kind) continue
+    if (!workout || !std || s.kind || otherMachine(s.exerciseId, workout)) continue
     const rating = rateSet(std, s, sex, bodyOn(workout.date) ?? latest.weightKg)
     if (rating > 0) rated.push({ exerciseId: s.exerciseId, workout, rating, weight: s.weight, reps: s.reps, duration: s.duration })
   }

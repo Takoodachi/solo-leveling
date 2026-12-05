@@ -1,6 +1,6 @@
 import {
   Award, Bell, ClipboardList, BicepsFlexed, CalendarCheck, CalendarDays, ChartColumn, CirclePause, ChartLine, ChartPie, Cloud, Dumbbell, Eye,
-  Footprints, GlassWater, Goal, HeartPulse, History, House, LayoutGrid, Lightbulb, ListChecks, ListPlus, Medal, Music2, PanelBottom, Palette, PersonStanding,
+  Footprints, GlassWater, Goal, HeartPulse, History, House, LayoutGrid, Lightbulb, ListChecks, ListPlus, MapPin, Medal, Music2, PanelBottom, Palette, PersonStanding,
   Play, Radar, Ruler, Scale, Settings, Smartphone, Target, Timer, ToggleRight, TrendingUp, Trophy, UserRound, UtensilsCrossed, Zap,
   type LucideIcon,
 } from 'lucide-react'
@@ -49,6 +49,7 @@ export const SETTING_ENTRIES: Entry[] = [
   { id: 'weight-unit', title: 'Weight in kg or lb', subtitle: 'Settings › Units', keywords: 'units unit kg kgs kilograms kilos lb lbs pounds metric imperial weight weights bodyweight lifting lifted heavy', Icon: Scale, to: '/settings#units--weight' },
   { id: 'height-unit', title: 'Height in cm or feet', subtitle: 'Settings › Units', keywords: 'units unit height tall cm centimetres centimeters metres feet foot ft inches inch metric imperial', Icon: Ruler, to: '/settings#units--height' },
   { id: 'workout-tips', title: 'Tips during workouts', subtitle: 'Settings › Workouts', keywords: 'suggestions hints progression weight reps increase recommend advice personal best record pr pace target goal', Icon: Lightbulb, to: '/settings#workouts' },
+  { id: 'gyms', title: 'Gyms', subtitle: 'Settings › Workouts', keywords: 'gym gyms second location machine machines cable cables calibrated calibration ranked', Icon: MapPin, to: '/settings#workouts--gyms' },
   { id: 'music-app', title: 'Music app', subtitle: 'Settings › Workouts', keywords: 'music song songs playlist spotify youtube apple amazon soundcloud player skip pause', Icon: Music2, to: '/settings#workouts' },
   { id: 'workout-screen', title: 'Workout screen layout', subtitle: 'Settings › Workouts', keywords: 'rest timer music controls position top bottom move place logger', Icon: Dumbbell, to: '/settings#workouts' },
   { id: 'theme', title: 'Theme', subtitle: 'Settings › Theme', keywords: `dark light mode colour colours color colors palette appearance look accent bright night custom own ${THEMES.map(t => t.name).join(' ')}`, Icon: Palette, to: '/settings#theme' },

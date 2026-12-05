@@ -47,9 +47,11 @@ interface Props extends BlockCardProps {
   rankContext: RankContext | null
   /** Every ranked lift of the lifter's: a lift never logged takes its first weight from them (startWeight.ts). */
   lifts?: RankedLift[]
+  /** False for a machine at a gym whose machines don't count for ranks (gyms.ts): no live rank or rank-up. */
+  ranked?: boolean
 }
 
-export default function ExerciseLogCard({ onSetDone, liftRank, rankContext, lifts, ...card }: Props) {
+export default function ExerciseLogCard({ onSetDone, liftRank, rankContext, lifts, ranked = true, ...card }: Props) {
   const { block, blockIdx } = card
   const { addSet, removeSet, moveSet, updateSet, toggleDone, foldWhenDone, fillSets, setUnit, setEffort, draft } = useWorkoutStore()
   // Hold a set (anywhere but its fields and its tick) to carry it to another place in the exercise
@@ -65,7 +67,8 @@ export default function ExerciseLogCard({ onSetDone, liftRank, rankContext, lift
   const kgSets = setsInKg(block.sets, block.unit)
   const lastSets = lastSetsOf(block)
   // Drop sets, rest-pause and partials never count toward a rank or a best (setKinds.ts)
-  const rank = rankContext ? liveRank(block.exercise.uuid, kgSets.filter(s => s.done && !s.kind), liftRank, rankContext) : liftRank
+  const rankCtx = ranked ? rankContext : null
+  const rank = rankCtx ? liveRank(block.exercise.uuid, kgSets.filter(s => s.done && !s.kind), liftRank, rankCtx) : ranked ? liftRank : undefined
   // Auto rest (Settings → Extras): the rest is picked from the movement and the set, not the routine's time
   const auto = extraOn('autoRest', settings?.extras)
   const autoPick = auto ? autoRest(block.exercise) : null
@@ -97,7 +100,7 @@ export default function ExerciseLogCard({ onSetDone, liftRank, rankContext, lift
         planned: Number(block.sets[nextIdx].reps) || block.lastSets?.[nextIdx]?.reps || block.targetReps,
         best: kgSets.reduce((best, s) => (s.done && !s.kind ? Math.max(best, est1RM(Number(s.weight) || 0, Number(s.reps) || 0)) : best), block.best ?? 0),
         rank,
-        ctx: rankContext,
+        ctx: rankCtx,
         assisted: /assisted/i.test(block.exercise.name),
       })
     : null
@@ -136,9 +139,9 @@ export default function ExerciseLogCard({ onSetDone, liftRank, rankContext, lift
   }
 
   function announceRankUp(setIdx: number) {
-    if (!rankContext || block.sets[setIdx]?.kind) return
+    if (!rankCtx || block.sets[setIdx]?.kind) return
     const others = kgSets.filter((s, i) => s.done && i !== setIdx && !s.kind)
-    const up = rankUpFromSet(block.exercise.uuid, kgSets[setIdx], others, liftRank, rankContext)
+    const up = rankUpFromSet(block.exercise.uuid, kgSets[setIdx], others, liftRank, rankCtx)
     if (!up) return
     toast(up.from ? `Rank up! ${up.to.label}` : `Ranked ${up.to.label}`, {
       description: up.from ? `${block.exercise.name} · was ${up.from.label}` : block.exercise.name,

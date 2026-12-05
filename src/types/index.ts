@@ -176,6 +176,7 @@ export interface Settings {
   health?: HealthPrefs // the Android app's Samsung Health link, so a fresh install asks for background access again by itself
   extras?: Extras // what the app does by itself, each switchable (Settings → Extras; unset = all on)
   weekPlans?: WeekPlan[] // saved weekly plans, at most one in use (features/workouts/plans.ts)
+  gyms?: Gym[] | null // the gyms trained at, whose machines keep their own numbers (features/workouts/gyms.ts)
   updatedAt?: number
   syncPending?: boolean
 }
@@ -265,11 +266,20 @@ export interface WeekPlan {
   active?: boolean
 }
 
+/** A gym trained at (features/workouts/gyms.ts): machines and cables keep their numbers apart at each. */
+export interface Gym {
+  id: string
+  name: string
+  /** Its machines are the ones that count for ranks (unset on every gym = the first). */
+  ranked?: boolean
+}
+
 export interface Workout {
   uuid: string
   date: string // YYYY-MM-DD
   name?: string
   routineId?: string
+  gym?: string | null // the gym it was at (unset = the first gym; features/workouts/gyms.ts)
   notes: string
   durationMin: number
   startedAt?: number

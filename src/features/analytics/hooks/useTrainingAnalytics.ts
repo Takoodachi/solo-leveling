@@ -5,6 +5,7 @@ import { allSets, exercisesById, setsOfWorkouts, workoutsById } from '@/db/read'
 import type { Exercise } from '@/types'
 import { est1RM, setVolume } from '@/lib/workoutMath'
 import { lastNDays, toDateStr } from '@/lib/date'
+import { gymKey, gymName, gymsOf, rankedGym, splitsByGym } from '@/features/workouts/gyms'
 
 export interface WeekVolume {
   /** The week's Monday (YYYY-MM-DD). */
@@ -60,21 +61,45 @@ export interface OneRmPoint {
   topReps: number
 }
 
-/** Best estimated 1RM per workout for one exercise, oldest first. */
-export function useOneRmHistory(exerciseId: string | undefined): OneRmPoint[] | undefined {
+/** One line of a lift's strength chart: a machine's at one gym, once there are two (workouts/gyms.ts). */
+export interface OneRmLine {
+  /** The gym it's at, for a machine with two gyms or more. */
+  gym?: string
+  name?: string
+  points: OneRmPoint[]
+}
+
+/** A lift's best est. 1RM per session, oldest first; a machine's apart at each gym, the ranked gym's first. */
+export function useOneRmHistory(exerciseId: string | undefined): OneRmLine[] | undefined {
   return useLiveQuery(async () => {
     if (!exerciseId) return []
-    const sets = await db.workoutSets.where('exerciseId').equals(exerciseId).toArray()
-    const workoutOf = await workoutsById()
-    const best = new Map<string, OneRmPoint>()
+    const [sets, workoutOf, exerciseOf, settings] = await Promise.all([
+      db.workoutSets.where('exerciseId').equals(exerciseId).toArray(),
+      workoutsById(),
+      exercisesById(),
+      db.settings.get(1),
+    ])
+    const gyms = gymsOf(settings)
+    const exercise = exerciseOf.get(exerciseId)
+    const split = gyms.length > 1 && !!exercise && splitsByGym(exercise)
+    const lines = new Map<string, Map<string, OneRmPoint>>()
     for (const s of sets) {
-      const date = workoutOf.get(s.workoutId)?.date
-      if (!date || !s.weight || !s.reps || s.kind) continue // a drop set or the like isn't a strength mark (workouts/setKinds.ts)
+      const workout = workoutOf.get(s.workoutId)
+      if (!workout || !s.weight || !s.reps || s.kind) continue // a drop set or the like isn't a strength mark (workouts/setKinds.ts)
+      const gym = split ? gymKey(workout) : ''
+      const best = lines.get(gym) ?? new Map<string, OneRmPoint>()
+      lines.set(gym, best)
       const e = est1RM(s.weight, s.reps)
-      const cur = best.get(date)
-      if (!cur || e > cur.est1RM) best.set(date, { date, est1RM: Math.round(e * 10) / 10, topWeight: s.weight, topReps: s.reps })
+      const cur = best.get(workout.date)
+      if (!cur || e > cur.est1RM) best.set(workout.date, { date: workout.date, est1RM: Math.round(e * 10) / 10, topWeight: s.weight, topReps: s.reps })
     }
-    return [...best.values()].sort((a, b) => a.date.localeCompare(b.date))
+    const ranked = rankedGym(gyms)
+    return [...lines]
+      .sort(([a], [b]) => Number(b === ranked) - Number(a === ranked))
+      .map(([gym, best]) => ({
+        ...(gym ? { gym, name: gymName(gyms, gym) } : {}),
+        points: [...best.values()].sort((a, b) => a.date.localeCompare(b.date)),
+      }))
   }, [exerciseId])
 }
 
