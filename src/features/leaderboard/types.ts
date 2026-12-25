@@ -28,6 +28,9 @@ export interface LeaderboardSnapshot {
   highlights: Highlight[]
   /** Profile photo: a small JPEG data URL (absent = initials). Check with safeAvatar before drawing. */
   avatar?: string
+  /** What they wear: an achievement's key as a title, a tier's key as a frame around the photo. Read them through features/settings/flair.ts. */
+  title?: string
+  frame?: string
   /** Their routines, for friends to look through and copy. Read a friend's through cleanSharedRoutines. */
   routines?: SharedRoutine[]
 }

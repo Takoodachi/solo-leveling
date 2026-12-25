@@ -29,8 +29,8 @@ export default function SpotHeader({ draft, doneSets, totalSets, onClose, onCust
           />
           <p className="mt-0.5 flex items-center gap-1.5 whitespace-nowrap text-xs text-muted-foreground">
             <SessionClock startedAt={draft.startedAt} />
-            <span aria-hidden="true">·</span>
-            <span aria-label={`${doneSets} of ${totalSets} sets done`}>{doneSets}/{totalSets}</span>
+            {/* A narrow phone keeps the gym's name instead: the bars below say how far along it is */}
+            <span aria-label={`${doneSets} of ${totalSets} sets done`} className="max-[379px]:hidden">· {doneSets}/{totalSets}</span>
             <GymPill plain />
           </p>
         </div>

@@ -1,5 +1,6 @@
 import { Plus } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import QuickActionsEditor from '@/components/QuickActionsEditor'
 import { HOME_TAB, NAV_CHOICES, NAV_ORDER, SETTINGS_TAB, navTabsFrom, type NavTab } from '@/components/navTabs'
 import type { NavTabId } from '@/types'
 import { useSettings } from '../hooks/useSettings'
@@ -8,12 +9,12 @@ function PreviewTab({ tab }: { tab: NavTab }) {
   return (
     <span className="flex flex-col items-center gap-1 text-muted-foreground">
       <tab.Icon size={20} strokeWidth={1.8} />
-      <span className="max-w-full truncate text-[10px] font-medium leading-none">{tab.label}</span>
+      <span className="max-w-full truncate text-[0.625rem] font-medium leading-none">{tab.label}</span>
     </span>
   )
 }
 
-/** Settings → Bottom bar: pick the two pages beside the + button. */
+/** Settings → Bottom bar: pick the two pages beside the + button, and what the + button offers. */
 export default function NavBarCard() {
   const { settings, updateSettings } = useSettings()
   const slots = navTabsFrom(settings)
@@ -63,6 +64,12 @@ export default function NavBarCard() {
         </div>
       ))}
       <p className="text-xs text-muted-foreground">Home and Settings stay at the ends. Pages that aren’t in the bar are listed on your Profile.</p>
+
+      <div id="bottom-bar--add" className="flex flex-col gap-2 border-t border-foreground/[0.06] pt-4">
+        <p className="font-medium">The + button</p>
+        <p className="-mt-1 mb-1 text-xs text-muted-foreground">What it offers. Drag to reorder, switch off what you don’t use.</p>
+        <QuickActionsEditor />
+      </div>
     </div>
   )
 }

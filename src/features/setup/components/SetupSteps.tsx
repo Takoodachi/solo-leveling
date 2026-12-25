@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils'
 import type { GoalType } from '@/features/settings/targetSuggestion'
 import AvatarPicker from '@/features/settings/components/AvatarPicker'
 import { Swatch } from '@/features/settings/components/ThemePicker'
-import { THEMES } from '@/features/settings/themes'
+import { THEMES, type Theme } from '@/features/settings/themes'
 import { paintTheme, useActiveTheme } from '@/features/settings/hooks/useTheme'
 import { homeWidgetDef } from '@/features/dashboard/homeWidgets'
 import { TRACK_CHOICES, setupTargets, withUnits, type SetupForm, type TrackChoice } from '../setup'
@@ -182,9 +182,9 @@ export function TrackStep({ form, onChange }: StepProps) {
 /** The look: picking a theme paints it at once, as a preview; it's saved with the rest at the end. */
 export function ThemeStep({ form, onChange }: StepProps) {
   const active = useActiveTheme().id
-  function pick(id: string) {
-    paintTheme(id, undefined, false)
-    onChange({ theme: id })
+  function pick(theme: Theme) {
+    paintTheme(theme)
+    onChange({ theme: theme.id })
   }
   return (
     <>
@@ -195,7 +195,7 @@ export function ThemeStep({ form, onChange }: StepProps) {
           <p className="eyebrow px-1 text-muted-foreground">{mode === 'dark' ? 'Dark' : 'Light'}</p>
           <div className="grid grid-cols-3 gap-1.5">
             {THEMES.filter(t => t.mode === mode).map(t => (
-              <Swatch key={t.id} theme={t} active={t.id === (form.theme ?? active)} onPick={() => pick(t.id)} />
+              <Swatch key={t.id} theme={t} active={t.id === (form.theme ?? active)} onPick={() => pick(t)} />
             ))}
           </div>
         </div>

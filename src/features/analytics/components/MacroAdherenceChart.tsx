@@ -50,13 +50,13 @@ export default function MacroAdherenceChart({ data, targetKcal }: Props) {
             <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" vertical={false} />
             <XAxis
               dataKey="dateLabel"
-              tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }}
+              tick={{ fontSize: '0.625rem', fill: 'hsl(var(--muted-foreground))' }}
               tickLine={false}
               axisLine={false}
               interval={tickInterval}
             />
             <YAxis
-              tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }}
+              tick={{ fontSize: '0.625rem', fill: 'hsl(var(--muted-foreground))' }}
               tickLine={false}
               axisLine={false}
               width={36}
@@ -83,7 +83,7 @@ export default function MacroAdherenceChart({ data, targetKcal }: Props) {
               label={{
                 value: `${targetKcal} kcal`,
                 position: 'insideTopRight',
-                fontSize: 10,
+                fontSize: '0.625rem',
                 fill: 'hsl(var(--foreground))',
               }}
             />
@@ -91,7 +91,7 @@ export default function MacroAdherenceChart({ data, targetKcal }: Props) {
         </ResponsiveContainer>
       </AfterSlide>
 
-      <div className="flex items-center gap-3 mt-2 text-[11px] text-muted-foreground">
+      <div className="flex items-center gap-3 mt-2 text-[0.6875rem] text-muted-foreground">
         <span className="inline-flex items-center gap-1"><span className="w-2 h-2 rounded-sm bg-primary" /> Protein</span>
         <span className="inline-flex items-center gap-1"><span className="w-2 h-2 rounded-sm bg-carbs" /> Carbs</span>
         <span className="inline-flex items-center gap-1"><span className="w-2 h-2 rounded-sm bg-fat" /> Fat</span>

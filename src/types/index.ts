@@ -135,6 +135,9 @@ export interface HealthPrefs {
   background?: boolean // steps were kept syncing while the app is closed
 }
 
+/** Something the + button can offer (components/quickActions.ts). */
+export type QuickActionId = 'workout' | 'food' | 'weight' | 'steps' | 'water' | 'scan' | 'creatine' | 'magnesium'
+
 /** What the workout screen can leave out (features/settings/look.ts). */
 export type WorkoutPart = 'last' | 'pace' | 'rank' | 'notes' | 'music'
 
@@ -143,6 +146,12 @@ export interface Look {
   workout?: 'classic' // the workout screen from before December 2026 (unset = the new one, one set at a time)
   bigNumbers?: boolean // the new workout screen's weight and reps under each other, with − and +
   hide?: WorkoutPart[] // what the new workout screen leaves out
+  auto?: { day: string; night: string } // one theme for the phone's light mode and one for its dark mode (ids, as `theme`; unset = `theme`, always)
+  corners?: 'soft' | 'sharp' // unset = round
+  text?: 'small' | 'large' // unset = normal
+  add?: QuickActionId[] // what the + button offers, in order (unset = the first five; components/quickActions.ts)
+  title?: string // the achievement worn under the name (its key; features/settings/flair.ts)
+  frame?: string // the rank worn as a frame around the photo (its tier's key)
 }
 
 export interface Settings {

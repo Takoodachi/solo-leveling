@@ -41,13 +41,13 @@ export default function WeekStrip({ days, selected, today, kcalProgress, schedul
               {format(date, 'd')}
             </span>
             {trained ? (
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-foreground text-background">
+              <span className="flex size-[44px] items-center justify-center rounded-full bg-foreground text-background">
                 <Check size={22} strokeWidth={3} />
               </span>
             ) : isSelected ? (
               <ProgressRing value={kcalProgress} size={44} stroke={3} trackColor="hsl(var(--muted-foreground) / 0.35)" className="rounded-full bg-card" />
             ) : (
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-card">
+              <span className="flex size-[44px] items-center justify-center rounded-full bg-card">
                 {planned && <span className="h-1.5 w-1.5 rounded-full bg-primary" />}
               </span>
             )}

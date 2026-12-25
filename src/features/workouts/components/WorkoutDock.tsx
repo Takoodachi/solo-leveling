@@ -31,7 +31,7 @@ function RestRow({ rest }: { rest: Rest }) {
         <Timer size={18} className="text-primary" aria-hidden="true" />
       </span>
       <div className="min-w-0 flex-1 pl-1">
-        <p className="font-heading text-[28px] font-bold leading-none tabular-nums">{formatClock(left / 60)}</p>
+        <p className="font-heading text-[1.75rem] font-bold leading-none tabular-nums">{formatClock(left / 60)}</p>
         {/* "Rest · compound"; "Compound" on a narrow phone, and with failure after it, where the word has no room */}
         <p className="mt-1 truncate text-xs text-muted-foreground">
           {!rest.why || rest.why.includes(' · ') ? rest.why || 'Rest' : <><span className="min-[400px]:hidden">{rest.why}</span><span className="max-[399px]:hidden">Rest · {rest.why.toLowerCase()}</span></>}
@@ -60,7 +60,7 @@ export default function WorkoutDock({ rest, music, small, slotRef }: Props) {
   return (
     <div
       data-dock
-      className="fixed inset-x-0 z-40 mx-auto max-w-md rounded-t-[28px] border-t border-foreground/10 bg-popover px-4 pb-[calc(env(safe-area-inset-bottom)+0.875rem)] pt-3.5 shadow-2xl"
+      className="fixed inset-x-0 z-40 mx-auto max-w-md rounded-t-[calc(1.75rem*var(--round))] border-t border-foreground/10 bg-popover px-4 pb-[calc(env(safe-area-inset-bottom)+0.875rem)] pt-3.5 shadow-2xl"
       // On top of the keyboard where the page itself doesn't shrink for it (useVisibleViewport)
       style={{ bottom: 'calc(100dvh - var(--visible-top) - var(--visible-height))' }}
     >

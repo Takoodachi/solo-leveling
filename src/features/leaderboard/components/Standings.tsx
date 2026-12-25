@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { cn } from '@/lib/utils'
 import RankBadge from '@/features/ranks/components/RankBadge'
+import WornTitle from '@/features/settings/components/WornTitle'
 import { boardOf, profileLink, standings, type BoardKey } from '../boards'
 import type { LeaderboardEntry } from '../types'
 import Avatar from './Avatar'
@@ -39,10 +40,11 @@ export default function Standings({ entries, board: key, weekStart }: Props) {
             return (
               <Link key={p.place} to={profileLink(r.entry)} onClick={open(r.entry)} className="flex min-w-0 flex-col items-center gap-1 text-center">
                 <span className="relative">
-                  <Avatar name={r.entry.name} src={r.entry.snapshot.avatar} me={r.entry.me} size={p.avatar} morph={`board-avatar:${r.entry.userId}`} />
+                  <Avatar name={r.entry.name} src={r.entry.snapshot.avatar} me={r.entry.me} size={p.avatar} flair={r.entry.snapshot} morph={`board-avatar:${r.entry.userId}`} />
                   {tier && <RankBadge tier={tier} size={24} className="absolute -bottom-1 -right-2" />}
                 </span>
                 <span className="w-full truncate text-sm font-semibold">{r.entry.me ? 'You' : r.entry.name}</span>
+                <WornTitle flair={r.entry.snapshot} className="-mt-1 w-full text-[0.6875rem]" />
                 <span className="w-full truncate text-xs font-semibold tabular-nums">{board.value(r.entry.snapshot, weekStart)}</span>
                 <span
                   className={cn('mt-1 flex w-full items-start justify-center rounded-t-2xl pt-1.5 font-heading text-lg font-bold', p.height)}
@@ -68,9 +70,10 @@ export default function Standings({ entries, board: key, weekStart }: Props) {
                   <span className="w-5 shrink-0 text-center text-sm font-semibold text-muted-foreground tabular-nums">
                     {r.score != null ? podium.length + i + 1 : '–'}
                   </span>
-                  <Avatar name={r.entry.name} src={r.entry.snapshot.avatar} me={r.entry.me} size={36} morph={`board-avatar:${r.entry.userId}`} />
+                  <Avatar name={r.entry.name} src={r.entry.snapshot.avatar} me={r.entry.me} size={36} flair={r.entry.snapshot} morph={`board-avatar:${r.entry.userId}`} />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-medium">{r.entry.me ? `${r.entry.name} (you)` : r.entry.name}</span>
+                    <WornTitle flair={r.entry.snapshot} className="text-xs" />
                     <span className="block truncate text-xs text-muted-foreground">{board.detail(r.entry.snapshot, weekStart)}</span>
                   </span>
                   {tier && <RankBadge tier={tier} size={28} />}

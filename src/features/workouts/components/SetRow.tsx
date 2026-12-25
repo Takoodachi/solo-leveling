@@ -109,7 +109,7 @@ export default function SetRow({ number, set, mode, unit = 'kg', last, onChange,
           disabled={set.done && !hold}
           aria-label={hold ? 'Stop the hold' : `Start a ${set.duration || 30} second hold`}
           className={cn(
-            'flex h-11 w-11 items-center justify-center rounded-xl transition-colors disabled:opacity-30',
+            'flex h-11 w-full items-center justify-center rounded-xl transition-colors disabled:opacity-30',
             hold ? 'bg-primary/15 text-primary' : 'bg-secondary text-foreground',
           )}
         >
@@ -123,7 +123,7 @@ export default function SetRow({ number, set, mode, unit = 'kg', last, onChange,
         aria-label={set.done ? 'Mark set not done' : 'Mark set done'}
         aria-pressed={set.done}
         className={cn(
-          'flex h-11 w-11 items-center justify-center rounded-xl transition-all active:scale-90',
+          'flex h-11 w-full items-center justify-center rounded-xl transition-all active:scale-90',
           set.done ? 'bg-primary text-primary-foreground shadow-lg shadow-primary/30' : 'bg-secondary text-muted-foreground',
         )}
       >

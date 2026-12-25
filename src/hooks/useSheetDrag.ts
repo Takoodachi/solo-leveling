@@ -42,8 +42,9 @@ export function useSheetDrag(enabled: boolean, close: () => void) {
       let trail: { t: number; y: number }[] = []
 
       const begin = (x: number, y: number, target: EventTarget | null) => {
-        const range = target instanceof HTMLInputElement && target.type === 'range'
-        tracking = !range && !scrolledUnder(target, sheet)
+        // A slider, or a row dragged by its grip, has the gesture for itself
+        const taken = target instanceof Element && target.closest('input[type="range"], [data-grip]')
+        tracking = !taken && !scrolledUnder(target, sheet)
         dragging = false
         x0 = x
         y0 = y

@@ -6,7 +6,7 @@ interface Props {
   onOpenChange: (open: boolean) => void
 }
 
-const th = 'pb-2 text-right text-[10px] font-semibold uppercase tracking-wider text-muted-foreground'
+const th = 'pb-2 text-right text-[0.625rem] font-semibold uppercase tracking-wider text-muted-foreground'
 const td = 'py-2 text-right tabular-nums text-muted-foreground'
 const tdMav = 'py-2 text-right font-semibold tabular-nums text-primary'
 
@@ -17,7 +17,7 @@ export default function VolumeGuidelinesSheet({ open, onOpenChange }: Props) {
       <SheetContent side="bottom" className="px-5">
         <SheetHeader className="text-left">
           <SheetTitle className="text-2xl">Volume guidelines</SheetTitle>
-          <SheetDescription className="text-[15px] leading-relaxed">
+          <SheetDescription className="text-[0.9375rem] leading-relaxed">
             Research-based weekly set ranges per muscle group for muscle growth.
           </SheetDescription>
         </SheetHeader>

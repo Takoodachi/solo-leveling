@@ -52,7 +52,7 @@ export function TierProgress({ rank, className }: { rank: RankInfo; className?: 
   const riseTip = useRise('tier', 'left')
   return (
     <div className={cn('flex flex-col gap-1.5', className)}>
-      <p className="flex justify-between text-[11px] font-semibold uppercase tracking-wider">
+      <p className="flex justify-between text-[0.6875rem] font-semibold uppercase tracking-wider">
         <span style={{ color: ink(rank.tier.color) }}>{rank.tier.name}</span>
         <span style={{ color: next ? ink(next.color) : undefined }} className={next ? undefined : 'text-muted-foreground'}>{next?.name ?? 'Max'}</span>
       </p>
@@ -77,7 +77,7 @@ export function TierProgress({ rank, className }: { rank: RankInfo; className?: 
         />
       </div>
       {divisions.length > 1 && (
-        <p className="flex text-[10px] font-semibold tabular-nums text-muted-foreground" aria-hidden="true">
+        <p className="flex text-[0.625rem] font-semibold tabular-nums text-muted-foreground" aria-hidden="true">
           {divisions.map(d => (
             <span key={d} className="flex-1 pl-0.5 text-left" style={d === rank.division ? { color: ink(rank.tier.color) } : undefined}>{d}</span>
           ))}

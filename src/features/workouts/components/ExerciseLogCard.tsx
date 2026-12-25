@@ -47,9 +47,9 @@ export default function ExerciseLogCard(props: LiftCardProps) {
     >
       {hint && <ProgressHint hint={hint} onUse={useHint} />}
 
-      <div className="grid items-center gap-2 px-1 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground" style={{ gridTemplateColumns: SET_GRID[mode] }}>
+      <div className="grid items-center gap-2 px-1 pb-1 text-[0.625rem] font-semibold uppercase tracking-wider text-muted-foreground" style={{ gridTemplateColumns: SET_GRID[mode] }}>
         <span className="text-center">Set</span>
-        <span>Previous</span>
+        <span className="truncate">Previous</span>
         {SET_COLUMNS[mode].map(([field, label]) => (
           field === 'weight'
             ? <UnitToggle key={field} unit={block.unit} onChange={changeUnit} />

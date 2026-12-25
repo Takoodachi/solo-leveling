@@ -95,6 +95,8 @@ export async function buildMySnapshot(now = new Date()): Promise<LeaderboardSnap
     week,
     highlights: highlights.sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6),
     ...(settings?.avatar ? { avatar: settings.avatar } : {}),
+    ...(settings?.look?.title ? { title: settings.look.title } : {}),
+    ...(settings?.look?.frame ? { frame: settings.look.frame } : {}),
     ...(routines.length && showsRoutines(settings) ? { routines } : {}),
   }
 }

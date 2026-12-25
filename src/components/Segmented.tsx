@@ -37,7 +37,7 @@ export default function Segmented<T extends string>({ value, options, onChange, 
             onClick={() => onChange(o.value)}
             className={cn(
               'relative min-w-0 flex-1 rounded-full font-semibold transition-colors duration-200',
-              size === 'md' ? 'h-11 text-[15px]' : 'h-9 px-3 text-xs',
+              size === 'md' ? 'h-11 text-[0.9375rem]' : 'h-9 px-3 text-xs',
               active ? 'text-background' : 'text-foreground/80 hover:text-foreground',
             )}
           >

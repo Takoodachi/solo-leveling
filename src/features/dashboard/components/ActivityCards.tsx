@@ -64,7 +64,7 @@ export function CaloriesCard({ eaten, burned, target, macros, macroTargets }: Ca
               <div className="flex h-10 w-2 items-end overflow-hidden rounded-full bg-secondary">
                 <div className={cn('w-full rounded-full', b.fill)} style={{ height: `${Math.min(1, b.v) * 100}%` }} />
               </div>
-              <span className={cn('text-[9px] font-semibold', b.text)}>{b.key}</span>
+              <span className={cn('text-[0.5625rem] font-semibold', b.text)}>{b.key}</span>
             </div>
           ))}
         </div>

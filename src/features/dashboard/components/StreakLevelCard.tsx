@@ -18,7 +18,7 @@ export default function StreakLevelCard() {
         <Flame size={22} className={currentStreak > 0 ? 'fill-primary text-primary' : 'text-muted-foreground'} />
         <div>
           <p className="text-lg font-bold leading-none">{currentStreak}</p>
-          <p className="text-[11px] text-muted-foreground">day streak</p>
+          <p className="text-[0.6875rem] text-muted-foreground">day streak</p>
         </div>
       </div>
       <div className="min-w-0">

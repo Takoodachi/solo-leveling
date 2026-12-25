@@ -4,11 +4,11 @@ import { formatDayDate } from '@/lib/date'
 export const tooltipStyle = {
   background: 'hsl(var(--popover))',
   border: '1px solid hsl(var(--border))',
-  borderRadius: 12,
-  fontSize: 12,
+  borderRadius: 'calc(12px * var(--round))',
+  fontSize: '0.75rem',
 } as const
 
-export const axisTick = { fontSize: 11, fill: 'hsl(var(--muted-foreground))' } as const
+export const axisTick = { fontSize: '0.6875rem', fill: 'hsl(var(--muted-foreground))' } as const
 
 /**
  * Every chart's tooltip, so a finger can drag along a chart and read any day (November 2026, at

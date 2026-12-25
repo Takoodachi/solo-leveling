@@ -16,7 +16,7 @@ export default function SpotCardioCard({ open, onOpen, slot, next, ...props }: C
   return (
     <SpotCard {...props} open={open} onOpen={onOpen} rank={rank}>
       <div ref={list} className="flex flex-col gap-3">
-        {lastText && <p className="text-[13px] text-muted-foreground">Last time {lastText}</p>}
+        {lastText && <p className="text-[0.8125rem] text-muted-foreground">Last time {lastText}</p>}
         <div data-spot className="flex flex-col gap-3">
           {block.sets.map((set, i) => (
             // A logged entry keeps its own button, to take it back

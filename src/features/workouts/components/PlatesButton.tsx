@@ -96,7 +96,7 @@ function Calculator({ unit, initial }: { unit: WeightUnit; initial: string }) {
               {result.perSide.map((plate, i) => (
                 <div
                   key={i}
-                  className="ml-0.5 flex w-7 min-w-0 shrink items-center justify-center rounded-md bg-primary text-[10px] font-bold text-primary-foreground"
+                  className="ml-0.5 flex w-7 min-w-0 shrink items-center justify-center rounded-md bg-primary text-[0.625rem] font-bold text-primary-foreground"
                   style={{ height: `${HEIGHT[unit][plate] ?? 50}%` }}
                 >
                   {plate}

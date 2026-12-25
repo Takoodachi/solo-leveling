@@ -1,15 +1,20 @@
 import { useState } from 'react'
 import { format, parseISO } from 'date-fns'
-import { CalendarCheck, Dumbbell, Flame, Star, Pencil, Check } from 'lucide-react'
+import { CalendarCheck, Check, ChevronRight, Dumbbell, Flame, Pencil, Star } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { useGamification, xpForLevel } from '@/features/gamification/store'
 import { useAuthStore } from '@/features/auth/authStore'
 import { clampPercent } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { useSettings } from '../hooks/useSettings'
+import { useLook } from '../look'
+import { frameTier, wornTitle } from '../flair'
+import { useRanks } from '@/features/ranks/useRanks'
 import { xpFill } from '@/features/gamification/xpFill'
 import { useStartDate } from '@/features/gamification/startDate'
 import AvatarPicker from './AvatarPicker'
+import FlairSheet from './FlairSheet'
+import WornTitle from './WornTitle'
 import { useRise } from '@/hooks/useRise'
 import { useUnsavedChanges } from '@/hooks/useUnsavedChanges'
 import CountUp from '@/components/CountUp'
@@ -26,6 +31,9 @@ export default function ProfileCard() {
   const needed = xpForLevel(level)
   const rise = useRise('xp')
   const started = useStartDate()
+  const look = useLook()
+  const overall = useRanks()?.overall?.rating
+  const [flairOpen, setFlairOpen] = useState(false)
 
   async function saveName() {
     await updateSettings({ displayName: draft.trim() || undefined })
@@ -35,7 +43,7 @@ export default function ProfileCard() {
   return (
     <section className="rounded-3xl bg-card p-5">
       <div className="flex items-center gap-4">
-        <AvatarPicker name={name} src={settings?.avatar} size={72} />
+        <AvatarPicker name={name} src={settings?.avatar} size={72} frame={frameTier(look.frame)} />
         <div className="min-w-0 flex-1">
           {editing ? (
             <form onSubmit={e => { e.preventDefault(); void saveName() }} className="flex items-center gap-2">
@@ -50,6 +58,10 @@ export default function ProfileCard() {
               <Pencil size={15} className="shrink-0 text-muted-foreground" />
             </button>
           )}
+          <button type="button" id="flair" onClick={() => setFlairOpen(true)} className="flex max-w-full items-center gap-1 rounded-lg py-1 text-left text-sm">
+            {wornTitle(look) ? <WornTitle flair={{ ...look, overall }} /> : <span className="font-medium text-primary">Add a title and frame</span>}
+            <ChevronRight size={14} className="shrink-0 text-muted-foreground" />
+          </button>
           <p className="truncate text-sm text-muted-foreground">{email ?? 'Data stays on this device'}</p>
           {settings?.avatar && (
             <button type="button" onClick={() => void updateSettings({ avatar: undefined })} className="-my-1 py-1 text-xs text-muted-foreground hover:text-foreground">
@@ -89,14 +101,15 @@ export default function ProfileCard() {
         <div className="rounded-2xl bg-secondary py-3">
           <Flame size={18} className="mx-auto fill-primary text-primary" />
           <p className="mt-1 font-semibold">{currentStreak}</p>
-          <p className="text-[11px] text-muted-foreground">Streak</p>
+          <p className="text-[0.6875rem] text-muted-foreground">Streak</p>
         </div>
         <div className="rounded-2xl bg-secondary py-3">
           <Flame size={18} className="mx-auto text-muted-foreground" />
           <p className="mt-1 font-semibold">{longestStreak}</p>
-          <p className="text-[11px] text-muted-foreground">Best</p>
+          <p className="text-[0.6875rem] text-muted-foreground">Best</p>
         </div>
       </div>
+      <FlairSheet open={flairOpen} onOpenChange={setFlairOpen} name={name} avatar={settings?.avatar} overall={overall} />
     </section>
   )
 }

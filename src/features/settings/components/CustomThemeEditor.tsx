@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button'
 import Segmented from '@/components/Segmented'
 import { cn } from '@/lib/utils'
 import { CUSTOM_RANGES, cleanCustomTheme, customTokens, hsl, parseHsl, withMode, type Hsl } from '../themeBuilder'
-import { CUSTOM_THEME } from '../themes'
+import { CUSTOM_THEME, resolveTheme } from '../themes'
 import { paintTheme, repaintSavedTheme } from '../hooks/useTheme'
 import ColorSliders from './ColorSliders'
 import Collapse from '@/components/Collapse'
@@ -36,7 +36,7 @@ export default function CustomThemeEditor({ initial, onSave, onCancel }: Props) 
   // The gradient follows the accent until it's given a colour of its own
   const colour: Record<Part, string> = { accent: draft.accent, background: draft.background, gradient: draft.gradient ?? tokens['brand-to'] }
 
-  useEffect(() => paintTheme(CUSTOM_THEME, draft, false), [draft])
+  useEffect(() => paintTheme(resolveTheme(CUSTOM_THEME, draft)), [draft])
 
   // Closing (saved, cancelled or by leaving the page) puts the saved theme back
   const previewing = useRef(false)

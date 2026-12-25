@@ -71,7 +71,7 @@ export default function RunningRankCard({ running, sex, regions }: Props) {
           return (
             <div key={t.key} className="flex w-16 shrink-0 flex-col items-center gap-0.5 rounded-2xl bg-secondary/60 py-2">
               <RankBadge tier={t.key} size={30} locked={!reached} />
-              <span className="text-[10px] font-bold uppercase" style={{ color: ink(t.color) }}>{t.name}</span>
+              <span className="text-[0.625rem] font-bold uppercase" style={{ color: ink(t.color) }}>{t.name}</span>
               <span className="text-xs tabular-nums">{formatClock(fiveKTimeFor(sex, t.min))}</span>
             </div>
           )

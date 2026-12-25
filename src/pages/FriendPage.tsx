@@ -22,6 +22,7 @@ import { TopLifts, WeekTiles } from '@/features/leaderboard/components/FriendSta
 import FriendRoutinesSheet from '@/features/leaderboard/components/FriendRoutinesSheet'
 import { cleanSharedRoutines } from '@/features/leaderboard/sharedRoutines'
 import { ink } from '@/lib/colors'
+import WornTitle from '@/features/settings/components/WornTitle'
 
 /** A friend's shared profile (or your own, as friends see it). */
 export default function FriendPage() {
@@ -58,7 +59,7 @@ export default function FriendPage() {
   return (
     <FullScreen className="flex flex-col gap-6">
       <PageHeader back="/leaderboard" eyebrow={self ? 'What friends see' : undefined} title={self ? 'Your profile' : entry.name}
-        action={<Avatar name={entry.name} src={s.avatar} me={self} size={44} morph={`profile-avatar:${entry.userId}`} />}
+        action={<Avatar name={entry.name} src={s.avatar} me={self} size={36} flair={s} morph={`profile-avatar:${entry.userId}`} />}
       />
 
       <section
@@ -71,6 +72,7 @@ export default function FriendPage() {
         <h2 className="font-heading text-2xl font-bold uppercase tracking-wide" style={overall ? { color: ink(overall.tier.color) } : undefined}>
           {overall?.label ?? 'Unranked'}
         </h2>
+        <WornTitle flair={s} />
         <p className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
           Level {s.level}
           <span>·</span>

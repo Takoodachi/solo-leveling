@@ -10,6 +10,7 @@
  */
 
 import { setSystemBarStyle } from '@/lib/native'
+import type { Settings } from '@/types'
 import { cleanCustomTheme, customTokens, deriveTokens, parseHsl, type Hsl } from './themeBuilder'
 
 export type ThemeMode = 'dark' | 'light'
@@ -142,7 +143,7 @@ export const THEMES: Theme[] = [
 export const CUSTOM_THEME = 'custom'
 const THEME_KEY = 'solo:theme'
 const CUSTOM_KEY = 'solo:customTheme'
-/** The three colours the launch screen is drawn in (index.html reads them before any of the app's code is here). */
+/** The three colours the launch screen is drawn in, by day and by night (index.html reads them before any of the app's code is here). */
 const LAUNCH_KEY = 'solo:launch'
 
 export function themeById(id: string | undefined | null): Theme {
@@ -158,6 +159,32 @@ export function customTheme(custom: unknown): Theme | null {
 /** The theme a setting means: a preset, or the custom one when that's chosen and saved. */
 export function resolveTheme(id: string | undefined | null, custom?: unknown): Theme {
   return (id === CUSTOM_THEME ? customTheme(custom) : null) ?? themeById(id)
+}
+
+/** The phone's dark mode, on or off. */
+export const phoneDark = () => window.matchMedia('(prefers-color-scheme: dark)')
+
+/** What's saved about the theme: one, or one for day and one for night (`look.auto`). */
+export type ThemeChoice = Pick<Settings, 'theme' | 'customTheme' | 'look'>
+
+/** The theme for the phone's light mode and the one for its dark mode: the same one twice when a single theme is chosen. */
+export function dayAndNight(choice: ThemeChoice | undefined): [day: Theme, night: Theme] {
+  const { day, night } = choice?.look?.auto ?? { day: choice?.theme, night: choice?.theme }
+  return [resolveTheme(day, choice?.customTheme), resolveTheme(night, choice?.customTheme)]
+}
+
+/** The theme a saved choice means right now. */
+export const themeNow = (choice: ThemeChoice | undefined): Theme => dayAndNight(choice)[phoneDark().matches ? 1 : 0]
+
+const hueOf = (t: Theme) => parseHsl(t.vars.primary)?.[0] ?? 0
+
+/** The preset of a mode whose accent is nearest in hue to a theme's. */
+export function nearestPreset(theme: Theme, mode: ThemeMode): Theme {
+  const apart = (t: Theme) => {
+    const d = Math.abs(hueOf(t) - hueOf(theme)) % 360
+    return Math.min(d, 360 - d)
+  }
+  return THEMES.filter(t => t.mode === mode).reduce((best, t) => (apart(t) < apart(best) ? t : best))
 }
 
 /** "H S% L%" → "#rrggbb" (for the browser's theme-color, which wants a plain colour). */
@@ -177,12 +204,8 @@ let active: Theme = THEMES[0]
 /** The theme on screen right now. */
 export const activeTheme = () => active
 
-/**
- * Paint the app in a theme. `remember` keeps it for this device's next launch; a preview (the
- * custom theme while it's being edited) leaves that alone.
- */
-export function applyTheme(id: string | undefined | null, custom?: unknown, remember = true): void {
-  const t = resolveTheme(id, custom)
+/** Paint the app in a theme. */
+export function applyTheme(t: Theme): void {
   active = t
   const root = document.documentElement
   for (const [k, v] of Object.entries(t.vars)) root.style.setProperty(`--${k}`, v)
@@ -193,11 +216,15 @@ export function applyTheme(id: string | undefined | null, custom?: unknown, reme
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', background)
   document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', t.mode)
   setSystemBarStyle(t.mode, background)
-  if (!remember) return
+}
+
+/** Keeps the saved choice for this device's next launch, which starts before the settings can be read. */
+export function rememberTheme(choice: ThemeChoice): void {
+  const both = dayAndNight(choice)
   try {
-    localStorage.setItem(THEME_KEY, t.id)
-    localStorage.setItem(LAUNCH_KEY, JSON.stringify({ background: t.vars.background, foreground: t.vars.foreground, primary: t.vars.primary }))
-    if (t.id === CUSTOM_THEME) localStorage.setItem(CUSTOM_KEY, JSON.stringify(custom))
+    localStorage.setItem(THEME_KEY, both.map(t => t.id).join(' '))
+    localStorage.setItem(LAUNCH_KEY, JSON.stringify(both.map(({ vars }) => ({ background: vars.background, foreground: vars.foreground, primary: vars.primary }))))
+    if (both.some(t => t.id === CUSTOM_THEME)) localStorage.setItem(CUSTOM_KEY, JSON.stringify(choice.customTheme))
   } catch {
     // storage unavailable: the synced setting still applies after load
   }
@@ -205,13 +232,13 @@ export function applyTheme(id: string | undefined | null, custom?: unknown, reme
 
 /** Paint the theme this device last used (before React renders, so there's no flash). */
 export function applyCachedTheme(): void {
-  let id: string | null = null
-  let custom: unknown = null
+  const choice: ThemeChoice = {}
   try {
-    id = localStorage.getItem(THEME_KEY)
-    if (id === CUSTOM_THEME) custom = JSON.parse(localStorage.getItem(CUSTOM_KEY) ?? 'null')
+    const [day, night = day] = (localStorage.getItem(THEME_KEY) ?? '').split(' ') // one id, from before there could be two
+    choice.look = { auto: { day, night } }
+    if (day === CUSTOM_THEME || night === CUSTOM_THEME) choice.customTheme = JSON.parse(localStorage.getItem(CUSTOM_KEY) ?? 'null')
   } catch {
     // storage unavailable or a broken copy: the default theme, until the setting loads
   }
-  applyTheme(id, custom, false)
+  applyTheme(themeNow(choice))
 }

@@ -161,7 +161,7 @@ export async function savedSetup(): Promise<SetupForm> {
     days: spreadDays(perWeek),
     track: TRACK_CHOICES.filter(c => c.cards.some(card => cards.includes(card))).map(c => c.id),
     targets: targets ? fieldsOf(targets) : null,
-    theme: settings?.theme,
+    theme: settings?.look?.auto ? undefined : settings?.theme, // one for day and one for night: only picking here changes that
   }
 }
 
@@ -183,7 +183,7 @@ export async function finishSetup(form: SetupForm | null, redo = false): Promise
     const weight = weightOf(form)
     if (form.name.trim()) settings.displayName = form.name.trim().slice(0, 40)
     if (form.avatar) settings.avatar = form.avatar
-    if (form.theme) settings.theme = form.theme
+    if (form.theme) Object.assign(settings, { theme: form.theme, look: { ...(await db.settings.get(1))?.look, auto: undefined } })
     const chosen = cardsFor(form.track)
     settings.homeWidgets = withTrackers(redo ? homeWidgetsFrom(await db.settings.get(1)) : DEFAULT_HOME_WIDGETS, chosen)
     if (form.sex) settings.sex = form.sex

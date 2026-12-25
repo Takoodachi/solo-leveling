@@ -48,7 +48,7 @@ export default function HeadToHead({ me, them, name }: Props) {
         {rows.map(r => (
           <li key={r.key} className="grid grid-cols-[1fr_4.5rem_1fr] items-end gap-2">
             <Side rating={r.a} win={(r.a ?? 0) >= (r.b ?? 0)} align="left" />
-            <span className="pb-0.5 text-center text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{r.label}</span>
+            <span className="pb-0.5 text-center text-[0.6875rem] font-semibold uppercase tracking-wide text-muted-foreground">{r.label}</span>
             <Side rating={r.b} win={(r.b ?? 0) >= (r.a ?? 0)} align="right" />
           </li>
         ))}

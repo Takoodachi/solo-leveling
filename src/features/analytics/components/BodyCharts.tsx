@@ -49,7 +49,7 @@ export function WeightTrendCard() {
                 <Area type="monotone" dataKey="trend" stroke="hsl(var(--primary))" strokeWidth={2} fill="url(#wFill)" />
                 <Area type="monotone" dataKey="weight" stroke="none" fill="none" dot={{ r: 2.5, fill: 'hsl(var(--muted-foreground))', strokeWidth: 0 }} activeDot={{ r: 4 }} isAnimationActive={false} />
                 {/* The goal, dashed; its label on the side facing the weigh-ins, clear of the dates and the top edge */}
-                {goal != null && <ReferenceLine y={bodyWeight(goal, unit)} ifOverflow="extendDomain" stroke="hsl(var(--foreground))" strokeDasharray="4 4" label={{ value: `Goal ${bodyText(goal, unit)}`, position: goal < (trend ?? goal) ? 'insideBottomRight' : 'insideTopRight', fontSize: 10, fill: 'hsl(var(--foreground))' }} />}
+                {goal != null && <ReferenceLine y={bodyWeight(goal, unit)} ifOverflow="extendDomain" stroke="hsl(var(--foreground))" strokeDasharray="4 4" label={{ value: `Goal ${bodyText(goal, unit)}`, position: goal < (trend ?? goal) ? 'insideBottomRight' : 'insideTopRight', fontSize: '0.625rem', fill: 'hsl(var(--foreground))' }} />}
               </AreaChart>
             </ResponsiveContainer>
           </AfterSlide>

@@ -17,7 +17,7 @@ export function CompactHint({ hint, onUse }: Omit<Props, 'className'>) {
   const [full, setFull] = useState(false)
   const Icon = ICON[hint.kind]
   return (
-    <div className="mt-2.5 flex items-start gap-2 text-[13px] leading-snug">
+    <div className="mt-2.5 flex items-start gap-2 text-[0.8125rem] leading-snug">
       <Icon size={15} className="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
       <button type="button" onClick={() => setFull(!full)} aria-expanded={full} className={cn('min-w-0 flex-1 text-left', !full && 'line-clamp-2')}>
         <b>{hint.title}.</b> <span className="text-foreground/75">{hint.why}</span>

@@ -2,6 +2,7 @@ import { useRef, useState, type ChangeEvent } from 'react'
 import { Camera } from 'lucide-react'
 import { toast } from 'sonner'
 import Avatar from '@/components/Avatar'
+import type { Tier } from '@/features/ranks/tiers'
 import { avatarFromFile } from '../avatar'
 import { updateSettings } from '../hooks/useSettings'
 
@@ -9,12 +10,13 @@ interface Props {
   name: string
   src?: string
   size?: number
+  frame?: Tier
   /** Given the photo instead of it being saved to the profile (the first-run setup saves everything at the end). */
   onPick?: (avatar: string) => void
 }
 
 /** Tap the avatar to pick a photo; it's cropped square and shrunk before saving. */
-export default function AvatarPicker({ name, src, size = 72, onPick }: Props) {
+export default function AvatarPicker({ name, src, size = 72, frame, onPick }: Props) {
   const input = useRef<HTMLInputElement>(null)
   const [busy, setBusy] = useState(false)
 
@@ -38,7 +40,7 @@ export default function AvatarPicker({ name, src, size = 72, onPick }: Props) {
   return (
     <div className="relative shrink-0">
       <button type="button" onClick={() => input.current?.click()} disabled={busy} aria-label={src ? 'Change photo' : 'Add a photo'} className="block rounded-full">
-        <Avatar name={name} src={src} size={size} className={busy ? 'opacity-60' : undefined} />
+        <Avatar name={name} src={src} size={size} frame={frame} className={busy ? 'opacity-60' : undefined} />
         <span className="absolute -bottom-0.5 -right-0.5 flex h-7 w-7 items-center justify-center rounded-full border-2 border-card bg-foreground text-background">
           <Camera size={14} />
         </span>

@@ -21,7 +21,7 @@ function Tab({ to, label, Icon }: NavTab) {
       {({ isActive }) => (
         <>
           <Icon size={24} strokeWidth={isActive ? 2.4 : 1.8} className={cn(isActive && 'drop-shadow-[0_0_10px_hsl(var(--primary)/0.55)]')} />
-          <span className={cn('text-[11px] font-medium leading-none', !isActive && 'sr-only')}>{label}</span>
+          <span className={cn('text-[0.6875rem] font-medium leading-none', !isActive && 'sr-only')}>{label}</span>
         </>
       )}
     </NavLink>

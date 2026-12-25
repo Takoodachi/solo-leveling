@@ -66,7 +66,7 @@ export default function CafeteriaMenu({ date, mealType, query, onPick }: Props) 
       ) : (
         shown.map(station => (
           <section key={station.name}>
-            <h3 className="px-3 pb-1 pt-3 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{station.name}</h3>
+            <h3 className="px-3 pb-1 pt-3 text-[0.6875rem] font-semibold uppercase tracking-wide text-muted-foreground">{station.name}</h3>
             {station.items.map(item => (
               <button
                 key={item.id}

@@ -68,7 +68,7 @@ export default function OnlineFoodResults({ query, search, online, saved, onSear
 
   return (
     <div className="mt-1">
-      <p className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Online · Open Food Facts</p>
+      <p className="px-3 pb-1 pt-2 text-[0.6875rem] font-semibold uppercase tracking-wider text-muted-foreground">Online · Open Food Facts</p>
       {search.results.length === 0 && (
         <p className="px-3 py-3 text-sm text-muted-foreground">Nothing there for “{query}”. You can create it as a custom food.</p>
       )}
@@ -83,7 +83,7 @@ export default function OnlineFoodResults({ query, search, online, saved, onSear
             <span className="flex items-center gap-1.5">
               <span className="truncate text-sm">{f.name}</span>
               {saved.has(f.barcode) && (
-                <span className="shrink-0 rounded bg-primary/15 px-1.5 py-0.5 text-[10px] font-medium text-primary">Saved</span>
+                <span className="shrink-0 rounded bg-primary/15 px-1.5 py-0.5 text-[0.625rem] font-medium text-primary">Saved</span>
               )}
             </span>
             <span className="block truncate text-xs text-muted-foreground">{describe(f)}</span>

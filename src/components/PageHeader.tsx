@@ -71,7 +71,7 @@ export default function PageHeader({ title, eyebrow, back, action, className, ba
         >
           <div className="mx-auto grid h-11 w-full max-w-md grid-cols-[1fr_minmax(0,auto)_1fr] items-center gap-2 px-4">
             <div className="flex">{backButton}</div>
-            <p className="truncate text-center text-[17px] font-semibold">{title}</p>
+            <p className="truncate text-center text-[1.0625rem] font-semibold">{title}</p>
             <div className="flex justify-end">{action}</div>
           </div>
         </div>

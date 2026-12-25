@@ -53,7 +53,7 @@ export default function WeeklyOverviewCard({ days, today }: Props) {
               </linearGradient>
             </defs>
             <CartesianGrid vertical horizontal={false} stroke="hsl(var(--border))" strokeDasharray="3 5" />
-            <XAxis dataKey="day" interval={0} padding={{ left: 12, right: 12 }} axisLine={false} tickLine={false} tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }} dy={6} />
+            <XAxis dataKey="day" interval={0} padding={{ left: 12, right: 12 }} axisLine={false} tickLine={false} tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: '0.75rem' }} dy={6} />
             <Tooltip
               {...scrub}
               cursor={lineCursor}
