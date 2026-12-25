@@ -3,6 +3,7 @@ import { db } from '@/db'
 import type { Routine } from '@/types'
 import { requestSync, deleteSynced } from '@/lib/sync'
 import { getTemplate, type RoutineTemplate } from '@/data/routineTemplates'
+import { isStretch, type PlannedDay } from '../dayPlan'
 
 export function useRoutines(): Routine[] {
   const routines = useLiveQuery(() => db.routines.orderBy('name').toArray(), [])
@@ -40,21 +41,28 @@ export async function copyTemplate(tpl: RoutineTemplate, scheduleDays: number[] 
   return uuid
 }
 
+const WEEK = [0, 1, 2, 3, 4, 5, 6]
+
 /**
- * Give each weekday in `days` its routine (one routine a day), or rest with null; other days stay
- * as they are. Run it inside a transaction that has `routines`; the caller requests the sync.
+ * Give each weekday in `days` its workout and its stretch (one of each a day), by routine id or
+ * null for none; whatever is left out stays as it is. Run it inside a transaction that has
+ * `routines`; the caller requests the sync.
  */
-export async function assignDays(days: Map<number, string | null>, now = Date.now()): Promise<void> {
+export async function assignDays(days: Map<number, PlannedDay<string | null>>, now = Date.now()): Promise<void> {
   const all = await db.routines.toArray()
   for (const r of all) {
-    if (![...days].some(([d, uuid]) => r.scheduleDays.includes(d) !== (uuid === r.uuid))) continue
-    const scheduleDays = [0, 1, 2, 3, 4, 5, 6].filter(d => (days.has(d) ? days.get(d) === r.uuid : r.scheduleDays.includes(d)))
+    const kind = isStretch(r) ? 'stretch' : 'workout'
+    const scheduleDays = WEEK.filter(d => {
+      const pick = days.get(d)?.[kind]
+      return pick === undefined ? r.scheduleDays.includes(d) : pick === r.uuid
+    })
+    if (WEEK.every(d => scheduleDays.includes(d) === r.scheduleDays.includes(d))) continue
     await db.routines.put({ ...r, scheduleDays, updatedAt: now, syncPending: true })
   }
 }
 
-/** Assign a routine to a weekday (one routine per day), or clear the day with null. */
-export async function setDayRoutine(day: number, routineUuid: string | null): Promise<void> {
-  await db.transaction('rw', db.routines, () => assignDays(new Map([[day, routineUuid]])))
+/** Set a weekday's workout or stretch (or both), or clear it with null. */
+export async function setDayRoutine(day: number, pick: PlannedDay<string | null>): Promise<void> {
+  await db.transaction('rw', db.routines, () => assignDays(new Map([[day, pick]])))
   requestSync()
 }

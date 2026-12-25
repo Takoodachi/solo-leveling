@@ -80,8 +80,8 @@ export async function addSharedRoutine(r: SharedRoutine, withDays = false): Prom
 }
 
 /**
- * Take a friend's week as your own: their planned routines are copied onto their days, and
- * those days are freed in your plan (it holds one routine a day). Your routines all stay.
+ * Take a friend's week as your own: their planned routines (workouts and stretches) are copied
+ * onto their days, and those days are freed in your plan. Your routines all stay.
  */
 export async function adoptWeek(routines: SharedRoutine[]): Promise<void> {
   const planned = routines.filter(r => r.days.length > 0)

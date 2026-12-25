@@ -15,6 +15,7 @@ import { ROUTINE_TEMPLATES } from '@/data/routineTemplates'
 import { useRoutines } from '@/features/workouts/hooks/useRoutines'
 import { useExerciseMap, useRoutineMinutes } from '@/features/workouts/hooks/useExercises'
 import { useWorkoutList } from '@/features/workouts/hooks/useWorkoutHistory'
+import { dayPlan } from '@/features/workouts/dayPlan'
 import { CATEGORIES, CATEGORY_META, WEEKDAY_SHORT, WEEK_ORDER } from '@/features/workouts/categories'
 import { matchScore } from '@/lib/search'
 import CategoryChips from '@/features/workouts/components/CategoryChips'
@@ -56,7 +57,7 @@ export default function WorkoutsPage() {
     .map(x => x.r)
   const templates = byCategory(ROUTINE_TEMPLATES)
   const isTab = useIsNavTab('/workouts')
-  const todayRoutine = routines.find(r => r.scheduleDays.includes(new Date().getDay()))
+  const { workout, stretch } = dayPlan(routines, new Date().getDay())
   // No routines of their own yet (known, not just still loading): the templates come first
   const newcomer = useLiveQuery(() => db.routines.count(), []) === 0
 
@@ -164,7 +165,7 @@ export default function WorkoutsPage() {
         open={startOpen}
         onOpenChange={o => setParams(o ? { start: '1' } : {}, { replace: true })}
         routines={routines}
-        todayRoutine={todayRoutine}
+        today={[workout, stretch].filter(r => !!r)}
       />
     </div>
   )

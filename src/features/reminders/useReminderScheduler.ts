@@ -7,6 +7,7 @@ import { addDays, parseISO } from 'date-fns'
 import { toDateStr } from '@/lib/date'
 import { useAuthStore } from '@/features/auth/authStore'
 import { useWorkoutStore } from '@/features/workouts/store'
+import { dayPlan, dayRoutine, isStretch, planDone } from '@/features/workouts/dayPlan'
 import { DEFAULT_WATER_GOAL_ML } from '@/features/settings/hooks/useSettings'
 import { PLAN_DAYS, planReminders, reminderPrefs, type ReminderFacts, type ReminderPrefs } from './reminders'
 import { deliverPlan } from './deliver'
@@ -30,13 +31,15 @@ async function loadInputs(today: string, working: boolean): Promise<{ prefs: Rem
   // Stretched today: a stretch in any of today's workouts, a cool-down at the end of one included
   const [sets, exerciseOf] = await Promise.all([setsOfWorkouts(workouts.map(w => w.uuid)), exercisesById()])
   const stretched = sets.some(s => exerciseOf.get(s.exerciseId)?.type === 'flexibility')
-  const stretching = routines.filter(r => r.category === 'stretching').sort((a, b) => b.scheduleDays.length - a.scheduleDays.length)[0]
+  const stretching = routines.filter(isStretch).sort((a, b) => b.scheduleDays.length - a.scheduleDays.length)[0]
+  const week = [0, 1, 2, 3, 4, 5, 6]
+  const trained = await planDone(dayRoutine(routines, parseISO(today).getDay()), workouts)
   return {
     prefs: reminderPrefs(settings),
     facts: {
       done: {
-        // A workout in progress counts: no "time to train" halfway through one
-        workout: workouts.length > 0 || working,
+        // A workout in progress counts: no "time to train" halfway through one. A stretch doesn't, with a workout still planned
+        workout: trained || working,
         stretch: stretched || working,
         creatine: !!creatine?.done,
         magnesium: !!magnesium?.done,
@@ -44,7 +47,8 @@ async function loadInputs(today: string, working: boolean): Promise<{ prefs: Rem
         weight: weighIns > 0,
         water: (water?.amount ?? 0) >= (settings?.waterGoalMl ?? DEFAULT_WATER_GOAL_ML),
       },
-      routines: Object.fromEntries(routines.flatMap(r => r.scheduleDays.map(d => [d, r.name]))),
+      routines: Object.fromEntries(week.flatMap(d => { const r = dayRoutine(routines, d); return r ? [[d, r.name]] : [] })),
+      stretches: Object.fromEntries(week.flatMap(d => { const r = dayPlan(routines, d).stretch; return r ? [[d, { id: r.uuid, name: r.name }]] : [] })),
       skipped: daysOf('skip'),
       paused: daysOf('pause'),
       stretchRoutine: stretching && { id: stretching.uuid, name: stretching.name },

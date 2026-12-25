@@ -12,6 +12,7 @@ import { useActiveWorkout } from '@/features/workouts/hooks/useActiveWorkout'
 import { useRoutineMinutes } from '@/features/workouts/hooks/useExercises'
 import type { WorkoutSummary } from '@/features/workouts/hooks/useWorkoutHistory'
 import { useWorkoutStore } from '@/features/workouts/store'
+import type { PlannedDay } from '@/features/workouts/dayPlan'
 import { usePausedUntil } from '@/features/workouts/pause'
 import { PauseActions } from '@/features/workouts/components/PauseTraining'
 import { toneStyle, usePhotoTone } from '@/features/workouts/photoTone'
@@ -24,8 +25,9 @@ interface Props {
   date: string
   isToday: boolean
   isFuture: boolean
-  routine?: Routine
-  /** The user's own stretching routine: once the day's workout is done, it's what comes next. */
+  /** What the day's plan holds: a workout, a stretch, both or neither. */
+  plan: PlannedDay<Routine>
+  /** What comes next once the day's workout is done: the day's stretch, else any stretching routine of theirs. */
   stretchRoutine?: Routine
   completed: CompletedWorkout[]
 }
@@ -36,16 +38,18 @@ const stretchOnly = (w: CompletedWorkout) => w.setCount > 0 && w.stretchSetCount
 /** Where "stretch?" goes for someone without a stretching routine: the stretching templates. */
 const STRETCH_TEMPLATES = '/workouts?category=stretching'
 
-export default function TodayWorkoutCard({ date, isToday, isFuture, routine, stretchRoutine, completed }: Props) {
+export default function TodayWorkoutCard({ date, isToday, isFuture, plan, stretchRoutine, completed }: Props) {
   const navigate = useNavigate()
+  const routine = plan.workout ?? plan.stretch
   const hasDraft = useWorkoutStore(s => !!s.draft)
   const skipped = useCheckin('skip', date)
   const pausedTill = usePausedUntil(date)
   const last = completed.filter(w => !stretchOnly(w)).sort((a, b) => a.createdAt - b.createdAt).at(-1)
+  const stretched = completed.some(w => w.stretchSetCount > 0)
   // Trained today, and nothing stretched in any of today's workouts yet
-  const stretchDue = isToday && !!last && !completed.some(w => w.stretchSetCount > 0)
+  const stretchDue = isToday && !!last && !stretched
   // Only a stretch so far today with a workout still planned: a morning stretch doesn't finish the day
-  const stillPlanned = isToday && !last && !!routine && !skipped && !pausedTill && routine.category !== 'stretching'
+  const stillPlanned = isToday && !last && !!plan.workout && !skipped && !pausedTill
 
   if (completed.length > 0 && !stillPlanned) {
     if (stretchDue && last && stretchRoutine) {
@@ -81,25 +85,43 @@ export default function TodayWorkoutCard({ date, isToday, isFuture, routine, str
     )
   }
 
-  // Skipped: the plan steps aside for the day (no dot on the week strip, no reminder) until undone
-  if (skipped) {
-    return (
-      <RestCard title={`${routine.name} skipped`} note={isToday ? 'Rest up, or train anyway.' : 'A rest day instead.'}>
-        <Button size="sm" variant="secondary" onClick={() => void toggleCheckin('skip', date)}>Undo</Button>
-      </RestCard>
-    )
-  }
-
   const canStart = isToday && !hasDraft
-  const plan = (
-    <PlanCard
-      routine={routine}
-      label={isFuture ? 'Planned' : 'Today'}
-      canStart={canStart}
-      onSkip={canStart || isFuture ? () => void tickCheckin('skip', date) : undefined}
-    />
+  return (
+    <div className="flex flex-col gap-2">
+      {/* Skipped: the plan steps aside for the day (no dot on the week strip, no reminder) until undone */}
+      {skipped ? (
+        <RestCard title={`${routine.name} skipped`} note={isToday ? 'Rest up, or train anyway.' : 'A rest day instead.'}>
+          <Button size="sm" variant="secondary" onClick={() => void toggleCheckin('skip', date)}>Undo</Button>
+        </RestCard>
+      ) : (
+        <PlanCard
+          routine={routine}
+          label={isToday ? 'Today' : 'Planned'}
+          canStart={canStart}
+          onSkip={canStart || isFuture ? () => void tickCheckin('skip', date) : undefined}
+        />
+      )}
+      {plan.workout && plan.stretch && !stretched && <StretchRow routine={plan.stretch} canStart={canStart} />}
+      {completed.length > 0 && <Completed rows={completed} />}
+    </div>
   )
-  return stillPlanned ? <div className="flex flex-col gap-2">{plan}<Completed rows={completed} /></div> : plan
+}
+
+/** The stretch planned beside the day's workout, to do before it or on its own; after the workout it's the card ("Stretch next"). */
+function StretchRow({ routine, canStart }: { routine: Routine; canStart: boolean }) {
+  const { startFromRoutine } = useActiveWorkout()
+  const minutesFor = useRoutineMinutes()
+  const { Icon } = CATEGORY_META[routine.category]
+  return (
+    <div className="flex items-center gap-3 rounded-3xl bg-card p-4">
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary/15 text-primary"><Icon size={20} /></span>
+      <Link to={`/workouts/routine/${routine.uuid}`} className="min-w-0 flex-1">
+        <span className="block truncate font-semibold">{routine.name}</span>
+        <span className="block text-sm text-muted-foreground">Stretch · {minutesFor(routine)} min</span>
+      </Link>
+      {canStart && <Button size="sm" variant="secondary" onClick={() => void startFromRoutine(routine)}>Start</Button>}
+    </div>
+  )
 }
 
 /** A routine to do: the day's plan, or the stretch that follows it (`children` goes under it). */

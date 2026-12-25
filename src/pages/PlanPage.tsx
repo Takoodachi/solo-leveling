@@ -15,11 +15,14 @@ import RoutineArt from '@/features/workouts/components/RoutineArt'
 import DayRoutineSheet from '@/features/workouts/components/DayRoutineSheet'
 import PauseTraining from '@/features/workouts/components/PauseTraining'
 import SavedPlans from '@/features/workouts/components/SavedPlans'
+import { dayPlan, type PlanKind } from '@/features/workouts/dayPlan'
 import { usePausedUntil } from '@/features/workouts/pause'
 import { useNow } from '@/hooks/useNow'
 import { toDateStr } from '@/lib/date'
+import { cn } from '@/lib/utils'
 import { reminderPrefs } from '@/features/reminders/reminders'
 import { useShareRoutineLink } from '@/features/leaderboard/useShareRoutineLink'
+import type { Routine } from '@/types'
 
 const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
 
@@ -27,15 +30,17 @@ export default function PlanPage() {
   const routines = useRoutines()
   const minutesFor = useRoutineMinutes()
   const { settings } = useSettings()
-  const [editingDay, setEditingDay] = useState<number | null>(null)
+  const [editing, setEditing] = useState<{ day: number | null; kind: PlanKind }>({ day: null, kind: 'workout' })
   const [editingGoal, setEditingGoal] = useState(false)
   const shareLink = useShareRoutineLink()
   const today = toDateStr(useNow())
   const pausedTill = usePausedUntil(today)
 
-  const byDay = new Map(WEEK_ORDER.map(d => [d, routines.find(r => r.scheduleDays.includes(d))]))
-  const trainingDays = WEEK_ORDER.filter(d => byDay.get(d))
-  const weeklyMinutes = trainingDays.reduce<number>((sum, d) => sum + minutesFor(byDay.get(d)!), 0)
+  const week = WEEK_ORDER.map(day => ({ day, ...dayPlan(routines, day) }))
+  const sessions = week.flatMap(({ workout, stretch }) => [workout, stretch].filter(r => !!r))
+  const weeklyMinutes = sessions.reduce((sum, r) => sum + minutesFor(r), 0)
+  // A stretch alone doesn't make a training day (dayPlan.ts)
+  const trainingDays = week.filter(d => d.workout).map(d => d.day)
   const goal = settings?.weeklyWorkoutGoal ?? Math.max(trainingDays.length, 3)
   const workoutReminder = reminderPrefs(settings).workout
   const plans = settings?.weekPlans ?? []
@@ -58,7 +63,7 @@ export default function PlanPage() {
         <div className="relative flex flex-col gap-3">
           <Badge variant="tag" className="w-fit gap-1.5"><CalendarDays size={13} /> Weekly</Badge>
           <h2 className="mt-4 text-lg font-semibold">{inUse?.name ?? 'My personal plan'}</h2>
-          <p className="text-sm text-foreground/85">{trainingDays.length} sessions · ~{weeklyMinutes} min per week</p>
+          <p className="text-sm text-foreground/85">{sessions.length} sessions · ~{weeklyMinutes} min per week</p>
         </div>
       </div>
 
@@ -72,24 +77,14 @@ export default function PlanPage() {
         <h2 className="text-lg font-semibold">
           Schedule{inUse && <span className="font-normal text-muted-foreground"> · {inUse.name}</span>}
         </h2>
+        {!week.some(d => d.stretch) && <p className="-mt-2 text-sm text-muted-foreground">Tap a day to give it a workout, a stretch or both.</p>}
         <div className="overflow-hidden rounded-3xl bg-card">
-          {WEEK_ORDER.map(d => {
-            const r = byDay.get(d)
-            const Icon = r ? CATEGORY_META[r.category].Icon : Moon
-            return (
-              <button
-                key={d}
-                type="button"
-                onClick={() => setEditingDay(d)}
-                className="flex w-full items-center gap-3 border-b border-foreground/5 px-4 py-3.5 text-left last:border-0 hover:bg-accent/50"
-              >
-                <span className="w-10 text-sm font-semibold text-muted-foreground">{WEEKDAY_SHORT[d]}</span>
-                <Icon size={18} className={r ? 'text-primary' : 'text-muted-foreground'} />
-                <span className={r ? 'flex-1 truncate font-medium' : 'flex-1 text-muted-foreground'}>{r?.name ?? 'Rest'}</span>
-                <ChevronRight size={18} className="text-muted-foreground" />
-              </button>
-            )
-          })}
+          {week.map(({ day, workout, stretch }) => (
+            <div key={day} className="border-b border-foreground/5 last:border-0">
+              {(workout || !stretch) && <ScheduleLine day={day} routine={workout} onClick={() => setEditing({ day, kind: 'workout' })} />}
+              {stretch && <ScheduleLine day={day} routine={stretch} second={!!workout} onClick={() => setEditing({ day, kind: 'stretch' })} />}
+            </div>
+          ))}
         </div>
       </section>
 
@@ -146,11 +141,31 @@ export default function PlanPage() {
       </section>
 
       <DayRoutineSheet
-        day={editingDay}
-        dayLabel={editingDay == null ? '' : DAY_NAMES[editingDay]}
+        day={editing.day}
+        kind={editing.kind}
+        dayLabel={editing.day == null ? '' : DAY_NAMES[editing.day]}
         routines={routines}
-        onClose={() => setEditingDay(null)}
+        onKind={kind => setEditing(e => ({ ...e, kind }))}
+        onClose={() => setEditing(e => ({ ...e, day: null }))}
       />
     </FullScreen>
+  )
+}
+
+/** One routine of a day on the schedule, or rest; the stretch under a workout (`second`) sits close to it, the day named once. */
+function ScheduleLine({ day, routine, second, onClick }: { day: number; routine?: Routine; second?: boolean; onClick: () => void }) {
+  const Icon = routine ? CATEGORY_META[routine.category].Icon : Moon
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={`${DAY_NAMES[day]}: ${routine?.name ?? 'Rest'}`}
+      className={cn('flex w-full items-center gap-3 px-4 py-3.5 text-left hover:bg-accent/50', second && '-mt-2 pt-2')}
+    >
+      <span className="w-10 text-sm font-semibold text-muted-foreground">{!second && WEEKDAY_SHORT[day]}</span>
+      <Icon size={18} className={routine ? 'text-primary' : 'text-muted-foreground'} />
+      <span className={routine ? 'flex-1 truncate font-medium' : 'flex-1 text-muted-foreground'}>{routine?.name ?? 'Rest'}</span>
+      <ChevronRight size={18} className="text-muted-foreground" />
+    </button>
   )
 }

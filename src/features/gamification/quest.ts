@@ -6,6 +6,7 @@ import { grantXp, XP } from '@/lib/xp'
 import type { MealType } from '@/types'
 import { homeWidgetsFrom } from '@/features/dashboard/homeWidgets'
 import { SUPPLEMENTS } from '@/features/checkins/useCheckins'
+import { dayRoutine, planDone } from '@/features/workouts/dayPlan'
 import { DEFAULT_STEP_GOAL, DEFAULT_WATER_GOAL_ML } from '@/features/settings/hooks/useSettings'
 
 /**
@@ -53,7 +54,7 @@ async function dayFacts(date: string) {
   const [settings, targets, workouts, activity, logs, water, creatine, magnesium, claim, skip, pause, routines, weighIns, lastWeighIn] = await Promise.all([
     db.settings.get(1),
     db.targets.get(1),
-    db.workouts.where('date').equals(date).count(),
+    db.workouts.where('date').equals(date).toArray(),
     db.dailyActivity.where('date').equals(date).toArray(),
     db.foodLog.where('date').equals(date).toArray(),
     db.checkins.get(`water-${date}`),
@@ -67,12 +68,14 @@ async function dayFacts(date: string) {
     db.bodyMetrics.where('date').below(date).last(),
   ])
   const cards = homeWidgetsFrom(settings)
+  // The day's planned routine, unless it was skipped or training is paused
+  const planned = skip?.done || pause?.done ? undefined : dayRoutine(routines, weekday)
   return {
-    date, settings, targets, workouts, logs, water, creatine, magnesium, claim, weighIns, cards,
+    date, settings, targets, workouts: workouts.length, logs, water, creatine, magnesium, claim, weighIns, cards,
     steps: Math.max(0, ...activity.map(a => a.steps)),
     stepGoal: settings?.dailyStepGoal ?? DEFAULT_STEP_GOAL,
-    // The day's planned routine, unless it was skipped or training is paused
-    planned: skip?.done || pause?.done ? undefined : routines.find(r => r.scheduleDays.includes(weekday)),
+    planned,
+    plannedDone: await planDone(planned, workouts),
     tracksFood: cards.includes('calories') || cards.includes('macros'),
     supplements: SUPPLEMENTS.filter(s => cards.includes(s)),
     // Weighing in is something they do: a weigh-in in the month before
@@ -104,7 +107,7 @@ const KINDS: Record<'move' | 'eat' | 'habit', Option[]> = {
     },
     {
       available: f => !!f.planned,
-      build: f => ({ id: 'workout', label: `Do today’s ${f.planned?.name ?? 'workout'}`, progress: f.workouts > 0 ? 'Done' : 'Not yet', done: f.workouts > 0 }),
+      build: f => ({ id: 'workout', label: `Do today’s ${f.planned?.name ?? 'workout'}`, progress: f.plannedDone ? 'Done' : 'Not yet', done: f.plannedDone }),
     },
     {
       available: f => f.cards.includes('steps'),

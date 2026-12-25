@@ -5,7 +5,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import type { Routine, WeekPlan } from '@/types'
-import { WEEKDAY_SHORT, WEEK_ORDER } from '../categories'
+import { CATEGORY_META, WEEKDAY_SHORT, WEEK_ORDER } from '../categories'
 import { choosePlan, daysOf } from '../plans'
 import PlanNameDialog from './PlanNameDialog'
 
@@ -16,11 +16,13 @@ interface Props {
 
 /**
  * The saved weekly plans on the Plan page (the owner's pick of three drawn layouts): a card each,
- * with its training days as dots, "In use" on the one the schedule holds and Use on the others.
+ * with its training days as dots (a day's stretch as its icon), "In use" on the one the schedule
+ * holds and Use on the others.
  */
 export default function SavedPlans({ plans, routines }: Props) {
   const [editing, setEditing] = useState<WeekPlan | null>()
   const inUse = plans.find(p => p.active)
+  const StretchIcon = CATEGORY_META.stretching.Icon
 
   async function use(plan: WeekPlan) {
     await choosePlan(plan.id)
@@ -32,7 +34,7 @@ export default function SavedPlans({ plans, routines }: Props) {
       <h2 className="text-lg font-semibold">Your plans</h2>
       {plans.map(p => {
         const days = daysOf(p, routines)
-        const name = (id: string | null) => routines.find(r => r.uuid === id)?.name ?? 'rest'
+        const names = (d: number) => [days[d].workout, days[d].stretch].flatMap(id => routines.find(r => r.uuid === id)?.name ?? []).join(' and ') || 'rest'
         return (
           <div key={p.id} className={cn('rounded-3xl bg-card p-4', p.active && 'ring-2 ring-primary')}>
             <div className="flex items-center gap-2">
@@ -44,12 +46,13 @@ export default function SavedPlans({ plans, routines }: Props) {
                 <Ellipsis size={18} />
               </button>
             </div>
-            <p className="sr-only">{WEEK_ORDER.map(d => `${WEEKDAY_SHORT[d]} ${name(days[d])}`).join(', ')}</p>
+            <p className="sr-only">{WEEK_ORDER.map(d => `${WEEKDAY_SHORT[d]} ${names(d)}`).join(', ')}</p>
             <div aria-hidden="true" className="mt-2 flex gap-1.5">
               {WEEK_ORDER.map(d => (
                 <span key={d} className="flex w-7 flex-col items-center gap-1 text-xs text-muted-foreground">
                   {WEEKDAY_SHORT[d][0]}
-                  <span className={cn('size-1.5 rounded-full', days[d] ? 'bg-primary' : 'bg-foreground/15')} />
+                  <span className={cn('size-1.5 rounded-full', days[d].workout ? 'bg-primary' : 'bg-foreground/15')} />
+                  {days[d].stretch && <StretchIcon size={12} className="text-primary" />}
                 </span>
               ))}
             </div>

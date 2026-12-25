@@ -197,9 +197,11 @@
   /* Android (data-os, set before the first render): nothing is blurred behind the bars or under a
      dialog either. Each blur re-reads everything under it on every frame of a scroll, and Android's
      compositor has dropped whole frames (a black screen on a fast fling to the top) and drawn empty
-     boxes (see glass below) under that load. The bars keep enough of the page colour to read on. */
+     boxes (see glass below) under that load. Without the blur the bars are solid: at 96% the text
+     passing under them still showed through as ghosts. */
   :root[data-os='android'] :is(.backdrop-blur, .backdrop-blur-sm, .backdrop-blur-xl) { -webkit-backdrop-filter: none; backdrop-filter: none; }
-  :root[data-os='android'] :is(.bg-background\/85, .bg-background\/90) { background-color: hsl(var(--background) / 0.96); }
+  :root[data-os='android'] :is(.bg-background\/85, .bg-background\/90) { background-color: hsl(var(--background)); }
+  :root[data-os='android'] .bg-popover\/95 { background-color: hsl(var(--popover)); }
   /* ── Card styles (Settings → Theme; features/settings/cardStyle.ts puts data-card on <html>) ──
      Every card is `bg-card`, so a style is a few rules on that class and no component knows
      about it. Left alone: dialogs and sheets; anything marked `wallpaper-solid`, which has to

@@ -14,6 +14,7 @@ import { badgeImage } from '@/features/ranks/components/badgeImage'
 import type { RankInfo } from '@/features/ranks/tiers'
 import { useWorkoutStore } from '@/features/workouts/store'
 import { homeWidgetsFrom } from '@/features/dashboard/homeWidgets'
+import { dayRoutine, planDone } from '@/features/workouts/dayPlan'
 
 /**
  * The Android app's home-screen widgets (android/…/Widgets.kt) are drawn natively from what this
@@ -40,7 +41,7 @@ export interface WidgetData {
   /** Taken today; null while its card isn't on Home, which keeps it off the widgets. */
   magnesium: boolean | null
   workout: { routine: RoutineInfo | null; done: boolean; skipped: boolean; active: string | null }
-  /** Each weekday's routine, Sunday first (as getDay counts), as its next day shows it: none while training is paused. */
+  /** Each weekday's routine, Sunday first (as getDay counts), as its next day shows it: its workout, or its stretch when that's all; none while training is paused. */
   week: (RoutineInfo | null)[]
   rank: { label: string; rating: number; color: string; progress: number; next: string | null; toNext: number } | null
 }
@@ -72,7 +73,7 @@ function routineInfo(r: Routine | undefined, exercises: ReadonlyMap<string, Exer
 async function build(): Promise<{ data: WidgetData; overall: RankInfo | null }> {
   const day = today()
   const dateIn = (n: number) => toDateStr(addDays(parseISO(day), n))
-  const [[summary], budget, settings, water, creatine, magnesium, skip, ahead, routines, exercises, done, ranks] = await Promise.all([
+  const [[summary], budget, settings, water, creatine, magnesium, skip, ahead, routines, exercises, workouts, ranks] = await Promise.all([
     daySummaries([day]),
     calorieBudget(day),
     db.settings.get(1),
@@ -83,13 +84,14 @@ async function build(): Promise<{ data: WidgetData; overall: RankInfo | null }> 
     db.checkins.where('date').between(day, dateIn(7), true, true).toArray(),
     db.routines.toArray(),
     exercisesById(),
-    db.workouts.where('date').equals(day).count(),
+    db.workouts.where('date').equals(day).toArray(),
     computeRanks(),
   ])
   // Paused days are rest days, here and on the next 7 days a widget may show before the app is opened
   const paused = new Set(ahead.filter(c => c.key === 'pause' && c.done).map(c => c.date))
   const dow = parseISO(day).getDay()
-  const plan = (d: number) => routineInfo(routines.find(r => r.scheduleDays.includes(d)), exercises)
+  const plan = (d: number) => routineInfo(dayRoutine(routines, d), exercises)
+  const done = await planDone(dayRoutine(routines, dow), workouts)
   const week = Array.from({ length: 7 }, (_, d) => (paused.has(dateIn((d - dow + 7) % 7 || 7)) ? null : plan(d)))
   const draft = useWorkoutStore.getState().draft
   const colors = themeColors()
@@ -105,7 +107,7 @@ async function build(): Promise<{ data: WidgetData; overall: RankInfo | null }> 
       water: { ml: water?.amount ?? 0, goal: settings?.waterGoalMl ?? DEFAULT_WATER_GOAL_ML },
       creatine: !!creatine?.done,
       magnesium: homeWidgetsFrom(settings).includes('magnesium') ? !!magnesium?.done : null,
-      workout: { routine: paused.has(day) ? null : plan(dow), done: done > 0, skipped: !!skip?.done, active: draft && !draft.editing ? draft.name : null },
+      workout: { routine: paused.has(day) ? null : plan(dow), done, skipped: !!skip?.done, active: draft && !draft.editing ? draft.name : null },
       week,
       rank: overall && {
         label: overall.label,

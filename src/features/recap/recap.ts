@@ -5,6 +5,7 @@ import type { Checkin, Gym, Workout, WorkoutSet } from '@/types'
 import { est1RM, setVolume } from '@/lib/workoutMath'
 import { loadStepBurns } from '@/lib/stepCalories'
 import { computeRanks } from '@/features/ranks/computeRanks'
+import { trainingDays } from '@/features/workouts/dayPlan'
 import { gymKey, gymName, gymsOf, splitsByGym } from '@/features/workouts/gyms'
 import type { RankInfo } from '@/features/ranks/tiers'
 import { DEFAULT_STEP_GOAL, DEFAULT_WATER_GOAL_ML } from '@/features/settings/hooks/useSettings'
@@ -151,7 +152,6 @@ export async function buildRecap(period: RecapPeriod, start: string): Promise<Re
   const rankBefore = await computeRanks(w => w.date < first)
   const rankAfter = await computeRanks(w => w.date <= last)
   const waterGoal = settings?.waterGoalMl ?? DEFAULT_WATER_GOAL_ML
-  const scheduled = new Set(routines.flatMap(r => r.scheduleDays))
   const training = trainingOf(current, periodSets, cardio, stretches)
   // Skips, pauses and the targets check-in are about the plan, not something logged
   const notLogged = (c: Checkin) => c.key === 'skip' || c.key === 'pause' || c.key === 'targets'
@@ -168,7 +168,7 @@ export async function buildRecap(period: RecapPeriod, start: string): Promise<Re
     empty: current.length === 0 && logs.length === 0 && periodSteps.every(d => d.steps === 0) && during.length === 0 && checkins.every(c => !c.done || notLogged(c)),
     training,
     previous: { ...trainingOf(earlier, setsOf(earlier), cardio, stretches), steps: previousSteps },
-    workoutGoal: Math.round(((settings?.weeklyWorkoutGoal ?? Math.max(3, scheduled.size)) * (dates.length - paused)) / 7),
+    workoutGoal: Math.round(((settings?.weeklyWorkoutGoal ?? Math.max(3, trainingDays(routines).size)) * (dates.length - paused)) / 7),
     bests: await bestsOf(periodSets, first, last, cardio, gymsOf(settings)),
     rank: rankAfter.overall ? { from: rankBefore.overall, to: rankAfter.overall } : null,
     steps: {

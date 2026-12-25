@@ -16,7 +16,7 @@ export function spreadDays(n: number): number[] {
   return byCount[Math.max(1, Math.min(7, Math.round(n)))]
 }
 
-/** Copy the plan's templates into the user's routines, each on its turn of `days` (one routine a day, as the plan keeps it). */
+/** Copy the plan's templates into the user's routines, each on its turn of `days` (one workout a day, as the plan keeps it). */
 export async function startPlan(id: StarterPlanId, days: number[]): Promise<void> {
   const plan = STARTER_PLANS.find(p => p.id === id)
   if (!plan) return
@@ -27,6 +27,6 @@ export async function startPlan(id: StarterPlanId, days: number[]): Promise<void
     const template = ROUTINE_TEMPLATES.find(t => t.uuid === uuid)
     if (!template || own.length === 0) continue
     const routine = await copyTemplate(template)
-    for (const day of own) await setDayRoutine(day, routine)
+    for (const day of own) await setDayRoutine(day, { workout: routine })
   }
 }
