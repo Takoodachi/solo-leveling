@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
 import { ArrowUp, ArrowDown, ChevronDown, X, Info } from 'lucide-react'
-import { toast } from 'sonner'
 import { cn } from '@/lib/utils'
 import { useWorkoutStore } from '../store'
+import { removeExercise } from '../removeExercise'
 import type { HoldHandle } from '../hooks/useHoldToMove'
 
 interface Props {
@@ -22,18 +22,7 @@ const iconBtn = 'flex h-9 w-8 shrink-0 items-center justify-center rounded-full 
 
 /** Exercise name (tap for info, hold to move) + fold / reorder / remove controls, shared by set and cardio cards. */
 export default function BlockHeader({ name, subtitle, blockIdx, isFirst, isLast, collapsed = false, onShowInfo, hold }: Props) {
-  const { removeBlock, restoreBlock, moveBlock, toggleCollapsed } = useWorkoutStore()
-
-  // Removing takes the logged sets with it and is one stray tap away, so it can be taken back
-  function handleRemove() {
-    const startedAt = useWorkoutStore.getState().draft?.startedAt
-    const removed = removeBlock(blockIdx)
-    if (!removed || startedAt == null) return
-    toast(`Removed ${name}`, {
-      duration: 7000,
-      action: { label: 'Undo', onClick: () => restoreBlock(removed, blockIdx, startedAt) },
-    })
-  }
+  const { moveBlock, toggleCollapsed } = useWorkoutStore()
 
   return (
     <header className="flex items-start gap-1">
@@ -59,7 +48,7 @@ export default function BlockHeader({ name, subtitle, blockIdx, isFirst, isLast,
       <button type="button" className={iconBtn} disabled={isLast} onClick={() => moveBlock(blockIdx, blockIdx + 1)} aria-label="Move down">
         <ArrowDown size={16} />
       </button>
-      <button type="button" className={iconBtn} onClick={handleRemove} aria-label="Remove exercise">
+      <button type="button" className={iconBtn} onClick={() => removeExercise(blockIdx)} aria-label="Remove exercise">
         <X size={16} />
       </button>
     </header>

@@ -14,21 +14,24 @@ interface Props {
   cardio?: boolean
   /** Sharing its row with something else: the empty state is just "Add a note". */
   brief?: boolean
+  /** Opens ready to write a first note (from a button elsewhere); `onDone` once it's left, written or not. */
+  writing?: boolean
+  onDone?: () => void
   className?: string
 }
 
-export default function ExerciseNote({ exerciseId, cardio, brief, className }: Props) {
+export default function ExerciseNote({ exerciseId, cardio, brief, writing, onDone, className }: Props) {
   const note = useExerciseNote(exerciseId)
-  const [draft, setDraft] = useState<string | null>(null) // null = not editing
+  const [draft, setDraft] = useState<string | null>(writing ? '' : null) // null = not editing
   const examples = cardio ? 'route, incline, level' : 'seat, pin, grip'
 
-  if (note === undefined) return null
+  if (note === undefined && draft === null) return null
 
   if (draft === null) {
     return (
       <button
         type="button"
-        onClick={() => setDraft(note)}
+        onClick={() => setDraft(note ?? '')}
         className={cn(
           'flex min-h-9 w-full items-start gap-2 rounded-2xl text-left text-sm',
           note ? 'bg-secondary px-3 py-2' : 'items-center text-muted-foreground',
@@ -42,7 +45,7 @@ export default function ExerciseNote({ exerciseId, cardio, brief, className }: P
   }
 
   function commit() {
-    void saveExerciseNote(exerciseId, draft ?? '')
+    void saveExerciseNote(exerciseId, draft ?? '').then(onDone)
     setDraft(null)
   }
 

@@ -64,6 +64,8 @@ export interface ProgressHint {
   why: string
   /** What "Use" writes into the sets not done yet. */
   fill?: HintFill
+  /** Today's own sets brought the aims down (`reAim`): how ("set 1 came in 3 under"). The logger then writes them in by itself. */
+  reaim?: string
 }
 
 export interface ProgressInput {
@@ -78,7 +80,7 @@ export interface ProgressInput {
   /** What came before it today against last time (fatigue.ts `orderEffect`). */
   order?: OrderEffect
   /** The block's own sets today, in its unit: the ones ticked so far re-aim the rest. */
-  sets?: Pick<SetDraft, 'weight' | 'reps' | 'done' | 'kind'>[]
+  sets?: Pick<SetDraft, 'weight' | 'reps' | 'done' | 'kind' | 'typed'>[]
   /** What the block's rest timer is set to, in seconds. */
   restSec?: number
   /** How much stronger it got at another gym since it was last done at this one (gyms.ts). */
@@ -240,12 +242,13 @@ function expected(reps: number[], order: OrderEffect | undefined, effort: Effort
  * The aims for the sets still to do, once the ones ticked today (at `weight`, when there is one)
  * came in short of theirs: brought down by the same share, since today's sets say more about
  * today than last time's did. Null when nothing is ticked, nothing is left to do, or it's less
- * than a rep short in all.
+ * than a rep short in all. Only sets whose numbers were put in count: ticking off what the field
+ * already said isn't coming up short of anything (nor is an aim brought down before, done as told).
  */
 function reAim(goals: number[], today: ProgressInput['sets'], weight?: number): { goals: number[]; rest: number[]; note: string } | null {
   if (!today?.some(s => !s.done)) return null
   const aim = (i: number) => goals[Math.min(i, goals.length - 1)]
-  const done = today.flatMap((s, i) => (s.done && Number(s.reps) > 0 && (weight == null || Number(s.weight) === weight) ? [{ i, reps: Number(s.reps) }] : []))
+  const done = today.flatMap((s, i) => (s.done && s.typed && Number(s.reps) > 0 && (weight == null || Number(s.weight) === weight) ? [{ i, reps: Number(s.reps) }] : []))
   const got = sum(done.map(d => d.reps))
   const aimed = sum(done.map(d => aim(d.i)))
   if (done.length === 0 || aimed - got < 1) return null
@@ -450,6 +453,7 @@ export function suggestProgress({ exercise, lastSets, trend, targetReps, bodyKg,
     title: `${assisted ? 'Same assistance' : `Stay at ${kg(top)} ${u}`}${adding ? ', add reps' : ''}`,
     why: `${plan ? `Aim for ${list(plan.rest)} on the rest: ${plan.note}.` : `Aim for ${list(goals)} (last time ${list(work)}${left}).${note}`} ${when}${restNote(work, restSec, compound)}`,
     fill: straight ? { weight: top, from: top, reps: aims } : undefined,
+    reaim: plan?.note,
   }
 }
 
@@ -519,17 +523,18 @@ function bodyweightHint({ reps, target: targetReps, gapDays, assisted, order, ef
     title: adding ? 'Add a rep' : plan ? 'Match today’s pace' : 'Match last time',
     why: `${plan ? `Aim for ${list(plan.rest)} on the rest: ${plan.note}.` : `Aim for ${list(goals)} (last time ${list(reps)}${left}).${note}`} At ${target}${every}, ${harder}.${rest}`,
     fill: { reps: aims },
+    reaim: plan?.note,
   }
 }
 
-/** The sets with a hint's numbers written into the ones not done yet (unchanged sets keep their identity). */
-export function applyFill(sets: SetDraft[], fill: HintFill): SetDraft[] {
+/** The sets with a hint's numbers written into the ones not done yet (unchanged sets keep their identity); `keepTyped` leaves those put in by hand. */
+export function applyFill(sets: SetDraft[], fill: HintFill, keepTyped = false): SetDraft[] {
   // The aims are the sets' own: a drop set, rest-pause or partials row keeps what it has (setKinds.ts)
   let i = -1
   return sets.map(s => {
     if (s.kind) return s
     i++
-    if (s.done) return s
+    if (s.done || (keepTyped && s.typed)) return s
     const swap = fill.weight != null && (s.weight.trim() === '' || Number(s.weight) === fill.from)
     const weight = swap ? kg(fill.weight ?? 0) : s.weight
     const reps = fill.reps?.length ? String(fill.reps[Math.min(i, fill.reps.length - 1)]) : s.reps

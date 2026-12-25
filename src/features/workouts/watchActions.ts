@@ -1,7 +1,7 @@
 import { useWorkoutStore } from './store'
 import { setHasValue } from './types'
 import { lastSetsOf } from './units'
-import { nextSet } from './workoutNotice'
+import { nextSet } from './spotlight'
 import { addRestSeconds, startRest, stopRest } from './hooks/useRestTimer'
 import { restAfterSet } from './autoRest'
 

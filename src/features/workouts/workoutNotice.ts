@@ -2,6 +2,7 @@ import { soloHas, soloPlugin, type WorkoutNoticeState } from '@/lib/native'
 import { setModeFor } from '@/lib/workoutMath'
 import type { BlockDraft, SetDraft, WorkoutDraft } from './types'
 import { isMainSet, kindLabel } from './setKinds'
+import { nextSet } from './spotlight'
 
 /**
  * The Android app's workout notification (WorkoutNotice.kt): on the lock screen and in the
@@ -18,13 +19,7 @@ function describe(block: BlockDraft, set: SetDraft): string {
   return set.reps ? `${set.reps} reps` : weight || ''
 }
 
-/** The set the notification and the watch show, and the watch's Done ticks: the first one not done. */
-export function nextSet(draft: WorkoutDraft): { blockIdx: number; setIdx: number } | null {
-  const blockIdx = draft.blocks.findIndex(b => b.sets.some(s => !s.done))
-  return blockIdx < 0 ? null : { blockIdx, setIdx: draft.blocks[blockIdx].sets.findIndex(s => !s.done) }
-}
-
-/** What the notification shows for this draft: the first exercise with a set still to do. */
+/** What the notification shows for this draft: the set that's next (spotlight.ts). */
 export function noticeFor(draft: WorkoutDraft, restEndsAt: number | null, now: number): WorkoutNoticeState {
   const name = draft.name.trim() || 'Workout'
   const at = nextSet(draft)
