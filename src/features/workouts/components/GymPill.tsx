@@ -9,8 +9,8 @@ import type { BlockHistory } from '../types'
 import { gymKey, gymName, gymsOf, rankedGym, splitsByGym } from '../gyms'
 import { blockHistory, lastSessionSets } from '../hooks/useWorkoutHistory'
 
-/** The gym the workout is at, in the logger's subtitle, with two gyms or more (gyms.ts). A tap changes it. */
-export default function GymPill() {
+/** The gym the workout is at, in the logger's subtitle, with two gyms or more (gyms.ts). A tap changes it. `plain`: without the pill's fill. */
+export default function GymPill({ plain = false }: { plain?: boolean }) {
   const { settings } = useSettings()
   const draft = useWorkoutStore(s => s.draft)
   const [open, setOpen] = useState(false)
@@ -38,7 +38,7 @@ export default function GymPill() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="relative flex min-w-0 items-center gap-0.5 rounded-full bg-secondary px-2 py-0.5 font-medium text-foreground after:absolute after:-inset-x-1 after:-inset-y-3"
+        className={cn('relative flex min-w-0 items-center gap-0.5 rounded-full font-medium text-foreground after:absolute after:-inset-x-1 after:-inset-y-3', !plain && 'bg-secondary px-2 py-0.5')}
         aria-label={`Gym: ${gymName(gyms, current)}. Change gym`}
       >
         <MapPin size={11} className="shrink-0 text-primary" />

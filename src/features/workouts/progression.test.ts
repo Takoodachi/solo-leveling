@@ -41,7 +41,7 @@ describe('suggestProgress (double progression)', () => {
   })
 
   it('brings the rest of today’s aims down when a set comes in short', () => {
-    const today = [{ weight: '60', reps: '6', done: true }, { weight: '60', reps: '9', done: false }, { weight: '60', reps: '9', done: false }]
+    const today = [{ weight: '60', reps: '6', done: true, typed: true }, { weight: '60', reps: '9', done: false }, { weight: '60', reps: '9', done: false }]
     const hint = suggestProgress({ exercise: bench, lastSets: sets(60, 8, 8, 7), trend: trend(), targetReps: 10, sets: today })
     expect(hint?.kind).toBe('hold')
     // Aims were 9 · 9 · 8 (a rep past last time's 8 · 8 · 7); set 1 got 6 of its 9, so the rest keep two thirds of theirs

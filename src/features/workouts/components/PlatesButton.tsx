@@ -3,6 +3,7 @@ import { Disc } from 'lucide-react'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import { Input } from '@/components/ui/input'
 import Segmented from '@/components/Segmented'
+import { cn } from '@/lib/utils'
 import type { WeightUnit } from '@/types'
 import { parsePositive } from '../types'
 import { BARS, platesFor } from '../plates'
@@ -27,14 +28,14 @@ function savedBar(unit: WeightUnit): number {
 }
 
 /** A barbell lift's "Plates" button in the logger: what to load on each side for the next set's weight. */
-export default function PlatesButton({ unit, weight }: { unit: WeightUnit; weight: string }) {
+export default function PlatesButton({ unit, weight, className }: { unit: WeightUnit; weight: string; className?: string }) {
   const [open, setOpen] = useState(false)
   return (
     <>
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-secondary px-4 text-sm font-semibold hover:bg-accent"
+        className={cn('flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-secondary px-4 text-sm font-semibold hover:bg-accent', className)}
       >
         <Disc size={16} /> Plates
       </button>

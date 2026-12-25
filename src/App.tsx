@@ -15,6 +15,7 @@ import { useWatchActions } from '@/features/workouts/hooks/useWatchActions'
 import { useThemeSync } from '@/features/settings/hooks/useTheme'
 import { useExtrasCache } from '@/features/settings/extras'
 import { useUnitsSync } from '@/features/settings/units'
+import { useLookSync } from '@/features/settings/look'
 import { useHealthStepsSync } from '@/features/health/useHealthStepsSync'
 import { useHashScroll } from '@/hooks/useHashScroll'
 import { useScrollMemory } from '@/hooks/useScrollMemory'
@@ -88,6 +89,7 @@ function AppRoutes() {
   useThemeSync()
   useExtrasCache()
   useUnitsSync()
+  useLookSync()
   useHashScroll()
   useVisibleViewport()
   const session = useAuthStore(s => s.session)

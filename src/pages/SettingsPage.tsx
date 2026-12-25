@@ -91,7 +91,7 @@ export default function SettingsPage() {
           <SettingsSection id="units" title="Units" summary={`${unitsOf(settings).weight} · ${unitsOf(settings).height === 'cm' ? 'cm' : 'ft, in'}`} Icon={Scale}>
             <UnitsCard />
           </SettingsSection>
-          <SettingsSection id="workouts" title="Workouts" summary={[settings?.workoutTips === false ? 'Tips off' : 'Tips on', gymsOf(settings).length > 1 && `${gymsOf(settings).length} gyms`, music?.name].filter(Boolean).join(' · ')} Icon={Dumbbell}>
+          <SettingsSection id="workouts" title="Workouts" summary={[settings?.look?.workout === 'classic' && 'Classic screen', settings?.workoutTips === false ? 'Tips off' : 'Tips on', gymsOf(settings).length > 1 && `${gymsOf(settings).length} gyms`, music?.name].filter(Boolean).join(' · ')} Icon={Dumbbell}>
             <WorkoutPrefsCard />
           </SettingsSection>
           <SettingsSection id="theme" title="Theme" summary={`${resolveTheme(settings?.theme, settings?.customTheme).name} · ${CARD_STYLES.find(s => s.id === cardStyleOf(settings?.cardStyle))?.name} cards`} Icon={Palette}>

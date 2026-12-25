@@ -45,6 +45,8 @@ interface WorkoutStore {
   /** Log this exercise in another unit: its weight fields keep their weight, not their number. */
   setUnit: (blockIdx: number, unit: WeightUnit) => void
   toggleCollapsed: (blockIdx: number) => void
+  /** Unfolds this exercise and folds the others (the new workout screen shows one at a time). */
+  openOnly: (blockIdx: number) => void
   /** Call after a tick: if that was the card's last set, it folds away a moment later. */
   foldWhenDone: (blockIdx: number) => void
   /**
@@ -71,8 +73,8 @@ interface WorkoutStore {
   moveSet: (blockIdx: number, from: number, to: number) => void
   /** Puts removed sets back where they were, if that exercise is still there in the same workout. */
   restoreSet: (blockIdx: number, setIdx: number, sets: SetDraft[], exerciseId: string, startedAt: number) => void
-  /** Write a progression hint's numbers into the block's sets that aren't done yet. */
-  fillSets: (blockIdx: number, fill: HintFill) => void
+  /** Write a progression hint's numbers into the block's sets that aren't done yet (`keepTyped`: nor put in by hand). */
+  fillSets: (blockIdx: number, fill: HintFill, keepTyped?: boolean) => void
   markAllFilledDone: () => void
 }
 
@@ -160,6 +162,9 @@ export const useWorkoutStore = create<WorkoutStore>((set, get) => ({
 
   toggleCollapsed: blockIdx =>
     set(s => (s.draft ? { draft: mapBlock(s.draft, blockIdx, b => ({ ...b, collapsed: !b.collapsed })) } : s)),
+
+  openOnly: blockIdx =>
+    set(s => (s.draft ? { draft: { ...s.draft, blocks: s.draft.blocks.map((b, i) => ({ ...b, collapsed: i !== blockIdx })) } } : s)),
 
   foldWhenDone: blockIdx => {
     const draft = get().draft
@@ -255,7 +260,7 @@ export const useWorkoutStore = create<WorkoutStore>((set, get) => ({
       return {
         draft: mapBlock(s.draft, blockIdx, b => ({
           ...b,
-          sets: b.sets.map((st, j) => (j === setIdx ? { ...st, [field]: value } : st)),
+          sets: b.sets.map((st, j) => (j === setIdx ? { ...st, [field]: value, typed: true } : st)),
         })),
       }
     }),
@@ -306,8 +311,8 @@ export const useWorkoutStore = create<WorkoutStore>((set, get) => ({
       }
     }),
 
-  fillSets: (blockIdx, fill) =>
-    set(s => (s.draft ? { draft: mapBlock(s.draft, blockIdx, b => ({ ...b, sets: applyFill(b.sets, fill) })) } : s)),
+  fillSets: (blockIdx, fill, keepTyped) =>
+    set(s => (s.draft ? { draft: mapBlock(s.draft, blockIdx, b => ({ ...b, sets: applyFill(b.sets, fill, keepTyped) })) } : s)),
 
   markAllFilledDone: () =>
     set(s => {

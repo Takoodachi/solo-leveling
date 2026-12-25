@@ -16,6 +16,8 @@ export type SetDraft = {
   kind?: SetKind
   /** Taken to failure (saved as rpe 10, effort.ts's "None" left); on an ordinary lift set. */
   failure?: boolean
+  /** Its numbers were put in by hand: the tips never write over them unasked. */
+  typed?: boolean
 }
 
 /** A set from the previous session of the same exercise ("Previous" column). */

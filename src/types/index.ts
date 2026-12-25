@@ -135,6 +135,16 @@ export interface HealthPrefs {
   background?: boolean // steps were kept syncing while the app is closed
 }
 
+/** What the workout screen can leave out (features/settings/look.ts). */
+export type WorkoutPart = 'last' | 'pace' | 'rank' | 'notes' | 'music'
+
+/** How the app looks for this account (`settings.look`, one synced column; read through features/settings/look.ts). */
+export interface Look {
+  workout?: 'classic' // the workout screen from before December 2026 (unset = the new one, one set at a time)
+  bigNumbers?: boolean // the new workout screen's weight and reps under each other, with − and +
+  hide?: WorkoutPart[] // what the new workout screen leaves out
+}
+
 export interface Settings {
   id: 1
   displayName?: string
@@ -177,6 +187,7 @@ export interface Settings {
   extras?: Extras // what the app does by itself, each switchable (Settings → Extras; unset = all on)
   weekPlans?: WeekPlan[] // saved weekly plans, at most one in use (features/workouts/plans.ts)
   gyms?: Gym[] | null // the gyms trained at, whose machines keep their own numbers (features/workouts/gyms.ts)
+  look?: Look | null // how the app looks (features/settings/look.ts)
   updatedAt?: number
   syncPending?: boolean
 }

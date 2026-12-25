@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { toast } from 'sonner'
-import { isAndroidApp, isApple, openAndroidApp, soloHas } from '@/lib/native'
+import { hasMediaKeys, isAndroidApp, isApple, openAndroidApp, soloHas } from '@/lib/native'
 
 /**
  * The workout screen's music button (November 2026): one tap to the user's own music app, to change
@@ -62,6 +62,9 @@ export function chooseMusicApp(id: string): void {
 }
 
 export const musicApp = (id: string | null): MusicApp | undefined => musicAppsHere().find(a => a.id === id)
+
+/** Whether MusicControls has anything to show here: a music app is chosen, in an APK with the media keys. */
+export const useMusicKeys = (): boolean => !!musicApp(useMusicApp(s => s.id)) && hasMediaKeys()
 
 export async function openMusicApp(app: MusicApp): Promise<void> {
   if (isAndroidApp()) {
