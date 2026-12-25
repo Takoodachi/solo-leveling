@@ -10,10 +10,10 @@ export const SET_COLUMNS: Record<SetRowMode, [SetField, string, 'decimal' | 'num
   stretch: [['duration', 'sec', 'numeric']],
 }
 
-/** Grid for header + rows: set #, previous, one cell per column, (a stretch's hold timer,) done. */
+/** Grid for header + rows: set #, previous, one cell per column, (a stretch's hold timer,) done. In px, so larger text (Settings → Theme) takes no room from Previous. */
 export const SET_GRID: Record<SetRowMode, string> = {
   // Reps are two digits; the room goes to Previous, which reads "181.5×8" on a 360 px phone
-  load: '1.5rem minmax(0,1fr) 4.5rem 3.5rem 2.75rem',
-  time: '2rem minmax(0,1fr) 9.5rem 2.75rem',
-  stretch: '2rem minmax(0,1fr) 5rem 2.75rem 2.75rem',
+  load: '24px minmax(0,1fr) 72px 56px 44px',
+  time: '32px minmax(0,1fr) 152px 44px',
+  stretch: '32px minmax(0,1fr) 80px 44px 44px',
 }

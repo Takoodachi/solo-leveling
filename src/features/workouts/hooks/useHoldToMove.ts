@@ -39,8 +39,8 @@ function swallowClick() {
   setTimeout(() => window.removeEventListener('click', swallow, true), 300)
 }
 
-/** One press on an item of `list`: it lifts after HOLD_MS, follows the pointer, and lands where it's let go. */
-function hold(e: ReactPointerEvent, index: number, list: HTMLElement, show: (carry: Carry | null) => void, onMove: (from: number, to: number) => void) {
+/** One press on an item of `list`: it lifts after HOLD_MS (by its grip, as soon as it's dragged), follows the pointer, and lands where it's let go. */
+function hold(e: ReactPointerEvent, index: number, list: HTMLElement, grip: boolean, show: (carry: Carry | null) => void, onMove: (from: number, to: number) => void) {
   // A press on a field is for typing in it
   if (carrying || list.children.length < 2 || (e.pointerType === 'mouse' && e.button !== 0) || (e.target as Element).closest('input, textarea, select')) return
   const { pointerId, clientX: startX, clientY: startY } = e
@@ -88,6 +88,7 @@ function hold(e: ReactPointerEvent, index: number, list: HTMLElement, show: (car
     if (ev.pointerId !== pointerId) return
     y = ev.clientY
     if (lifted) place()
+    else if (grip) lift()
     else if (Math.hypot(ev.clientX - startX, y - startY) > SLOP_PX) end(false)
   }
   // Let go, it lands; taken away by the system (pointercancel), it goes back
@@ -96,7 +97,7 @@ function hold(e: ReactPointerEvent, index: number, list: HTMLElement, show: (car
   }
   const noMenu = (ev: Event) => ev.preventDefault() // Android's long-press menu
 
-  const timer = setTimeout(lift, HOLD_MS)
+  const timer = grip ? undefined : setTimeout(lift, HOLD_MS)
   window.addEventListener('pointermove', move)
   window.addEventListener('pointerup', up)
   window.addEventListener('pointercancel', up)
@@ -129,7 +130,9 @@ function hold(e: ReactPointerEvent, index: number, list: HTMLElement, show: (car
  * small, if its items are tall). With a keyboard, Alt + ↑ / ↓ on the handle moves it one place.
  *
  * A hold starts as an ordinary touch, so the page still scrolls from anywhere until the item
- * lifts; from then on the touch belongs to the item.
+ * lifts; from then on the touch belongs to the item. A grip (`handle(index, true)`, marked
+ * `data-grip` and `touch-none`) is there only to drag, so its item lifts with the first move: not
+ * on a timer, however short, since Chrome holds timers back while a touch is starting.
  */
 export function useHoldToMove(onMove: (from: number, to: number) => void) {
   const [list, setList] = useState<HTMLElement | null>(null)
@@ -149,9 +152,9 @@ export function useHoldToMove(onMove: (from: number, to: number) => void) {
   const show = (next: Carry | null) =>
     setCarry(now => (now && next && now.to === next.to && now.dy === next.dy && now.room === next.room ? now : next))
 
-  function handle(index: number): HoldHandle {
+  function handle(index: number, grip = false): HoldHandle {
     return {
-      onPointerDown: e => list && hold(e, index, list, show, onMove),
+      onPointerDown: e => list && hold(e, index, list, grip, show, onMove),
       onKeyDown: e => {
         const to = index + (e.key === 'ArrowUp' ? -1 : e.key === 'ArrowDown' ? 1 : 0)
         if (!e.altKey || to === index || !list || to < 0 || to >= list.children.length) return

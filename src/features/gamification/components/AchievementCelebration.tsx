@@ -51,7 +51,7 @@ export default function AchievementCelebration() {
       onClick={endCelebration}
     >
       {!still && <RisingChevrons color={COLOR} />}
-      <motion.p className="relative text-[13px] font-semibold uppercase tracking-[0.32em]" style={{ color: COLOR }} {...rise(0.05)}>
+      <motion.p className="relative text-[0.8125rem] font-semibold uppercase tracking-[0.32em]" style={{ color: COLOR }} {...rise(0.05)}>
         {goal ? 'Goal reached' : 'Achievement unlocked'}
       </motion.p>
 
@@ -70,7 +70,7 @@ export default function AchievementCelebration() {
           animate={{ opacity: 1, scale: [0.3, 1.18, 1] }}
           transition={{ duration: 0.6, times: [0, 0.65, 1], ease: 'easeOut' }}
         >
-          <span className="text-[84px] leading-none" aria-hidden="true">{def.icon}</span>
+          <span className="text-[5.25rem] leading-none" aria-hidden="true">{def.icon}</span>
         </motion.div>
       </div>
 

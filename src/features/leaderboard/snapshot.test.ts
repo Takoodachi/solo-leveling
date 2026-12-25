@@ -16,4 +16,11 @@ describe('the leaderboard snapshot', () => {
     expect(snapshot.routines?.[0].items).toEqual([{ id: 'ex-smith-squat', sets: 3, reps: 10, rest: 90 }])
     expect(JSON.stringify(snapshot)).not.toMatch(/hook 5|garage/)
   })
+
+  it('shares the title and frame worn, and nothing else about how the app looks', async () => {
+    await db.settings.put({ id: 1, look: { title: 'quest_30', frame: 'gold', text: 'large', add: ['scan'] } })
+    const snapshot = await buildMySnapshot()
+    expect(snapshot).toMatchObject({ title: 'quest_30', frame: 'gold' })
+    expect(JSON.stringify(snapshot)).not.toMatch(/large|scan/)
+  })
 })

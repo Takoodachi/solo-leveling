@@ -19,9 +19,10 @@
     <title>Solo Leveling</title>
     <script>
       // The launch screen below shows before the app's code has loaded, so the theme can't paint it:
-      // these are the colours of the theme this device last used (themes.ts keeps them).
+      // these are the colours of the theme this device last used, by day and by night (themes.ts keeps them).
       try {
         var launch = JSON.parse(localStorage.getItem('solo:launch'))
+        launch = launch[+matchMedia('(prefers-color-scheme: dark)').matches] || launch // one set, from before there could be two
         for (var token in launch) document.documentElement.style.setProperty('--' + token, launch[token])
       } catch (e) {}
     </script>

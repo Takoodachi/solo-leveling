@@ -90,9 +90,10 @@ export default function NutritionPage() {
       ))}
 
       <AddFoodDialog
-        // Search on Home opens a food with ?q=<name>; a new query starts a fresh dialog.
-        key={params.get('q') ?? ''}
+        // Search on Home opens a food with ?q=<name>, the + button the scanner with ?scan=1; a new one starts a fresh dialog.
+        key={`${params.get('q') ?? ''}/${params.get('scan') ?? ''}`}
         initialQuery={params.get('q') ?? ''}
+        scanning={params.get('scan') === '1'}
         open={quickAdd}
         onClose={() => setParams({}, { replace: true })}
         date={selectedDate}

@@ -59,7 +59,7 @@ export default function MonthGrid({ month, onMonth, min, max, day }: Props) {
         {year == null ? (
           <div className="grid grid-cols-7 justify-items-center gap-y-1">
             {WEEKDAYS.map((d, i) => (
-              <span key={i} className="pb-1 text-[11px] font-semibold text-muted-foreground">{d}</span>
+              <span key={i} className="pb-1 text-[0.6875rem] font-semibold text-muted-foreground">{d}</span>
             ))}
             {days.map((date, i) => (
               // The 1st sits under its weekday; the rest follow

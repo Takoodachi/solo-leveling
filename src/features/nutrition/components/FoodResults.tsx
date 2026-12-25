@@ -56,7 +56,7 @@ export default function FoodResults({ foods, meals, recent, onSelect, onQuickAdd
               <div className="flex items-center gap-1.5">
                 <p className="truncate text-sm">{food.name}</p>
                 {last && (
-                  <span className="shrink-0 rounded bg-primary/15 px-1.5 py-0.5 text-[10px] font-medium text-primary">Recent</span>
+                  <span className="shrink-0 rounded bg-primary/15 px-1.5 py-0.5 text-[0.625rem] font-medium text-primary">Recent</span>
                 )}
               </div>
               <p className="text-xs text-muted-foreground">

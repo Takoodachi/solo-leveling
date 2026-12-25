@@ -1,7 +1,7 @@
 import {
-  Award, Bell, ClipboardList, BicepsFlexed, CalendarCheck, CalendarDays, ChartColumn, CirclePause, ChartLine, ChartPie, Cloud, Dumbbell, Eye,
+  ALargeSmall, Award, Bell, ClipboardList, BicepsFlexed, CalendarCheck, CalendarDays, ChartColumn, CirclePause, ChartLine, ChartPie, Cloud, Dumbbell, Eye,
   Footprints, GlassWater, Goal, HeartPulse, History, House, LayoutGrid, Lightbulb, ListChecks, ListPlus, MapPin, Medal, Music2, PanelBottom, Palette, PersonStanding,
-  Play, Radar, Ruler, Scale, Settings, Smartphone, Target, Timer, ToggleRight, TrendingUp, Trophy, UserRound, UtensilsCrossed, Zap,
+  Play, Radar, Ruler, Scale, Settings, Smartphone, SunMoon, Target, Timer, ToggleRight, TrendingUp, Trophy, UserRound, UtensilsCrossed, Zap,
   type LucideIcon,
 } from 'lucide-react'
 import { ACHIEVEMENT_DEFS } from '@/features/gamification/achievements'
@@ -53,9 +53,13 @@ export const SETTING_ENTRIES: Entry[] = [
   { id: 'music-app', title: 'Music app', subtitle: 'Settings › Workouts', keywords: 'music song songs playlist spotify youtube apple amazon soundcloud player skip pause', Icon: Music2, to: '/settings#workouts' },
   { id: 'workout-screen', title: 'Workout screen', subtitle: 'Settings › Workouts', keywords: 'classic old new look layout design style ui logger training customize hide show big bigger large numbers buttons plus minus last time previous rank notes rest timer music controls position top bottom move place', Icon: Dumbbell, to: '/settings#workouts--screen' },
   { id: 'theme', title: 'Theme', subtitle: 'Settings › Theme', keywords: `dark light mode colour colours color colors palette appearance look accent bright night custom own ${THEMES.map(t => t.name).join(' ')}`, Icon: Palette, to: '/settings#theme' },
+  { id: 'day-night', title: 'Day and night themes', subtitle: 'Settings › Theme', keywords: 'auto automatic automatically follow system phone dark light mode switch change evening morning two themes', Icon: SunMoon, to: '/settings#theme--auto' },
+  { id: 'corners', title: 'Corners', subtitle: 'Settings › Theme', keywords: 'round rounded rounder soft sharp square edges shape radius', Icon: Palette, to: '/settings#theme--shape' },
+  { id: 'text-size', title: 'Text size', subtitle: 'Settings › Theme', keywords: 'font fonts letters words writing big bigger large larger small smaller tiny zoom read hard to see', Icon: ALargeSmall, to: '/settings#theme--shape' },
   { id: 'card-style', title: 'Card style', subtitle: 'Settings › Theme', keywords: 'cards boxes glass outline glow raised aura solid border transparent look', Icon: Palette, to: '/settings#theme' },
   { id: 'background-photo', title: 'Background photo', subtitle: 'Settings › Theme', keywords: 'wallpaper background picture image photo behind', Icon: Palette, to: '/settings#theme' },
   { id: 'bottom-bar', title: 'Bottom bar', subtitle: 'Settings', keywords: 'navigation nav bar tabs menu buttons', Icon: PanelBottom, to: '/settings#bottom-bar' },
+  { id: 'add-button', title: 'The + button', subtitle: 'Settings › Bottom bar', keywords: 'plus add quick log button menu shortcuts order arrange reorder customize scan barcode creatine magnesium', Icon: ListPlus, to: '/settings#bottom-bar--add' },
   { id: 'home-screen', title: 'Home screen layout', subtitle: 'Settings › Home screen', keywords: 'widgets cards customize home order arrange daily quest steps calories water creatine magnesium glycinate supplement macros streak', Icon: LayoutGrid, to: '/settings#home-screen' },
   { id: 'home-search', title: 'Search bar on Home', subtitle: 'Settings › Home screen', keywords: 'search bar home find', Icon: LayoutGrid, to: '/settings#home-screen' },
   ...EXTRAS.filter(x => x.only !== 'android' || isAndroidApp()).map((x): Entry => ({
@@ -65,6 +69,7 @@ export const SETTING_ENTRIES: Entry[] = [
   { id: 'setup', title: 'Setup questions', subtitle: 'Settings', keywords: 'survey onboarding personalize personalise redo welcome start again questions plan targets track', Icon: ClipboardList, to: '/setup' },
   ...(isAndroidApp() ? [{ id: 'app-icon', title: 'App icon shortcuts', subtitle: 'Settings › App icon', keywords: 'long press hold home screen launcher quick actions icon shortcut', Icon: Smartphone, to: '/settings#app-icon' }] : []),
   { id: 'name-photo', title: 'Name and photo', subtitle: 'Profile', keywords: 'name photo picture avatar profile display', Icon: UserRound, to: '/profile' },
+  { id: 'flair', title: 'Title and photo frame', subtitle: 'Profile', keywords: 'title nickname badge under name frame border ring around photo picture avatar rank leaderboard wear show off achievement', Icon: Medal, to: '/profile#flair' },
   { id: 'body-goals', title: 'Body & goals', subtitle: 'Profile', keywords: 'height sex age activity goal bodyweight weight cut bulk maintain lose gain pace training since', Icon: Ruler, to: '/profile#body-goals' },
   { id: 'goal-weight', title: 'Goal weight', subtitle: 'Profile › Body & goals', keywords: 'goal target aim weight bodyweight scale reach lose gain when date projection how long trend', Icon: Scale, to: '/profile#body-goals--goal-weight' },
   { id: 'targets', title: 'Daily targets', subtitle: 'Profile', keywords: 'calories calorie kcal protein carbs fat macros goal budget limit target food eat', Icon: Goal, to: '/profile#targets' },

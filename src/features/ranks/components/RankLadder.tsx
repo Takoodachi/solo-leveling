@@ -11,7 +11,7 @@ export default function RankLadder() {
           <div key={t.key} className="flex flex-col items-center gap-1 rounded-2xl bg-secondary/60 px-1 py-3">
             <RankBadge tier={t.key} size={48} />
             <p className="text-xs font-bold uppercase tracking-wide" style={{ color: ink(t.color) }}>{t.name}</p>
-            <p className="text-[11px] text-muted-foreground tabular-nums">
+            <p className="text-[0.6875rem] text-muted-foreground tabular-nums">
               {t.min}–{i < TIERS.length - 1 ? TIERS[i + 1].min - 1 : MAX_RATING}
             </p>
           </div>

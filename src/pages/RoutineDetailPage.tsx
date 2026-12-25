@@ -89,7 +89,7 @@ export default function RoutineDetailPage() {
         </div>
 
         {/* Its own layer in the card's morph (lib/morph.ts), so it stays over the growing picture as it does here */}
-        <div className="relative -mt-16 rounded-t-[32px] bg-background" style={{ viewTransitionName: 'morph-sheet' }}>
+        <div className="relative -mt-16 rounded-t-[calc(2rem*var(--round))] bg-background" style={{ viewTransitionName: 'morph-sheet' }}>
           <div className="mx-auto flex max-w-md flex-col gap-5 px-4 pb-[calc(env(safe-area-inset-bottom)+7rem)] pt-6">
             <div className="flex flex-col items-center gap-3 text-center">
               <Badge variant="tag" className="gap-1.5 bg-primary/90 text-primary-foreground"><cat.Icon size={13} />{cat.label}</Badge>

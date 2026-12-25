@@ -43,7 +43,7 @@ export function WeekTiles({ s, weekStart }: { s: LeaderboardSnapshot; weekStart:
       {tiles.map(t => (
         <div key={t.label} className="flex flex-col items-center rounded-2xl bg-card py-3">
           <span className="font-heading text-xl font-bold tabular-nums">{t.value}</span>
-          <span className="text-[11px] text-muted-foreground">{t.label}</span>
+          <span className="text-[0.6875rem] text-muted-foreground">{t.label}</span>
         </div>
       ))}
     </div>

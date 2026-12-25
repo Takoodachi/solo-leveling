@@ -51,10 +51,15 @@ export default {
         carbs: 'hsl(var(--carbs))',
         fat: 'hsl(var(--fat))',
       },
+      // Tailwind's own corners times --round (1, or less with Settings → Theme → Corners); pills stay pills
       borderRadius: {
-        lg: 'var(--radius)',
-        md: 'calc(var(--radius) - 6px)',
-        sm: 'calc(var(--radius) - 10px)',
+        DEFAULT: 'calc(0.25rem * var(--round))',
+        sm: 'calc((var(--radius) - 10px) * var(--round))',
+        md: 'calc((var(--radius) - 6px) * var(--round))',
+        lg: 'calc(var(--radius) * var(--round))',
+        xl: 'calc(0.75rem * var(--round))',
+        '2xl': 'calc(1rem * var(--round))',
+        '3xl': 'calc(1.5rem * var(--round))',
       },
       keyframes: {
         // Something just ticked off: it lands a touch too big, then settles

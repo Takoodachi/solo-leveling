@@ -12,6 +12,7 @@ import AccountCard from '@/features/settings/components/AccountCard'
 import ThemePicker from '@/features/settings/components/ThemePicker'
 import WallpaperCard from '@/features/settings/components/WallpaperCard'
 import CardStylePicker from '@/features/settings/components/CardStylePicker'
+import ShapeCard from '@/features/settings/components/ShapeCard'
 import { CARD_STYLES, cardStyleOf } from '@/features/settings/cardStyle'
 import NavBarCard from '@/features/settings/components/NavBarCard'
 import HomeLayoutCard from '@/features/settings/components/HomeLayoutCard'
@@ -26,7 +27,7 @@ import ExportButton from '@/features/settings/components/ExportButton'
 import ImportButton from '@/features/settings/components/ImportButton'
 import { APP_SHORTCUTS, appShortcutsFrom } from '@/features/settings/appShortcuts'
 import { useSettings } from '@/features/settings/hooks/useSettings'
-import { resolveTheme } from '@/features/settings/themes'
+import { dayAndNight } from '@/features/settings/themes'
 import { HOME_WIDGETS, homeWidgetsFrom } from '@/features/dashboard/homeWidgets'
 import ShareCard from '@/features/leaderboard/components/ShareCard'
 import { isSharing } from '@/features/leaderboard/api'
@@ -94,9 +95,10 @@ export default function SettingsPage() {
           <SettingsSection id="workouts" title="Workouts" summary={[settings?.look?.workout === 'classic' && 'Classic screen', settings?.workoutTips === false ? 'Tips off' : 'Tips on', gymsOf(settings).length > 1 && `${gymsOf(settings).length} gyms`, music?.name].filter(Boolean).join(' · ')} Icon={Dumbbell}>
             <WorkoutPrefsCard />
           </SettingsSection>
-          <SettingsSection id="theme" title="Theme" summary={`${resolveTheme(settings?.theme, settings?.customTheme).name} · ${CARD_STYLES.find(s => s.id === cardStyleOf(settings?.cardStyle))?.name} cards`} Icon={Palette}>
+          <SettingsSection id="theme" title="Theme" summary={`${[...new Set(dayAndNight(settings).map(t => t.name))].join(' / ')} · ${CARD_STYLES.find(s => s.id === cardStyleOf(settings?.cardStyle))?.name} cards`} Icon={Palette}>
             <ThemePicker />
             <CardStylePicker />
+            <ShapeCard />
             <WallpaperCard />
           </SettingsSection>
           <SettingsSection id="bottom-bar" title="Bottom bar" summary={`${NAV_CHOICES[left].label} · ${NAV_CHOICES[right].label}`} Icon={PanelBottom}>

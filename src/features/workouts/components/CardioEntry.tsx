@@ -10,7 +10,7 @@ import { parsePositive, sanitizeNumeric, type BlockDraft } from '../types'
 function Field({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
   return (
     <label className="flex min-w-0 flex-col gap-1">
-      <span className="px-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">{label}</span>
+      <span className="px-1 text-[0.625rem] font-semibold uppercase tracking-wider text-muted-foreground">{label}</span>
       <input
         type="text"
         inputMode="decimal"

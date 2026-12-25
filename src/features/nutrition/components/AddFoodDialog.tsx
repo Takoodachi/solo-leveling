@@ -40,6 +40,8 @@ interface Props {
   mealType: MealType
   /** Pre-filled search (from search on Home). */
   initialQuery?: string
+  /** Opens on the barcode scanner (from the + button). */
+  scanning?: boolean
 }
 
 // The barcode library is large; load it only when the scanner opens.
@@ -61,13 +63,13 @@ interface Added {
   uuids: string[]
 }
 
-export default function AddFoodDialog({ open, onClose, date, mealType, initialQuery = '' }: Props) {
+export default function AddFoodDialog({ open, onClose, date, mealType, initialQuery = '', scanning = false }: Props) {
   const [query, setQuery] = useState(initialQuery)
   const [selected, setSelected] = useState<Food | null>(null)
   const [amount, setAmount] = useState<AmountDraft>(EMPTY_AMOUNT)
   const [showCustom, setShowCustom] = useState(false)
   const [showQuick, setShowQuick] = useState(false)
-  const [showScanner, setShowScanner] = useState(false)
+  const [showScanner, setShowScanner] = useState(scanning)
   // The school cafeteria's menu in place of the food list (Android app only)
   const [showCafe, setShowCafe] = useState(false)
   const [added, setAdded] = useState<Added[]>([])

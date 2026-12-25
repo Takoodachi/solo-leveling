@@ -1,9 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { toast } from 'sonner'
-import { formatDisplayDate } from '@/lib/date'
-import { homeWidgetDef } from '@/features/dashboard/homeWidgets'
-import { isSupplement, tickCheckin, toggleCheckin } from './useCheckins'
+import { isSupplement } from './useCheckins'
+import { tickOff } from './tickOff'
 
 /**
  * Mounted on Home. /home?log=creatine&day=YYYY-MM-DD (or log=magnesium), what a tap on that
@@ -29,11 +27,6 @@ export function useSupplementLink(today: string): void {
     const date = day && /^\d{4}-\d{2}-\d{2}$/.test(day) && day <= today ? day : today
     // The link is used up at once, so Back or a reload can't tick again; the hash lands on the card
     navigate(`/home#${kind}`, { replace: true })
-    const name = homeWidgetDef(kind)?.label ?? kind
-    void tickCheckin(kind, date).then(ticked => {
-      const when = date === today ? '' : ` for ${formatDisplayDate(date).replace('Yesterday', 'yesterday')}`
-      if (ticked) toast.success(`${name} ticked off${when}`, { action: { label: 'Undo', onClick: () => void toggleCheckin(kind, date) } })
-      else toast(`${name} was already ticked off${when}`)
-    })
+    void tickOff(kind, date, today)
   }, [kind, day, today, navigate])
 }

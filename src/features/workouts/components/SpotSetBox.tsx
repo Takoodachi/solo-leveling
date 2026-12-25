@@ -35,7 +35,7 @@ export default function SpotSetBox({ lift, block, blockIdx, setIdx }: Props) {
 
   return (
     <div data-spot className="my-2 rounded-2xl bg-primary/10 p-3 ring-2 ring-primary">
-      <div className="mb-2 flex items-center justify-between gap-3 text-[13px]">
+      <div className="mb-2 flex items-center justify-between gap-3 text-[0.8125rem]">
         <button
           type="button"
           onClick={() => openMenu?.(setIdx)}
@@ -82,7 +82,7 @@ export default function SpotSetBox({ lift, block, blockIdx, setIdx }: Props) {
 
       {hint && !set.done && !set.kind && <CompactHint hint={hint} onUse={lift.useHint} />}
       {pace && (
-        <p className="mt-2 flex items-center gap-2 text-[13px] font-semibold text-primary">
+        <p className="mt-2 flex items-center gap-2 text-[0.8125rem] font-semibold text-primary">
           <Trophy size={14} className="shrink-0" aria-hidden="true" />{pace}
         </p>
       )}

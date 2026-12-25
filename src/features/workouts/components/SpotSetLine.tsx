@@ -38,9 +38,9 @@ export default function SpotSetLine({ number, set, mode, unit, last, onToggleDon
           {set.failure ? 'F' : set.done ? <Check size={14} strokeWidth={3.5} /> : set.kind ? <CornerDownRight size={13} strokeWidth={2.5} /> : number}
         </span>
       </button>
-      <button type="button" onClick={onPick} aria-label={`${what}, ${text || 'empty'}: change`} className="flex h-11 min-w-0 flex-1 select-none items-center gap-3 text-left text-[15px]">
+      <button type="button" onClick={onPick} aria-label={`${what}, ${text || 'empty'}: change`} className="flex h-11 min-w-0 flex-1 select-none items-center gap-3 text-left text-[0.9375rem]">
         <span className={cn('min-w-0 flex-1 truncate font-semibold tabular-nums', !set.done && 'text-muted-foreground')}>{text || '–'}</span>
-        {(set.kind || before) && <span className="shrink-0 text-[13px] text-muted-foreground">{set.kind ? kindLabel(set.kind).toLowerCase() : `last ${before}`}</span>}
+        {(set.kind || before) && <span className="shrink-0 text-[0.8125rem] text-muted-foreground">{set.kind ? kindLabel(set.kind).toLowerCase() : `last ${before}`}</span>}
       </button>
     </div>
   )

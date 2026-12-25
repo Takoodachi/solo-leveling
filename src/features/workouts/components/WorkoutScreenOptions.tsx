@@ -40,7 +40,7 @@ function Row({ label, hint, children }: { label: string; hint?: string; children
   return (
     <div className="flex min-h-[52px] items-center gap-3 border-b border-foreground/[0.06] py-1.5 last:border-0">
       <span className="min-w-0 flex-1">
-        <span className="block text-[15px] font-medium leading-tight">{label}</span>
+        <span className="block text-[0.9375rem] font-medium leading-tight">{label}</span>
         {hint && <span className="mt-0.5 block text-xs text-muted-foreground">{hint}</span>}
       </span>
       {children}

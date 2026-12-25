@@ -135,7 +135,7 @@ export default function WeightLogPage() {
         <div className="rounded-3xl bg-card p-4">
           <div className="mb-3 flex items-center justify-between gap-3">
             <h2 className="font-semibold">Weigh-ins and trend</h2>
-            <p className="flex items-center gap-3 text-[11px] text-muted-foreground">
+            <p className="flex items-center gap-3 text-[0.6875rem] text-muted-foreground">
               <span className="flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-muted-foreground" /> Weigh-in</span>
               <span className="flex items-center gap-1.5"><span className="h-0.5 w-4 rounded-full bg-primary" /> Trend</span>
             </p>
@@ -148,7 +148,7 @@ export default function WeightLogPage() {
               <Line type="monotone" dataKey="weight" stroke="none" dot={{ r: 2.5, fill: 'hsl(var(--muted-foreground))', strokeWidth: 0 }} activeDot={{ r: 4 }} isAnimationActive={false} />
               <Line type="monotone" dataKey="trend" stroke="hsl(var(--primary))" strokeWidth={2} dot={false} />
               {/* The goal, dashed; its label on the side facing the weigh-ins, clear of the dates and the top edge */}
-              {goal != null && <ReferenceLine y={bodyWeight(goal, unit)} ifOverflow="extendDomain" stroke="hsl(var(--foreground))" strokeDasharray="4 4" label={{ value: `Goal ${bodyText(goal, unit)}`, position: goal < (trendNow ?? goal) ? 'insideBottomRight' : 'insideTopRight', fontSize: 10, fill: 'hsl(var(--foreground))' }} />}
+              {goal != null && <ReferenceLine y={bodyWeight(goal, unit)} ifOverflow="extendDomain" stroke="hsl(var(--foreground))" strokeDasharray="4 4" label={{ value: `Goal ${bodyText(goal, unit)}`, position: goal < (trendNow ?? goal) ? 'insideBottomRight' : 'insideTopRight', fontSize: '0.625rem', fill: 'hsl(var(--foreground))' }} />}
             </LineChart>
           </ResponsiveContainer>
           <p className="mt-2 text-xs text-muted-foreground">

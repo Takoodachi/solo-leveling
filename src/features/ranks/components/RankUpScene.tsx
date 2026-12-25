@@ -41,7 +41,7 @@ export default function RankUpScene({ up }: { up: RankUp }) {
       transition={{ duration: 0.25 }}
     >
       <motion.p
-        className="text-[13px] font-semibold uppercase tracking-[0.32em]"
+        className="text-[0.8125rem] font-semibold uppercase tracking-[0.32em]"
         style={{ color }}
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
@@ -135,7 +135,7 @@ export default function RankUpScene({ up }: { up: RankUp }) {
             {DIVISIONS.map((d, i) => (
               <motion.span
                 key={d}
-                className="flex h-6 min-w-9 items-center justify-center rounded-full border px-2 text-[11px] font-bold"
+                className="flex h-6 min-w-9 items-center justify-center rounded-full border px-2 text-[0.6875rem] font-bold"
                 style={i <= reached ? { backgroundColor: tint(color, 22), borderColor: tint(color, 45), color } : { borderColor: 'rgb(255 255 255 / 0.14)', color: '#71717a' }}
                 animate={i === reached ? { scale: [1, 1.3, 1] } : undefined}
                 transition={{ delay: t.burst + 0.75, duration: 0.45 }}

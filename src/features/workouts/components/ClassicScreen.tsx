@@ -63,7 +63,7 @@ export default function ClassicScreen({ draft, doneSets, totalSets, rest, cardFo
                   <SessionClock startedAt={draft.startedAt} />
                 </>
               )}
-              {!editing && <span aria-label={`${doneSets} of ${totalSets} sets done`}>· {doneSets}/{totalSets}</span>}
+              {!editing && <span aria-label={`${doneSets} of ${totalSets} sets done`} className="max-[379px]:hidden">· {doneSets}/{totalSets}</span>}
               <GymPill />
             </p>
           </div>

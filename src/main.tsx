@@ -6,6 +6,7 @@ import App from './App'
 import './index.css'
 import { applyCachedTheme } from '@/features/settings/themes'
 import { applyCachedCardStyle } from '@/features/settings/cardStyle'
+import { applyShape, useLook } from '@/features/settings/look'
 import { isLoadingAhead } from '@/lib/lazyAhead'
 import { backgroundBridge, runBackgroundSteps } from '@/features/health/backgroundSteps'
 import { quickLogBridge, runQuickLog } from '@/features/reminders/quickLogTask'
@@ -68,9 +69,10 @@ window.addEventListener('vite:preloadError', event => {
 })
 
 function startApp(): void {
-  // Paint the last-used theme and card style before the first render, so launches don't flash the defaults.
+  // Paint the last-used theme, card style, corners and text size before the first render, so launches don't flash the defaults.
   applyCachedTheme()
   applyCachedCardStyle()
+  applyShape(useLook.getState())
   // A new release reaches a page that's already running, not only the next launch (lib/appUpdate.ts)
   keepUpToDate()
 

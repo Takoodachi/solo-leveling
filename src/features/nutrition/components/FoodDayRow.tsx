@@ -56,7 +56,7 @@ export default function FoodDayRow({ day, open, onToggle }: Props) {
       >
         <div className="flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-xl bg-secondary">
           <span className="text-lg font-bold leading-none">{format(date, 'd')}</span>
-          <span className="mt-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">{format(date, 'MMM')}</span>
+          <span className="mt-0.5 text-[0.625rem] font-semibold uppercase tracking-wider text-muted-foreground">{format(date, 'MMM')}</span>
         </div>
         <div className="min-w-0 flex-1">
           <p className="flex items-baseline justify-between gap-3 font-semibold">

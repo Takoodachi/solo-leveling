@@ -7,8 +7,8 @@ function flash(el: HTMLElement) {
   if (!primary || typeof el.animate !== 'function') return
   el.animate(
     [
-      { boxShadow: `0 0 0 2px hsl(${primary} / 0.9)`, borderRadius: '24px' },
-      { boxShadow: `0 0 0 2px hsl(${primary} / 0)`, borderRadius: '24px' },
+      { boxShadow: `0 0 0 2px hsl(${primary} / 0.9)`, borderRadius: 'calc(1.5rem * var(--round))' },
+      { boxShadow: `0 0 0 2px hsl(${primary} / 0)`, borderRadius: 'calc(1.5rem * var(--round))' },
     ],
     { duration: 1600, easing: 'ease-out' },
   )
