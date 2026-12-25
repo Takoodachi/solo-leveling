@@ -4,6 +4,7 @@ import { db } from '@/db'
 import { today } from '@/lib/date'
 import { targetsForDay, type DayPlan, type EffectiveTargets } from '@/lib/macroTargets'
 import { loadStepBurns, type StepBurn } from '@/lib/stepCalories'
+import { trainingDays } from '@/features/workouts/dayPlan'
 
 export interface CalorieBudget {
   targets: EffectiveTargets
@@ -24,7 +25,7 @@ export async function calorieBudget(day: string): Promise<CalorieBudget> {
     db.targets.get(1), loadStepBurns([day]), db.settings.get(1), db.routines.toArray(), db.checkins.get(`skip-${day}`), db.checkins.get(`pause-${day}`),
   ])
   const burn = burns.get(day) ?? null
-  const weekdays = new Set(routines.flatMap(r => r.scheduleDays))
+  const weekdays = trainingDays(routines)
   // A paused day has no plan to balance: the baseline, neither a workout day's carbs nor a rest day's give-back
   const plan: DayPlan | undefined = settings?.trainingDayCarbs !== false && weekdays.size > 0 && !pause?.done
     ? { training: weekdays.has(parseISO(day).getDay()) && !skip?.done, perWeek: weekdays.size }

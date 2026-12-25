@@ -8,12 +8,13 @@ interface Props {
   open: boolean
   onOpenChange: (open: boolean) => void
   routines: Routine[]
-  todayRoutine?: Routine
+  /** Today's plan (the workout, the stretch), listed first. */
+  today: Routine[]
 }
 
-export default function StartWorkoutSheet({ open, onOpenChange, routines, todayRoutine }: Props) {
+export default function StartWorkoutSheet({ open, onOpenChange, routines, today }: Props) {
   const { startEmpty, startFromRoutine } = useActiveWorkout()
-  const ordered = todayRoutine ? [todayRoutine, ...routines.filter(r => r.uuid !== todayRoutine.uuid)] : routines
+  const ordered = [...today, ...routines.filter(r => !today.includes(r))]
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
@@ -44,7 +45,7 @@ export default function StartWorkoutSheet({ open, onOpenChange, routines, todayR
                 <span className="min-w-0 flex-1">
                   <span className="block truncate font-semibold">{r.name}</span>
                   <span className="block text-xs text-muted-foreground">
-                    {r.uuid === todayRoutine?.uuid ? 'Scheduled today · ' : ''}{label} · {r.exercises.length} exercises
+                    {today.includes(r) ? 'Scheduled today · ' : ''}{label} · {r.exercises.length} exercises
                   </span>
                 </span>
                 <ChevronRight size={18} className="text-muted-foreground" />

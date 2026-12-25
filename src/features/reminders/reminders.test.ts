@@ -29,6 +29,9 @@ describe('planReminders', () => {
     const mine = planReminders(stretch, { ...facts, stretchRoutine: { id: 'r1', name: 'Evening Stretch' } }, morning, 1)[0]
     expect(mine).toMatchObject({ url: '/workouts/routine/r1', body: 'Evening Stretch. Tap to start.' })
     expect(planReminders(stretch, facts, morning, 1)[0].url).toBe('/workouts?category=stretching')
+    // A day with a stretch of its own opens that one
+    const planned = planReminders(stretch, { ...facts, stretchRoutine: { id: 'r1', name: 'Evening Stretch' }, stretches: { 3: { id: 'r2', name: 'Leg Stretch' } } }, morning, 3)
+    expect(planned.map(p => p.url)).toEqual(['/workouts/routine/r1', '/workouts/routine/r1', '/workouts/routine/r2'])
     // On the days you train only: not on a day without a routine, nor on a skipped one
     const trainDays = reminderPrefs({ reminders: { stretch: { on: true, time: '20:30', days: 'workout-days' } } } as Partial<Settings> as Settings)
     expect(days(planReminders(trainDays, { ...facts, skipped: ['2026-11-04'] }, morning, 10))).toEqual(['stretch-2026-11-02', 'stretch-2026-11-09', 'stretch-2026-11-11'])

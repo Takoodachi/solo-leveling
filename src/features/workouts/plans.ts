@@ -1,6 +1,7 @@
 import { db } from '@/db'
 import type { Routine, WeekPlan } from '@/types'
 import { requestSync } from '@/lib/sync'
+import { dayPlan, isStretch } from './dayPlan'
 import { assignDays } from './hooks/useRoutines'
 
 /**
@@ -11,37 +12,46 @@ import { assignDays } from './hooks/useRoutines'
  * (`settings.weekPlans`): putting one in use writes its days onto the routines, after the week
  * in use is kept in the plan it belonged to. So whatever changes the week (the Schedule, a
  * friend's "Use their week", deleting a routine) changes the plan in use, with nothing to keep
- * in step. A routine deleted since a plan was saved is a rest day in it.
+ * in step. A routine deleted since a plan was saved is gone from its days too.
  */
 
 const WEEK = [0, 1, 2, 3, 4, 5, 6]
 export const PLAN_NAME_MAX = 40
 
-/** The week in use, Sunday first: each day's routine (the first by name, as the Plan page shows it) or null for rest. */
-export function weekOf(routines: Routine[]): (string | null)[] {
-  return WEEK.map(d => routines.find(r => r.scheduleDays.includes(d))?.uuid ?? null)
-}
+/** A week as routine ids, Sunday first: each day's workout and stretch, null for none. */
+export type Week = { workout: string | null; stretch: string | null }[]
 
-/** A plan's days as they stand: the plan in use is the week in use; elsewhere a routine since deleted is rest. */
-export function daysOf(plan: WeekPlan, routines: Routine[]): (string | null)[] {
-  if (plan.active) return weekOf(routines)
-  const ids = new Set(routines.map(r => r.uuid))
+/** The week in use (the first by name where a day holds two of a kind, as the Plan page shows it). */
+export function weekOf(routines: Routine[]): Week {
   return WEEK.map(d => {
-    const id = plan.days[d]
-    return id && ids.has(id) ? id : null
+    const { workout, stretch } = dayPlan(routines, d)
+    return { workout: workout?.uuid ?? null, stretch: stretch?.uuid ?? null }
   })
 }
 
+/** A plan's days as they stand: the plan in use is the week in use; elsewhere a routine since deleted is left out. */
+export function daysOf(plan: WeekPlan, routines: Routine[]): Week {
+  if (plan.active) return weekOf(routines)
+  return WEEK.map(d => {
+    // Told apart by what each routine is: a plan from before a day could hold both has its stretches in `days`
+    const day = routines.filter(r => r.uuid === plan.days[d] || r.uuid === plan.stretches?.[d])
+    return { workout: day.find(r => !isStretch(r))?.uuid ?? null, stretch: day.find(isStretch)?.uuid ?? null }
+  })
+}
+
+/** A week as a plan keeps it. */
+const kept = (week: Week): Pick<WeekPlan, 'days' | 'stretches'> => ({ days: week.map(d => d.workout), stretches: week.map(d => d.stretch) })
+
 /** Read the plans and the routines, change them, write them back together; `week` goes onto the routines. */
 async function changePlans(
-  change: (plans: WeekPlan[], routines: Routine[]) => { plans: WeekPlan[]; week?: (string | null)[] } | null,
+  change: (plans: WeekPlan[], routines: Routine[]) => { plans: WeekPlan[]; week?: Week } | null,
 ): Promise<void> {
   const changed = await db.transaction('rw', db.routines, db.settings, async () => {
     const [settings, routines] = await Promise.all([db.settings.get(1), db.routines.orderBy('name').toArray()])
     const next = change(settings?.weekPlans ?? [], routines)
     if (!next) return false
     const now = Date.now()
-    if (next.week) await assignDays(new Map(next.week.map((id, d) => [d, id])), now)
+    if (next.week) await assignDays(new Map(next.week.map((day, d) => [d, day])), now)
     await db.settings.put({ ...(settings ?? { id: 1 as const }), weekPlans: next.plans, updatedAt: now, syncPending: true })
     return true
   })
@@ -49,13 +59,13 @@ async function changePlans(
 }
 
 /** The plan in use goes back to being a saved copy of the week as it stands. */
-const keepWeek = (p: WeekPlan, week: (string | null)[]): WeekPlan => (p.active ? { ...p, days: week, active: false } : p)
+const keepWeek = (p: WeekPlan, week: Week): WeekPlan => (p.active ? { ...p, ...kept(week), active: false } : p)
 
 /** Save the week in use as a new plan and put it in use: nothing on the schedule moves, and the Schedule then edits it. */
 export function createPlan(name: string): Promise<void> {
   return changePlans((plans, routines) => {
     const week = weekOf(routines)
-    return { plans: [...plans.map(p => keepWeek(p, week)), { id: crypto.randomUUID(), name, days: week, active: true }] }
+    return { plans: [...plans.map(p => keepWeek(p, week)), { id: crypto.randomUUID(), name, ...kept(week), active: true }] }
   })
 }
 
@@ -85,7 +95,7 @@ export async function deletePlan(id: string): Promise<{ plan: WeekPlan; index: n
   await changePlans((plans, routines) => {
     const index = plans.findIndex(p => p.id === id)
     if (index < 0) return null
-    removed = { plan: { ...plans[index], days: daysOf(plans[index], routines) }, index }
+    removed = { plan: { ...plans[index], ...kept(daysOf(plans[index], routines)) }, index }
     return { plans: plans.filter(p => p.id !== id) }
   })
   return removed

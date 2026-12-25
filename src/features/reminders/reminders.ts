@@ -51,13 +51,15 @@ export function reminderPrefs(settings: Settings | undefined): ReminderPrefs {
 export interface ReminderFacts {
   /** Already done today, so today's nudge is dropped. */
   done: Partial<Record<ReminderKind, boolean>>
-  /** Weekday (0 = Sunday) → the routine scheduled that day. */
+  /** Weekday (0 = Sunday) → the routine scheduled that day: its workout, or its stretch when that's all there is. */
   routines: Record<number, string>
+  /** Weekday → the stretch planned that day, which that day's stretching nudge opens. */
+  stretches?: Record<number, { id: string; name: string }>
   /** Days (YYYY-MM-DD) whose planned workout was skipped: no workout nudge on them. */
   skipped?: string[]
   /** Days training is paused (features/workouts/pause.ts): no workout or stretching nudge at all. */
   paused?: string[]
-  /** The user's stretching routine, which the stretching nudge opens. */
+  /** The user's stretching routine, for the days without one of their own. */
   stretchRoutine?: { id: string; name: string }
 }
 
@@ -97,7 +99,7 @@ export function planReminders(prefs: ReminderPrefs, facts: ReminderFacts, now: D
       if (def.kind === 'workout' && facts.skipped?.includes(toDateStr(day))) continue
       // Stretching on the days you train: none on a day without a routine, or one whose workout was skipped
       if (def.kind === 'stretch' && pref.days === 'workout-days' && (!routine || facts.skipped?.includes(toDateStr(day)))) continue
-      const stretch = def.kind === 'stretch' ? facts.stretchRoutine : undefined
+      const stretch = def.kind === 'stretch' ? facts.stretches?.[day.getDay()] ?? facts.stretchRoutine : undefined
       const at = new Date(day)
       at.setHours(hours, minutes, 0, 0)
       if (at.getTime() <= now.getTime()) continue

@@ -262,7 +262,8 @@ export interface Routine {
 export interface WeekPlan {
   id: string
   name: string
-  days: (string | null)[] // 7 routine uuids or null for rest, Sunday first (index = getDay())
+  days: (string | null)[] // each day's workout: 7 routine uuids or null for none, Sunday first (index = getDay())
+  stretches?: (string | null)[] // each day's stretch, the same way (unset on a plan from before a day could hold both)
   active?: boolean
 }
 

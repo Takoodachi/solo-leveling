@@ -5,6 +5,7 @@ import { toDateStr } from '@/lib/date'
 import { requestSync } from '@/lib/sync'
 import { clamp } from '@/lib/utils'
 import { LOWEST_BELIEVABLE, goalPace, macrosFor, restingKcal, suggestedTargets, type GoalType, type TargetValues } from '@/features/settings/targetSuggestion'
+import { stretchSessions, trainingDays } from '@/features/workouts/dayPlan'
 import { loadExpenditure } from './expenditure'
 
 /**
@@ -44,8 +45,8 @@ export interface WeeklyCheckIn {
 }
 
 /**
- * Planned days in the four weeks before `today` and how many had a workout. Skipped and paused
- * days don't count either way. shortcut: it takes today's plan as the plan all along; good enough for a
+ * Days with a workout planned in the four weeks before `today` and how many had one (a stretch
+ * alone is neither). Skipped and paused days don't count either way. shortcut: it takes today's plan as the plan all along; good enough for a
  * four-week glance, upgrade if plans start changing often.
  */
 export async function planCommitment(today: string): Promise<WeeklyCheckIn['workouts']> {
@@ -56,9 +57,10 @@ export async function planCommitment(today: string): Promise<WeeklyCheckIn['work
     db.workouts.where('date').between(first, last, true, true).toArray(),
     db.checkins.where('date').between(first, last, true, true).toArray(),
   ])
-  const weekdays = new Set(routines.flatMap(r => r.scheduleDays))
+  const weekdays = trainingDays(routines)
   if (weekdays.size === 0) return null
-  const trained = new Set(workouts.map(w => w.date))
+  const stretches = await stretchSessions(workouts)
+  const trained = new Set(workouts.filter(w => !stretches.has(w.uuid)).map(w => w.date))
   const skipped = new Set(skips.filter(c => (c.key === 'skip' || c.key === 'pause') && c.done).map(s => s.date))
   let planned = 0
   let done = 0

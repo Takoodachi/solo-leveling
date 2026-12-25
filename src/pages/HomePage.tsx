@@ -13,6 +13,7 @@ import { useRoutines } from '@/features/workouts/hooks/useRoutines'
 import { useCheckinDays } from '@/features/checkins/useCheckins'
 import { useSupplementLink } from '@/features/checkins/useSupplementLink'
 import { useWorkoutList } from '@/features/workouts/hooks/useWorkoutHistory'
+import { dayPlan, isStretch, trainingDays } from '@/features/workouts/dayPlan'
 import ResumeBanner from '@/features/workouts/components/ResumeBanner'
 import PlateauCard from '@/features/workouts/components/PlateauCard'
 import { netKcal, useCalorieBudget } from '@/features/dashboard/hooks/useCalorieBudget'
@@ -65,10 +66,9 @@ export default function HomePage() {
   const day = days?.find(d => d.date === selected)
   const weekday = parseISO(selected).getDay()
   const scheduled = new Set(routines.flatMap(r => r.scheduleDays))
-  const routine = routines.find(r => r.scheduleDays.includes(weekday))
-  // What comes after the day's workout: a stretching routine of their own, the one planned for the day first
-  const stretching = routines.filter(r => r.category === 'stretching')
-  const stretchRoutine = stretching.find(r => r.scheduleDays.includes(weekday)) ?? stretching[0]
+  const plan = dayPlan(routines, weekday)
+  // What comes after the day's workout: the stretch planned for the day, else any stretching routine of their own
+  const stretchRoutine = plan.stretch ?? routines.find(isStretch)
   const showSearch = settings?.showSearch !== false
   const kcalProgress = budget.targets.kcal > 0 ? netKcal(day?.kcal ?? 0, budget.burn) / budget.targets.kcal : 0
 
@@ -120,7 +120,7 @@ export default function HomePage() {
                 today={todayStr}
                 steps={day?.steps ?? 0}
                 budget={budget}
-                routine={routine}
+                plan={plan}
                 stretchRoutine={stretchRoutine}
                 completed={completed}
                 onCustomize={() => setCustomizing(true)}
@@ -135,7 +135,7 @@ export default function HomePage() {
                 <WeeklyStatsGrid
                   days={days}
                   elapsedDays={week.filter(d => d <= todayStr).length}
-                  workoutGoal={Math.round(((settings?.weeklyWorkoutGoal ?? Math.max(3, scheduled.size)) * (7 - paused.size)) / 7)}
+                  workoutGoal={Math.round(((settings?.weeklyWorkoutGoal ?? Math.max(3, trainingDays(routines).size)) * (7 - paused.size)) / 7)}
                 />
                 <Link to="/recap" className="flex items-center justify-between rounded-3xl bg-card px-5 py-4 font-medium hover:bg-accent">
                   Last week’s recap <ChevronRight size={18} className="text-muted-foreground" />
