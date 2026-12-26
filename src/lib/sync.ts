@@ -269,6 +269,11 @@ class SyncService {
     return this.running
   }
 
+  /** Whether every table has been pulled whole at least once: until then this device holds only part of the account. */
+  hasPulled(userId: string): boolean {
+    return COLLECTIONS.every(spec => localStorage.getItem(cursorKey(userId, spec.remote)) != null)
+  }
+
   /** Number of local changes not yet on the server (used to warn before sign-out). */
   async pendingCount(): Promise<number> {
     let n = await db.pendingDeletes.count()

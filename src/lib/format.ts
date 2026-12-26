@@ -1,6 +1,9 @@
 /** To one decimal place (grams of a macro). */
 export const round1 = (n: number) => Math.round(n * 10) / 10
 
+/** "1 workout", "1,204 workouts" */
+export const plural = (n: number, word: string) => `${n.toLocaleString()} ${word}${n === 1 ? '' : 's'}`
+
 export function formatKcal(kcal: number): string {
   return Math.round(kcal).toLocaleString()
 }

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { toast } from 'sonner'
 import { Bell, ChevronRight, ClipboardList, Cloud, DatabaseBackup, Dumbbell, Footprints, HeartPulse, LayoutGrid, Palette, PanelBottom, Scale, Smartphone, ToggleRight, Trophy } from 'lucide-react'
 import UnitsCard from '@/features/settings/components/UnitsCard'
 import { unitsOf } from '@/features/settings/units'
@@ -25,6 +26,7 @@ import { gymsOf } from '@/features/workouts/gyms'
 import AppShortcutsCard from '@/features/settings/components/AppShortcutsCard'
 import ExportButton from '@/features/settings/components/ExportButton'
 import ImportButton from '@/features/settings/components/ImportButton'
+import SavedCopies from '@/features/settings/components/SavedCopies'
 import { APP_SHORTCUTS, appShortcutsFrom } from '@/features/settings/appShortcuts'
 import { useSettings } from '@/features/settings/hooks/useSettings'
 import { dayAndNight } from '@/features/settings/themes'
@@ -124,13 +126,15 @@ export default function SettingsPage() {
             </SettingsSection>
           )}
           {taps >= BACKUP_TAPS && (
-            <SettingsSection id="backup" title="Backup" summary="Export or import a copy" Icon={DatabaseBackup}>
+            <SettingsSection id="backup" title="Backup" summary="Weekly copies, export and import" Icon={DatabaseBackup}>
               <div className="flex flex-col gap-3 rounded-3xl bg-card p-5">
                 <p className="text-sm text-muted-foreground">A JSON copy of your data, independent of cloud sync.</p>
                 <div className="flex gap-2">
                   <ExportButton />
                   <ImportButton />
                 </div>
+                <p className="mt-2 text-sm text-muted-foreground">Once a week a copy is also kept on this device, the last four of them. Signing out removes them.</p>
+                <SavedCopies onDone={() => toast.success('Your copy is back')} />
               </div>
             </SettingsSection>
           )}
