@@ -1,4 +1,4 @@
-import { Dumbbell, Footprints, Flame, GlassWater, Moon, Pill, PieChart, Swords, Medal, Star, Target, Users, type LucideIcon } from 'lucide-react'
+import { Dumbbell, Flag, Footprints, Flame, GlassWater, Moon, Pill, PieChart, Swords, Medal, Star, Users, type LucideIcon } from 'lucide-react'
 import type { HomeWidgetId, Settings } from '@/types'
 
 export interface HomeWidgetDef {
@@ -24,7 +24,7 @@ export const HOME_WIDGETS: HomeWidgetDef[] = [
   { id: 'quest',     label: 'Daily quest',     description: 'Today’s objectives, and XP for clearing them', icon: Swords },
   { id: 'macros',    label: 'Macros',          description: 'Protein, carbs and fat',                icon: PieChart },
   // Comes with the first goals set (features/goals)
-  { id: 'goals',     label: 'Goals for the year', description: 'Up to three, with your pace',      icon: Target, optIn: true },
+  { id: 'goals',     label: 'Goals for the year', description: 'Up to three, with your pace',      icon: Flag, optIn: true },
   { id: 'rank',      label: 'Strength rank',   description: 'Overall rank and progress',             icon: Medal },
   { id: 'leaderboard', label: 'Leaderboard',   description: 'Where you stand among friends',         icon: Users },
   { id: 'streak',    label: 'Streak & level',  description: 'Day streak and XP',                     icon: Star },
