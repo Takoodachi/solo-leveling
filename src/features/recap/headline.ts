@@ -1,6 +1,6 @@
 import type { Recap } from './recap'
 
-const plural = (n: number, word: string) => `${n.toLocaleString()} ${word}${n === 1 ? '' : 's'}`
+export const plural = (n: number, word: string) => `${n.toLocaleString()} ${word}${n === 1 ? '' : 's'}`
 
 /**
  * The period in one line, from what actually happened. `shared` is the one that leaves the

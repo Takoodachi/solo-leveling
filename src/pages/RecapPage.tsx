@@ -14,6 +14,7 @@ import { defaultStart, isRecapPeriod, periodLabel, periodStart, PERIODS, shiftPe
 import RecapStats from '@/features/recap/components/RecapStats'
 import RecapHighlights from '@/features/recap/components/RecapHighlights'
 import ShareRecapButton from '@/features/recap/components/ShareRecapButton'
+import TrainedDays from '@/features/recap/components/TrainedDays'
 
 const arrow = 'flex h-10 w-10 items-center justify-center rounded-full hover:bg-accent disabled:opacity-30'
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/
@@ -64,6 +65,7 @@ export default function RecapPage() {
           </div>
           {!recap.empty && (
             <>
+              {period === 'year' && <TrainedDays recap={recap} today={today} />}
               <ShareRecapButton recap={recap} current={current} />
               <RecapHighlights recap={recap} />
               <RecapStats recap={recap} elapsedDays={elapsedDays} finished={!current} />

@@ -100,7 +100,7 @@ export interface ReminderPref {
   days?: ReminderDays
 }
 
-export type HomeWidgetId = 'workout' | 'quest' | 'steps' | 'calories' | 'water' | 'creatine' | 'magnesium' | 'macros' | 'rank' | 'leaderboard' | 'streak'
+export type HomeWidgetId = 'workout' | 'quest' | 'steps' | 'calories' | 'water' | 'creatine' | 'magnesium' | 'macros' | 'goals' | 'rank' | 'leaderboard' | 'streak'
 
 /** Pages that can sit in the two customizable bottom-bar slots (Home and Settings are fixed). */
 export type NavTabId = 'workouts' | 'nutrition' | 'analytics' | 'strength' | 'leaderboard' | 'profile'
@@ -141,6 +141,16 @@ export type QuickActionId = 'workout' | 'food' | 'weight' | 'steps' | 'water' | 
 /** What the workout screen can leave out (features/settings/look.ts). */
 export type WorkoutPart = 'last' | 'pace' | 'rank' | 'notes' | 'music'
 
+/** One goal for a year: so many workouts, steps or km of cardio, or one lift to a weight (features/goals/yearGoals.ts). */
+export type YearGoal =
+  | { kind: 'workouts' | 'steps' | 'distance'; target: number }
+  | { kind: 'lift'; exerciseId: string; target: number; from: number } // kg; from = the best when it was set
+
+export interface YearGoals {
+  year: number
+  items: YearGoal[]
+}
+
 /** How the app looks for this account (`settings.look`, one synced column; read through features/settings/look.ts). */
 export interface Look {
   workout?: 'classic' // the workout screen from before December 2026 (unset = the new one, one set at a time)
@@ -152,6 +162,7 @@ export interface Look {
   add?: QuickActionId[] // what the + button offers, in order (unset = the first five; components/quickActions.ts)
   title?: string // the achievement worn under the name (its key; features/settings/flair.ts)
   frame?: string // the rank worn as a frame around the photo (its tier's key)
+  goals?: YearGoals // up to three for a year, private; read through `goalsFrom` (features/goals/yearGoals.ts)
 }
 
 export interface Settings {

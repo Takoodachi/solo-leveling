@@ -25,6 +25,9 @@ import CustomizeHomeSheet from '@/features/dashboard/components/CustomizeHomeShe
 import WeeklyStatsGrid from '@/features/dashboard/components/WeeklyStatsGrid'
 import HomeSearch from '@/features/search/components/HomeSearch'
 import RecapBanner from '@/features/recap/components/RecapBanner'
+import YearBanner from '@/features/recap/components/YearBanner'
+import GoalsPrompt from '@/features/goals/components/GoalsPrompt'
+import GoalsSheet from '@/features/goals/components/GoalsSheet'
 import WeeklyCheckInCard from '@/features/nutrition/components/WeeklyCheckInCard'
 import LogStepsSheet from '@/features/dashboard/components/LogStepsSheet'
 import WaterSheet from '@/features/checkins/components/WaterSheet'
@@ -80,6 +83,8 @@ export default function HomePage() {
       )}
       <CustomizeHomeSheet open={customizing} onOpenChange={setCustomizing} />
       <LogStepsSheet open={logging === 'steps'} onOpenChange={doneLogging} />
+      {/* …and /home?goals=1 the year's goals */}
+      <GoalsSheet open={params.has('goals')} onOpenChange={doneLogging} today={todayStr} />
       <WaterSheet open={logging === 'water'} onOpenChange={doneLogging} date={todayStr} today={todayStr} />
       {!searching && (
         <div className="flex animate-fade-in flex-col gap-5">
@@ -100,7 +105,13 @@ export default function HomePage() {
           {tab === 'today' ? (
             <div key="today" className="flex animate-fade-in flex-col gap-5">
               <ResumeBanner />
-              {settings && extraOn('recapBanner', settings.extras) && <RecapBanner now={now} />}
+              {settings && extraOn('recapBanner', settings.extras) && (
+                <>
+                  <YearBanner now={now} />
+                  <RecapBanner now={now} />
+                </>
+              )}
+              {settings && <GoalsPrompt settings={settings} today={todayStr} />}
               {settings && extraOn('checkIn', settings.extras) && <WeeklyCheckInCard today={todayStr} />}
               <PlateauCard today={todayStr} />
               <SectionHeader actionLabel="Customize" onAction={() => setCustomizing(true)}>

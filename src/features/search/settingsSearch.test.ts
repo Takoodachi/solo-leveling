@@ -32,6 +32,13 @@ describe('settings search', () => {
     expect(top('weekly plan')).toContain('plan')
   })
 
+  it('finds the goals for the year, and not for another kind of goal', () => {
+    expect(top('set my goals for 2027')[0]).toBe('year-goals')
+    expect(top('new year resolution')[0]).toBe('year-goals')
+    expect(top('goal weight')[0]).toBe('goal-weight')
+    expect(top('weekly workout goal')[0]).toBe('frequency')
+  })
+
   it('finds both weekly things that pop up on Home', () => {
     const ids = top('I don’t want the weekly popup on monday')
     expect(ids.slice(0, 2).sort()).toEqual(['extra-checkIn', 'extra-recapBanner'])

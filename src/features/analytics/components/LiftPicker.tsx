@@ -51,7 +51,10 @@ export default function LiftPicker({ lifts, selectedId, onSelect }: Props) {
           value={query}
           onChange={e => handleChange(e.target.value)}
           onKeyDown={e => {
-            if (e.key === 'Enter') e.currentTarget.blur()
+            if (e.key === 'Enter') {
+              e.preventDefault() // it may sit in a form
+              e.currentTarget.blur()
+            }
             if (e.key === 'Escape') handleChange('')
           }}
           placeholder={`Search ${lifts.length} lift${lifts.length === 1 ? '' : 's'}`}

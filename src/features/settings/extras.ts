@@ -20,7 +20,7 @@ export interface Extra {
 
 export const EXTRAS: Extra[] = [
   { key: 'checkIn', label: 'Weekly targets check-in', description: 'On Mondays, new daily targets from what you ate and weighed, to apply or keep', keywords: 'weekly recalculate recalculation adjust update calories macros monday popup card suggestion maintenance' },
-  { key: 'recapBanner', label: 'Weekly recap on Home', description: 'Last week in review, on Home from Monday until you open it', keywords: 'weekly recap summary review banner monday last week popup card' },
+  { key: 'recapBanner', label: 'Weekly and yearly recap on Home', description: 'Last week in review from Monday, and last year in January, until you open them', keywords: 'weekly recap summary review banner monday last week popup card yearly annual january' },
   { key: 'caffeine', label: 'Caffeine warning', description: 'A note when today’s food passes 400 mg of caffeine', keywords: 'coffee energy drink tea warning alert message popup' },
   { key: 'highFives', label: 'High-five notices', description: 'A note when friends high-five your bests', keywords: 'high five friends leaderboard notice message popup alert social', only: 'signedIn' },
   { key: 'rankUps', label: 'Rank-up sequence', description: 'The full-screen show after a workout that moved a rank', keywords: 'rank animation celebration ceremony fullscreen show finish workout level effects' },
