@@ -83,8 +83,6 @@ export interface AmountDraft {
   oz: string
 }
 
-export const EMPTY_AMOUNT: AmountDraft = { mode: 'servings', servings: '1', grams: '', oz: '' }
-
 /** The fields for `servings` of a food, opening in grams or ounces (whichever was picked last) for a food measured by weight or volume. */
 export function amountDraft(food: Food, servings: number): AmountDraft {
   return {

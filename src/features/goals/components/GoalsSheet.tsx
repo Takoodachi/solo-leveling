@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import { Plus, X } from 'lucide-react'
 import { toast } from 'sonner'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
+import { aboveKeyboard } from '@/hooks/useVisibleViewport'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import type { YearGoal } from '@/types'
@@ -159,8 +160,7 @@ export default function GoalsSheet({ open, onOpenChange, today }: { open: boolea
         side="bottom"
         className="px-5 outline-none"
         onOpenAutoFocus={e => { e.preventDefault(); (e.currentTarget as HTMLElement).focus() }}
-        // Above an iPhone's keyboard, which covers the page instead of shrinking it (useVisibleViewport)
-        style={{ bottom: 'calc(100dvh - var(--visible-top) - var(--visible-height))', maxHeight: 'calc(var(--visible-height) - env(safe-area-inset-top) - 0.5rem)' }}
+        style={aboveKeyboard}
       >
         <GoalsContent today={today} />
       </SheetContent>

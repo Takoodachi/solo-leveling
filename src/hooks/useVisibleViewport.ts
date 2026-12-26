@@ -1,5 +1,11 @@
-import { useEffect } from 'react'
+import { useEffect, type CSSProperties } from 'react'
 import { isAndroidApp } from '@/lib/native'
+
+/** The `style` of a bottom sheet with a field in it: over an iPhone's keyboard, which covers the page. */
+export const aboveKeyboard: CSSProperties = {
+  bottom: 'calc(100dvh - var(--visible-top) - var(--visible-height))',
+  maxHeight: 'calc(var(--visible-height) - env(safe-area-inset-top) - 0.5rem)',
+}
 
 /**
  * Tells CSS which part of the page the on-screen keyboard leaves in view: `--visible-top` and

@@ -11,7 +11,7 @@ import CalorieSummary from '@/features/nutrition/components/CalorieSummary'
 import FavoriteFoods from '@/features/nutrition/components/FavoriteFoods'
 import CopyDayCard from '@/features/nutrition/components/CopyDayCard'
 import MealSection from '@/features/nutrition/components/MealSection'
-import AddFoodDialog from '@/features/nutrition/components/AddFoodDialog'
+import AddFoodSheet from '@/features/nutrition/components/AddFoodSheet'
 import { formatDisplayDate, toDateStr } from '@/lib/date'
 import { useNow } from '@/hooks/useNow'
 import type { MealType } from '@/types'
@@ -89,8 +89,8 @@ export default function NutritionPage() {
         <MealSection key={meal} mealType={meal} entries={byMeal[meal] ?? []} date={selectedDate} />
       ))}
 
-      <AddFoodDialog
-        // Search on Home opens a food with ?q=<name>, the + button the scanner with ?scan=1; a new one starts a fresh dialog.
+      <AddFoodSheet
+        // Search on Home opens a food with ?q=<name>, the + button the scanner with ?scan=1; a new one starts it afresh.
         key={`${params.get('q') ?? ''}/${params.get('scan') ?? ''}`}
         initialQuery={params.get('q') ?? ''}
         scanning={params.get('scan') === '1'}
