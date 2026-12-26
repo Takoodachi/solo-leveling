@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect } from 'react'
 import { createBrowserRouter, RouterProvider, Routes, Route, Navigate } from 'react-router-dom'
 import { Toaster } from '@/components/ui/sonner'
 import AppShell from '@/components/AppShell'
+import CrashScreen from '@/components/CrashScreen'
 import LeaveGuard from '@/components/LeaveGuard'
 import UpdateAppDialog from '@/components/UpdateAppDialog'
 import Logo from '@/components/Logo'
@@ -16,6 +17,7 @@ import { useThemeSync } from '@/features/settings/hooks/useTheme'
 import { useExtrasCache } from '@/features/settings/extras'
 import { useUnitsSync } from '@/features/settings/units'
 import { useLookSync } from '@/features/settings/look'
+import { useWeeklyCopy } from '@/features/settings/backup'
 import { useHealthStepsSync } from '@/features/health/useHealthStepsSync'
 import { useHashScroll } from '@/hooks/useHashScroll'
 import { useScrollMemory } from '@/hooks/useScrollMemory'
@@ -102,6 +104,7 @@ function AppRoutes() {
   useDailyQuestReward(ready)
   useCaffeineWatch(ready)
   useAchievementXpBackfill(ready)
+  useWeeklyCopy(ready)
   const needsSetup = useNeedsSetup(ready)
   useEffect(() => {
     if (ready && !needsSetup) loadAhead()
@@ -191,7 +194,7 @@ function Root() {
 
 // A data router around the app's own <Routes> (a splat route), because asking before leaving
 // unsaved changes (LeaveGuard → useBlocker) only works in one
-const router = createBrowserRouter([{ path: '*', element: <Root /> }])
+const router = createBrowserRouter([{ path: '*', element: <Root />, errorElement: <CrashScreen /> }])
 
 export default function App() {
   return <RouterProvider router={router} />

@@ -7,7 +7,7 @@ import { db } from '@/db'
 import { useSeen } from '@/hooks/useSeen'
 import { cn } from '@/lib/utils'
 import { countBetween } from '@/features/goals/yearGoals'
-import { plural } from '../headline'
+import { plural } from '@/lib/format'
 import { bestsOf } from '../recap'
 
 /** Home is up by then and the ranks have read every set, which is what the new bests are counted from. */

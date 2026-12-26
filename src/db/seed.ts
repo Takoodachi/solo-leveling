@@ -1,4 +1,5 @@
 import { db } from './index'
+import { copiesDb } from './copies'
 
 /**
  * Which catalog (built-in foods and exercises) this device's database holds. A build carries
@@ -95,5 +96,6 @@ export async function wipeLocalData(): Promise<void> {
   await db.transaction('rw', db.tables, async () => {
     await Promise.all(db.tables.map(table => table.clear()))
   })
+  await copiesDb.copies.clear()
   await seedDatabase()
 }

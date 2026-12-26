@@ -2,9 +2,9 @@ import { useState } from 'react'
 import { Download } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { toast } from 'sonner'
-import { db } from '@/db'
 import { today } from '@/lib/date'
 import { isAndroidApp } from '@/lib/native'
+import { readBackup } from '../backup'
 
 const BACKUP_VERSION = 2
 
@@ -22,36 +22,7 @@ export default function ExportButton() {
     }
     setExporting(true)
     try {
-      const [
-        foods, foodLog, bodyMetrics, dailyActivity, userStats, targets, achievements, settings,
-        exercises, workouts, workoutSets, routines, challenges, checkins, savedMeals, exerciseNotes,
-      ] = await Promise.all([
-        db.foods.filter(f => f.isCustom || f.isFavorite).toArray(),
-        db.foodLog.toArray(),
-        db.bodyMetrics.toArray(),
-        db.dailyActivity.toArray(),
-        db.userStats.toArray(),
-        db.targets.toArray(),
-        db.achievements.toArray(),
-        db.settings.toArray(),
-        db.exercises.filter(e => e.isCustom).toArray(),
-        db.workouts.toArray(),
-        db.workoutSets.toArray(),
-        db.routines.toArray(),
-        db.challenges.toArray(),
-        db.checkins.toArray(),
-        db.savedMeals.toArray(),
-        db.exerciseNotes.toArray(),
-      ])
-
-      const data = {
-        version: BACKUP_VERSION,
-        exportedAt: Date.now(),
-        foods, foodLog, bodyMetrics, dailyActivity,
-        userStats, targets, achievements, settings,
-        exercises, workouts, workoutSets, routines, challenges, checkins, savedMeals, exerciseNotes,
-      }
-
+      const data = { version: BACKUP_VERSION, exportedAt: Date.now(), ...(await readBackup()) }
       const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })
       const url = URL.createObjectURL(blob)
       const a = document.createElement('a')

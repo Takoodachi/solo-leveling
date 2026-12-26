@@ -1,6 +1,6 @@
 import { format, parseISO } from 'date-fns'
 import type { WeightUnit, WorkoutSetWithExercise, WorkoutWithSets } from '@/types'
-import { formatDurationMin } from '@/lib/format'
+import { formatDurationMin, plural } from '@/lib/format'
 import { formatKm } from '@/lib/cardio'
 import { REGION_LABEL, type MuscleRegion } from '@/features/ranks/standards'
 import type { RankUp } from '@/features/ranks/computeRanks'
@@ -32,7 +32,6 @@ export interface WorkoutShare {
   unit: WeightUnit
 }
 
-const plural = (n: number, word: string) => `${n.toLocaleString()} ${word}${n === 1 ? '' : 's'}`
 const sentence = (parts: string[]) => `${parts.slice(0, -1).join(', ')}${parts.length > 1 ? ' and ' : ''}${parts[parts.length - 1]}.`
 
 /** The line sent with the image: "6 exercises, 15 sets, 1 new best and 1 rank-up." */

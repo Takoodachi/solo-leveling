@@ -1,11 +1,11 @@
 import { useRef, useState } from 'react'
-import type { Table } from 'dexie'
 import { Upload } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { toast } from 'sonner'
 import { db } from '@/db'
 import { requestSync } from '@/lib/sync'
 import { z } from 'zod'
+import { BACKUP_TABLES } from '../backup'
 
 const rows = z.array(z.record(z.string(), z.unknown())).optional()
 
@@ -25,20 +25,14 @@ type Backup = z.infer<typeof backupSchema>
  * and are marked for sync, so newer data already on the server still wins.
  */
 async function mergeBackup(data: Backup): Promise<number> {
-  const pairs: [Table<Record<string, unknown>, string | number>, Backup[keyof Backup]][] = [
-    [db.foods, data.foods], [db.foodLog, data.foodLog], [db.bodyMetrics, data.bodyMetrics],
-    [db.dailyActivity, data.dailyActivity], [db.userStats, data.userStats], [db.targets, data.targets],
-    [db.achievements, data.achievements], [db.settings, data.settings], [db.exercises, data.exercises],
-    [db.workouts, data.workouts], [db.workoutSets, data.workoutSets], [db.routines, data.routines],
-    [db.challenges, data.challenges], [db.checkins, data.checkins], [db.savedMeals, data.savedMeals],
-    [db.exerciseNotes, data.exerciseNotes],
-  ].map(([table, list]) => [table as unknown as Table<Record<string, unknown>, string | number>, list as Backup[keyof Backup]])
+  const tables = BACKUP_TABLES.map(name => db.table<Record<string, unknown>>(name))
 
   let count = 0
-  await db.transaction('rw', pairs.map(([table]) => table), async () => {
-    for (const [table, list] of pairs) {
-      if (!Array.isArray(list) || list.length === 0) continue
-      await table.bulkPut(list.map(r => ({ ...r, syncPending: true })))
+  await db.transaction('rw', tables, async () => {
+    for (const name of BACKUP_TABLES) {
+      const list = data[name]
+      if (!list?.length) continue
+      await db.table(name).bulkPut(list.map(r => ({ ...r, syncPending: true })))
       count += list.length
     }
   })
