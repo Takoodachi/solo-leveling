@@ -13,9 +13,9 @@ const MEAL_LABEL = { breakfast: 'Breakfast', lunch: 'Lunch', dinner: 'Dinner' } 
 interface Props {
   /** The day being logged (YYYY-MM-DD): its menu is the one shown. */
   date: string
-  /** The meal the dialog logs into is the menu shown (a snack: the meal the clock is nearest). */
+  /** The meal the sheet logs into is the menu shown (a snack: the meal the clock is nearest). */
   mealType: MealType
-  /** What's typed in the dialog's search narrows the menu. */
+  /** What's typed in the sheet's search narrows the menu. */
   query: string
   onPick: (food: Food) => void
 }
@@ -38,7 +38,7 @@ export default function CafeteriaMenu({ date, mealType, query, onPick }: Props) 
   return (
     <div className="px-2 pb-2">
       {/* Stays at the top of the list while it scrolls, so the hall can be switched from anywhere.
-          wallpaper-solid: as a card inside the dialog's card, the card styles would make it see-through. */}
+          wallpaper-solid: as a card inside the sheet's card, the card styles would make it see-through. */}
       <div className="wallpaper-solid sticky top-0 z-10 bg-card px-2 pb-1">
         <Segmented
           size="sm"

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Plus, ChevronDown, ChevronUp, History, Bookmark } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import FoodLogRow from './FoodLogRow'
-import AddFoodDialog from './AddFoodDialog'
+import AddFoodSheet from './AddFoodSheet'
 import EditFoodLogDialog from './EditFoodLogDialog'
 import MealOptionRow from './MealOptionRow'
 import MealsSheet from './MealsSheet'
@@ -85,7 +85,7 @@ export default function MealSection({ mealType, entries, date }: Props) {
         </div>
       )}
 
-      <AddFoodDialog
+      <AddFoodSheet
         open={showAdd}
         onClose={() => setShowAdd(false)}
         date={date}

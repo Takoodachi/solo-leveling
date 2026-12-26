@@ -5,7 +5,6 @@ import { db } from '@/db'
 import type { Food } from '@/types'
 import { requestSync } from '@/lib/sync'
 import { normalize } from '@/lib/search'
-import { logFoods, type NewFoodLog } from '../logFoods'
 import type { ReviewedFood } from '../openFoodFacts'
 import { isQuickAdd } from '../foodAmount'
 
@@ -104,18 +103,11 @@ export function useFoods() {
     return food
   }
 
-  /** Log one food; returns the new log id (for undo). */
-  async function addFoodLog(params: NewFoodLog): Promise<string> {
-    const [uuid] = await logFoods([params])
-    return uuid
-  }
-
   return {
     foods: foods ?? [],
     favorites: favorites ?? [],
     searchFoods,
     toggleFavorite,
     addCustomFood,
-    addFoodLog,
   }
 }
