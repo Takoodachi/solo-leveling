@@ -17,13 +17,14 @@ import { rpeFor } from '@/lib/cardio'
 import { findRankUps, rankUpXp, type RankUp } from '@/features/ranks/computeRanks'
 import { playsIntro } from '@/features/ranks/useRankUpIntro'
 import { useWorkoutStore } from '../store'
-import { cardioSet, emptySet, parsePositive, type BlockDraft, type SetDraft } from '../types'
-import { durationOf, weightKg, weightText } from '../units'
+import { parsePositive } from '../types'
+import { durationOf, weightKg } from '../units'
 import { liftRpe } from '../effort'
 import { CARRY_ON_CREDIT, lastMain } from '../setKinds'
-import { blockHistory, findNewBests, readWorkoutAhead, type NewBest } from './useWorkoutHistory'
+import { findNewBests, readWorkoutAhead, type NewBest } from './useWorkoutHistory'
 import { showsPlateaus, workoutPlateaus, type LiftPlateau } from '../plateau'
-import { gymKey, startingGym } from '../gyms'
+import { startingGym } from '../gyms'
+import { routineBlocks } from '../routineBlocks'
 
 export interface FinishOptions {
   durationMin: number
@@ -48,19 +49,6 @@ const num = parsePositive
 /** XP for cardio: 1 per minute, capped per entry (sets earn XP.PER_SET). */
 const CARDIO_XP_CAP = 120
 
-function prefillSet(block: Pick<BlockDraft, 'exercise' | 'lastSets' | 'unit'>, index: number, targetReps: number): SetDraft {
-  const last = block.lastSets?.[index] ?? block.lastSets?.at(-1)
-  // A timed set's target is its time: minutes, or a stretch's seconds, as its field takes them
-  return setModeFor(block.exercise) === 'time' || setModeFor(block.exercise) === 'stretch'
-    ? emptySet({ duration: String(targetReps) })
-    : emptySet({ weight: weightText(last?.weight, block.unit), reps: String(targetReps) })
-}
-
-/** Cardio from a routine: one entry with the target minutes (sets × minutes for older routines). */
-function prefillCardio(block: Pick<BlockDraft, 'lastSets'>, minutes: number): SetDraft {
-  return { ...cardioSet(block.lastSets?.[0]), duration: String(minutes) }
-}
-
 export function useActiveWorkout() {
   const navigate = useNavigate()
 
@@ -75,40 +63,11 @@ export function useActiveWorkout() {
 
   async function startFromRoutine(routine: Routine | RoutineTemplate, isTemplate = false): Promise<void> {
     if (guardExistingDraft()) return
-    const [exercises, gym] = await Promise.all([
-      db.exercises.bulkGet(routine.exercises.map(e => e.exerciseId)),
-      startingGym(isTemplate ? undefined : routine.uuid),
-    ])
-    // All of them at once: one after the other, a seven-exercise routine waited seven times to open
-    const histories = await Promise.all(exercises.map(e => (e ? blockHistory(e.uuid, gymKey({ gym })) : undefined)))
-    const blocks: BlockDraft[] = []
-    for (const [i, re] of routine.exercises.entries()) {
-      const exercise = exercises[i]
-      const history = histories[i]
-      if (!exercise || !history) continue
-      const { lastSets, trend, best, unit, lastPreload, recovery, transfer, elsewhere } = history
-      const base = { exercise, lastSets, unit }
-      const cardio = setModeFor(exercise) === 'cardio'
-      blocks.push({
-        exercise,
-        // Only the first card open: a six-exercise workout was a few thousand pixels of cards not reached yet
-        collapsed: blocks.length > 0,
-        restSec: cardio ? 0 : re.restSec,
-        targetReps: re.reps,
-        lastSets,
-        trend,
-        best,
-        unit,
-        lastPreload,
-        recovery,
-        transfer,
-        elsewhere,
-        routineNote: re.note,
-        sets: cardio
-          ? [prefillCardio(base, Math.max(1, re.sets) * re.reps)]
-          : Array.from({ length: Math.max(1, re.sets) }, (_, j) => prefillSet(base, j, re.reps)),
-      })
-    }
+    const gym = await startingGym(isTemplate ? undefined : routine.uuid)
+    const blocks = (await routineBlocks(routine.exercises, gym))
+      .filter(b => b !== undefined)
+      // Only the first card open: a six-exercise workout was a few thousand pixels of cards not reached yet
+      .map((b, i) => ({ ...b, collapsed: i > 0 }))
     useWorkoutStore.getState().start({
       startedAt: Date.now(),
       name: routine.name,

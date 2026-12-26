@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { ChevronLeft, Clock, Copy, Flame, Dumbbell, Pencil, Share2 } from 'lucide-react'
@@ -7,15 +6,13 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import StatTile from '@/components/StatTile'
 import { db } from '@/db'
-import type { Exercise } from '@/types'
 import { estimateKcal, routineMet } from '@/lib/workoutMath'
 import { CATEGORY_META, WEEKDAY_SHORT, WEEK_ORDER } from '@/features/workouts/categories'
 import { useRoutineOrTemplate, copyTemplate } from '@/features/workouts/hooks/useRoutines'
 import { useExerciseMap, useRoutineMinutes } from '@/features/workouts/hooks/useExercises'
 import { useActiveWorkout } from '@/features/workouts/hooks/useActiveWorkout'
 import RoutineArt from '@/features/workouts/components/RoutineArt'
-import RoutineExerciseCard from '@/features/workouts/components/RoutineExerciseCard'
-import ExerciseInfoSheet from '@/features/workouts/components/ExerciseInfoSheet'
+import RoutineExercises from '@/features/workouts/components/RoutineExercises'
 import { useShareRoutineLink } from '@/features/leaderboard/useShareRoutineLink'
 import { useGoBack } from '@/hooks/useGoBack'
 import { useEnterAnimation } from '@/hooks/useEnterAnimation'
@@ -35,7 +32,6 @@ export default function RoutineDetailPage() {
   const latestWeight = useLiveQuery(() => db.bodyMetrics.orderBy('date').last(), [])
   const { startFromRoutine } = useActiveWorkout()
   const shareLink = useShareRoutineLink()
-  const [info, setInfo] = useState<Exercise | null>(null)
 
   if (data === undefined) return null
   if (data === null) {
@@ -108,17 +104,7 @@ export default function RoutineDetailPage() {
               <StatTile Icon={Dumbbell} value={`${routine.exercises.length} Exercises`} />
             </div>
 
-            <div className="flex flex-col gap-3">
-              {routine.exercises.map((item, i) => (
-                <RoutineExerciseCard
-                  key={`${item.exerciseId}-${i}`}
-                  index={i}
-                  item={item}
-                  exercise={exerciseMap.get(item.exerciseId)}
-                  onOpen={() => setInfo(exerciseMap.get(item.exerciseId) ?? null)}
-                />
-              ))}
-            </div>
+            <RoutineExercises routine={routine} isTemplate={kind === 'template'} exerciseMap={exerciseMap} />
           </div>
         </div>
 
@@ -126,15 +112,13 @@ export default function RoutineDetailPage() {
         <div className="fixed inset-x-0 bottom-0 z-30 bg-gradient-to-t from-background via-background/95 to-transparent px-4 pb-[calc(env(safe-area-inset-bottom)+1rem)] pt-6">
           <div className="mx-auto flex max-w-md gap-2">
             {kind === 'template' && (
-              <Button variant="secondary" size="lg" className="flex-1" onClick={() => void saveTemplate()}>Save to mine</Button>
+              <Button variant="secondary" size="lg" className="flex-1 px-4" onClick={() => void saveTemplate()}>Save to mine</Button>
             )}
-            <Button size="lg" className="flex-1" onClick={() => void startFromRoutine(routine, kind === 'template')} disabled={routine.exercises.length === 0}>
+            <Button size="lg" className="flex-1 px-4" onClick={() => void startFromRoutine(routine, kind === 'template')} disabled={routine.exercises.length === 0}>
               Start Workout
             </Button>
           </div>
         </div>
-
-        <ExerciseInfoSheet exercise={info} onClose={() => setInfo(null)} />
       </div>
     </div>
   )
