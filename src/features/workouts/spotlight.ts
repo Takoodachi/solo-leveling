@@ -50,7 +50,7 @@ export function missingField(set: SetDraft, { exercise, lastSets }: Pick<BlockDr
 }
 
 /** A folded exercise in one line: what's planned ("3 × 10 · 27 kg") or, once it's done, what was done ("64 kg × 8 · 7 · 6"). */
-export function blockLine(block: BlockDraft): string {
+export function blockLine(block: Pick<BlockDraft, 'exercise' | 'sets' | 'unit'>): string {
   const mode = setModeFor(block.exercise)
   if (mode === 'cardio') {
     const { duration, distanceKm } = block.sets[0] ?? {}

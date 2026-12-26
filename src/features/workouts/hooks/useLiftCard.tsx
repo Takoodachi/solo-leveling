@@ -15,9 +15,10 @@ import type { BlockDraft } from '../types'
 import type { BlockCardProps } from '../components/BlockCard'
 import type { SetRowMode } from '../setColumns'
 import { lastMain } from '../setKinds'
-import { applyFill, suggestProgress } from '../progression'
+import { applyFill } from '../progression'
 import { orderEffect } from '../fatigue'
-import { suggestStart, type RankedLift } from '../startWeight'
+import type { RankedLift } from '../startWeight'
+import { blockTip } from '../aims'
 import { EFFORTS, type Effort } from '../effort'
 import { autoRest, restForFailure } from '../autoRest'
 import { prPace } from '../prPace'
@@ -72,11 +73,7 @@ export function useLiftCard({ block, blockIdx, onSetDone, liftRank, rankContext,
   // No "what to try today" while correcting a workout that's already happened, or with tips switched off
   const live = !draft?.editing
   const tips = live && settings?.workoutTips !== false
-  const hint = !tips
-    ? null
-    : (suggestProgress({ ...block, restSec: autoPick?.seconds ?? block.restSec, bodyKg: rankContext?.bodyKg, order: draft ? orderEffect(draft.blocks, blockIdx) : undefined })
-      // Never logged: a first weight from the lifter's related lifts, until the first set is in
-      ?? (!block.lastSets?.length && rankContext && lifts && done === 0 ? suggestStart({ ...block, ...rankContext, lifts }) : null))
+  const hint = tips ? blockTip(block, draft ? orderEffect(draft.blocks, blockIdx) : undefined, { context: rankContext, lifts }, autoPick?.seconds) : null
   // Its last set was the latest ticked: ask how many reps that left (not while correcting a past workout)
   const asksEffort = live && draft?.justDone === block.exercise.uuid && mode === 'load' && done === block.sets.length
   const effortTag = EFFORTS.find(e => e.value === effort)?.tag
