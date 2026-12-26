@@ -9,6 +9,7 @@ import type { PlannedDay } from '@/features/workouts/dayPlan'
 import SupplementCard from '@/features/checkins/components/SupplementCard'
 import WaterCard from '@/features/checkins/components/WaterCard'
 import QuestCard from '@/features/gamification/components/QuestCard'
+import GoalsCard from '@/features/goals/components/GoalsCard'
 import type { CalorieBudget } from '../hooks/useCalorieBudget'
 import { homeRows, homeWidgetsFrom } from '../homeWidgets'
 import TodayWorkoutCard, { type CompletedWorkout } from './TodayWorkoutCard'
@@ -52,6 +53,8 @@ export default function TodayWidgets({ selected, today, steps, budget, plan, str
         return <SupplementCard kind={id} date={selected} today={today} />
       case 'macros':
         return <MacrosCard totals={totals} budget={budget} />
+      case 'goals':
+        return <GoalsCard today={today} />
       case 'rank':
         return <RankSummaryCard />
       case 'leaderboard':

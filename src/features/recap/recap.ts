@@ -1,7 +1,7 @@
 import { addDays } from 'date-fns'
 import { db } from '@/db'
-import { exercisesById, foodsById, setsOfWorkouts, workoutsById } from '@/db/read'
-import type { Checkin, Gym, Workout, WorkoutSet } from '@/types'
+import { allSets, exercisesById, foodsById, setsOfWorkouts, workoutsById } from '@/db/read'
+import type { Checkin, Workout, WorkoutSet } from '@/types'
 import { est1RM, setVolume } from '@/lib/workoutMath'
 import { loadStepBurns } from '@/lib/stepCalories'
 import { computeRanks } from '@/features/ranks/computeRanks'
@@ -40,6 +40,8 @@ export interface Recap {
   since: string
   /** Nothing at all was logged in the period. */
   empty: boolean
+  /** The days with a workout, in order. */
+  trainedDays: string[]
   training: PeriodTraining
   previous: PeriodTraining & { steps: number }
   /** The weekly workout goal, scaled to the period's days that weren't paused (0 for a paused week). */
@@ -73,33 +75,48 @@ function trainingOf(workouts: Workout[], sets: WorkoutSet[], cardio: Set<string>
   }
 }
 
-const best1RM = (sets: WorkoutSet[]) => Math.max(0, ...sets.filter(s => s.weight && s.reps && !s.kind).map(s => est1RM(s.weight ?? 0, s.reps ?? 0)))
-const longest = (sets: WorkoutSet[]) => Math.max(0, ...sets.map(s => s.distanceKm ?? 0))
-
-/** Lifts and runs whose best in the period beat everything logged before it. */
-async function bestsOf(periodSets: WorkoutSet[], first: string, last: string, cardio: Set<string>, gyms: Gym[]): Promise<RecapBest[]> {
-  const bests: RecapBest[] = []
-  const [workoutOf, exerciseOf] = await Promise.all([workoutsById(), exercisesById()])
-  for (const exerciseId of new Set(periodSets.map(s => s.exerciseId))) {
-    const sets = await db.workoutSets.where('exerciseId').equals(exerciseId).toArray()
-    const dateOf = (s: WorkoutSet) => workoutOf.get(s.workoutId)?.date
-    const gymOf = (s: WorkoutSet) => gymKey(workoutOf.get(s.workoutId))
-    const exercise = exerciseOf.get(exerciseId)
-    const isCardio = cardio.has(exerciseId)
+/**
+ * Lifts and runs whose best from `first` to `last` beat everything logged before it, or, first done
+ * in the period, beat their first session (which had nothing to beat): what the workouts' own
+ * summaries call a new best, so a year someone started in has them too. One pass over every set,
+ * which the ranks keep read (db/read.ts), so Home can count a year's in January.
+ */
+export async function bestsOf(first: string, last: string): Promise<RecapBest[]> {
+  const [sets, workoutOf, exerciseOf, settings] = await Promise.all([allSets(), workoutsById(), exercisesById(), db.settings.get(1)])
+  const gyms = gymsOf(settings)
+  const kinds = new Map([...exerciseOf].map(([id, e]) => [id, { cardio: e.type === 'cardio', split: splitsByGym(e) }]))
+  const marks = new Map<string, { exerciseId: string; gym?: string; cardio: boolean; before: number; to: number; debut: number; debutAt: number }>()
+  for (const s of sets) {
+    const workout = workoutOf.get(s.workoutId)
+    if (!workout || workout.date > last) continue
+    const { cardio = false, split = false } = kinds.get(s.exerciseId) ?? {}
+    const value = cardio ? s.distanceKm ?? 0 : s.weight && s.reps && !s.kind ? est1RM(s.weight, s.reps) : 0
+    if (value <= 0) continue
     // A machine's bests are its own at each gym (workouts/gyms.ts)
-    const at = !isCardio && exercise && splitsByGym(exercise) ? [...new Set(sets.map(gymOf))] : [undefined]
-    for (const gym of at) {
-      const all = gym ? sets.filter(s => gymOf(s) === gym) : sets
-      const before = all.filter(s => (dateOf(s) ?? last) < first)
-      const during = all.filter(s => { const d = dateOf(s); return !!d && d >= first && d <= last })
-      const [from, to] = isCardio ? [longest(before), longest(during)] : [best1RM(before), best1RM(during)]
-      // A first-ever session has nothing to beat
-      if (from <= 0 || to <= from) continue
-      const name = `${exercise?.name ?? 'Exercise'}${gym && gyms.length > 1 ? ` · ${gymName(gyms, gym)}` : ''}`
-      bests.push({ exerciseId, name, from: Math.round(from * 10) / 10, to: Math.round(to * 10) / 10, kind: isCardio ? 'distance' : '1rm' })
+    const gym = split ? gymKey(workout) : undefined
+    const key = `${s.exerciseId} ${gym ?? ''}`
+    const mark = marks.get(key) ?? { exerciseId: s.exerciseId, gym, cardio, before: 0, to: 0, debut: 0, debutAt: Infinity }
+    marks.set(key, mark)
+    if (workout.date < first) {
+      mark.before = Math.max(mark.before, value)
+      continue
     }
+    mark.to = Math.max(mark.to, value)
+    if (workout.createdAt > mark.debutAt) continue
+    mark.debut = workout.createdAt < mark.debutAt ? value : Math.max(mark.debut, value)
+    mark.debutAt = workout.createdAt
   }
-  return bests.sort((a, b) => b.to / b.from - a.to / a.from)
+  return [...marks.values()]
+    .map(m => ({ ...m, from: m.before || m.debut }))
+    .filter(m => m.to > m.from)
+    .sort((a, b) => b.to / b.from - a.to / a.from)
+    .map(({ exerciseId, gym, cardio, from, to }) => ({
+      exerciseId,
+      name: `${exerciseOf.get(exerciseId)?.name ?? 'Exercise'}${gym && gyms.length > 1 ? ` · ${gymName(gyms, gym)}` : ''}`,
+      from: Math.round(from * 10) / 10,
+      to: Math.round(to * 10) / 10,
+      kind: cardio ? 'distance' : '1rm',
+    }))
 }
 
 export async function buildRecap(period: RecapPeriod, start: string): Promise<Recap> {
@@ -166,10 +183,11 @@ export async function buildRecap(period: RecapPeriod, start: string): Promise<Re
     dates,
     since: logged.length ? logged.reduce((a, d) => (d < a ? d : a)) : first,
     empty: current.length === 0 && logs.length === 0 && periodSteps.every(d => d.steps === 0) && during.length === 0 && checkins.every(c => !c.done || notLogged(c)),
+    trainedDays: [...new Set(current.map(w => w.date))].sort(),
     training,
     previous: { ...trainingOf(earlier, setsOf(earlier), cardio, stretches), steps: previousSteps },
     workoutGoal: Math.round(((settings?.weeklyWorkoutGoal ?? Math.max(3, trainingDays(routines).size)) * (dates.length - paused)) / 7),
-    bests: await bestsOf(periodSets, first, last, cardio, gymsOf(settings)),
+    bests: await bestsOf(first, last),
     rank: rankAfter.overall ? { from: rankBefore.overall, to: rankAfter.overall } : null,
     steps: {
       total: periodSteps.reduce((n, d) => n + d.steps, 0),
@@ -191,4 +209,23 @@ export async function buildRecap(period: RecapPeriod, start: string): Promise<Re
     magnesiumDays: checkins.filter(c => c.key === 'magnesium' && c.done).length,
     waterGoalDays: checkins.filter(c => c.key === 'water' && (c.amount ?? 0) >= waterGoal).length,
   }
+}
+
+/**
+ * The year's days for the grid of training, a row per month from the first one trained in (food may
+ * have been logged for months before that, and those rows would only look like training missed):
+ * true = trained, false = not, null = not drawn (before anything was logged, or still to come).
+ */
+export function trainedMonths({ dates, since, trainedDays }: Pick<Recap, 'dates' | 'since' | 'trainedDays'>, today: string): { month: string; days: (boolean | null)[] }[] {
+  const trained = new Set(trainedDays)
+  const firstMonth = (trainedDays[0] ?? since).slice(0, 7)
+  const rows = new Map<string, (boolean | null)[]>()
+  for (const date of dates) {
+    const month = date.slice(0, 7)
+    if (month < firstMonth || month > today.slice(0, 7)) continue
+    const row = rows.get(month) ?? []
+    rows.set(month, row)
+    row.push(date < since || date > today ? null : trained.has(date))
+  }
+  return [...rows].map(([month, days]) => ({ month, days }))
 }

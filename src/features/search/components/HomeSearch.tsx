@@ -56,6 +56,7 @@ export default function HomeSearch({ open, onOpenChange, onCustomize }: Props) {
 
   function pick(item: SearchItem) {
     if (item.to) {
+      if (item.to.startsWith('/home')) close() // this page stays up, so its search has to go
       navigate(item.to)
       return
     }
