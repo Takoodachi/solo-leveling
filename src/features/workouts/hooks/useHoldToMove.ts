@@ -75,12 +75,17 @@ function hold(e: ReactPointerEvent, index: number, list: HTMLElement, grip: bool
     const item = items()[index]
     if (carrying || !item) return end(false)
     carrying = lifted = true
-    grab = y - item.getBoundingClientRect().top
+    const { top } = item.getBoundingClientRect()
+    grab = (grip ? startY : y) - top // a grip lifts with the first move, which already carried it
     // A field being typed in saves as it loses focus, which a list folding under the hold would skip
     ;(document.activeElement as HTMLElement | null)?.blur?.()
     tap()
-    flushSync(place) // the list may fold as the item lifts…
-    place() // …so it's put back under the pointer
+    // The list may fold as the item lifts. It keeps its height, or the page would jump, and what folds above
+    // the item becomes room over it, so its own place stays under the pointer: let go there, it lands where it was
+    list.style.minHeight = `${list.offsetHeight}px`
+    flushSync(place)
+    list.style.paddingTop = `${Math.max(0, top - list.getBoundingClientRect().top - item.offsetTop)}px`
+    place()
     frame = requestAnimationFrame(nearEdge)
   }
 
@@ -118,6 +123,7 @@ function hold(e: ReactPointerEvent, index: number, list: HTMLElement, grip: bool
       if (landed !== index) onMove(index, landed)
       show(null)
     })
+    list.style.minHeight = list.style.paddingTop = ''
     items()[landed]?.scrollIntoView({ block: 'nearest' })
   }
 }
