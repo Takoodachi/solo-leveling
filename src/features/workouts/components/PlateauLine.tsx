@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { RotateCcw, X } from 'lucide-react'
+import { RotateCcw } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { plural } from '@/lib/format'
+import { NewsFold } from '@/features/dashboard/components/NewsLine'
 import { liftPlateaus, plateauWhy, showsPlateaus, type LiftPlateau } from '../plateau'
 
 const SEEN_KEY = 'solo:plateausSeen'
@@ -23,8 +26,8 @@ function writeSeen(keys: string[]) {
   }
 }
 
-/** Home: the lifts that have plateaued and the weight to reset to, until they move again or it's dismissed (plateau.ts). */
-export default function PlateauCard({ today }: { today: string }) {
+/** Home's news: the lifts that have plateaued and the weight to reset to, until they move again or it's dismissed (plateau.ts). */
+export default function PlateauLine({ today }: { today: string }) {
   // null while the tips are off or training is paused: nothing shows, and nothing dismissed is forgotten
   const plateaus = useLiveQuery(async () => ((await showsPlateaus(today)) ? liftPlateaus() : null), [today])
   const [seen, setSeen] = useState(readSeen)
@@ -46,17 +49,7 @@ export default function PlateauCard({ today }: { today: string }) {
   }
 
   return (
-    <section className="flex flex-col gap-3 rounded-3xl bg-card p-5" aria-label="Plateau">
-      <div className="flex items-center gap-3">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary"><RotateCcw size={20} /></span>
-        <div className="min-w-0 flex-1">
-          <p className="eyebrow text-muted-foreground">Plateau</p>
-          <p className="font-semibold">Time for a reset</p>
-        </div>
-        <button type="button" onClick={dismiss} className="-mr-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-accent" aria-label="Dismiss plateau">
-          <X size={18} />
-        </button>
-      </div>
+    <NewsFold Icon={RotateCcw} title={`${plural(shown.length, 'lift')} ${shown.length === 1 ? 'is' : 'are'} due a reset`} detail={shown.map(p => p.name).join(', ')}>
       <ul className="flex flex-col gap-2 rounded-2xl bg-secondary px-4 py-3">
         {shown.map(p => (
           <li key={p.exerciseId} className="flex items-baseline justify-between gap-3">
@@ -66,6 +59,7 @@ export default function PlateauCard({ today }: { today: string }) {
         ))}
       </ul>
       <p className="text-xs leading-relaxed text-muted-foreground">{plateauWhy(shown)}</p>
-    </section>
+      <Button variant="secondary" onClick={dismiss}>Got it</Button>
+    </NewsFold>
   )
 }
