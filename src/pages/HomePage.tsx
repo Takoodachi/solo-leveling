@@ -8,27 +8,22 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { CalendarDays, ChevronRight } from 'lucide-react'
 import DatePicker from '@/components/DatePicker'
 import { useSettings } from '@/features/settings/hooks/useSettings'
-import { extraOn } from '@/features/settings/extras'
 import { useRoutines } from '@/features/workouts/hooks/useRoutines'
 import { useCheckinDays } from '@/features/checkins/useCheckins'
 import { useSupplementLink } from '@/features/checkins/useSupplementLink'
 import { useWorkoutList } from '@/features/workouts/hooks/useWorkoutHistory'
 import { dayPlan, isStretch, trainingDays } from '@/features/workouts/dayPlan'
 import ResumeBanner from '@/features/workouts/components/ResumeBanner'
-import PlateauCard from '@/features/workouts/components/PlateauCard'
 import { netKcal, useCalorieBudget } from '@/features/dashboard/hooks/useCalorieBudget'
 import { useWeekSummary } from '@/features/dashboard/hooks/useWeekSummary'
 import HomeHeader from '@/features/dashboard/components/HomeHeader'
+import HomeNews from '@/features/dashboard/components/HomeNews'
 import WeekStrip from '@/features/dashboard/components/WeekStrip'
 import TodayWidgets from '@/features/dashboard/components/TodayWidgets'
 import CustomizeHomeSheet from '@/features/dashboard/components/CustomizeHomeSheet'
 import WeeklyStatsGrid from '@/features/dashboard/components/WeeklyStatsGrid'
 import HomeSearch from '@/features/search/components/HomeSearch'
-import RecapBanner from '@/features/recap/components/RecapBanner'
-import YearBanner from '@/features/recap/components/YearBanner'
-import GoalsPrompt from '@/features/goals/components/GoalsPrompt'
 import GoalsSheet from '@/features/goals/components/GoalsSheet'
-import WeeklyCheckInCard from '@/features/nutrition/components/WeeklyCheckInCard'
 import LogStepsSheet from '@/features/dashboard/components/LogStepsSheet'
 import WaterSheet from '@/features/checkins/components/WaterSheet'
 import { lazyAhead } from '@/lib/lazyAhead'
@@ -105,15 +100,7 @@ export default function HomePage() {
           {tab === 'today' ? (
             <div key="today" className="flex animate-fade-in flex-col gap-5">
               <ResumeBanner />
-              {settings && extraOn('recapBanner', settings.extras) && (
-                <>
-                  <YearBanner now={now} />
-                  <RecapBanner now={now} />
-                </>
-              )}
-              {settings && <GoalsPrompt settings={settings} today={todayStr} />}
-              {settings && extraOn('checkIn', settings.extras) && <WeeklyCheckInCard today={todayStr} />}
-              <PlateauCard today={todayStr} />
+              {settings && <HomeNews now={now} settings={settings} />}
               <SectionHeader actionLabel="Customize" onAction={() => setCustomizing(true)}>
                 <DatePicker
                   value={selected}
