@@ -27,7 +27,7 @@ export default function RankHero({ ranks }: { ranks: RanksSnapshot }) {
       <p className={cn('eyebrow relative text-muted-foreground', overall ? 'mt-3' : 'mt-1')}>Overall rank</p>
       {overall ? (
         <>
-          <h2 className="relative font-heading text-3xl font-bold uppercase tracking-wide" style={{ color }}>{overall.label}</h2>
+          <h2 className="relative font-heading text-2xl font-bold" style={{ color }}>{overall.label}</h2>
           <p className="relative text-sm text-muted-foreground tabular-nums">Strength rating {overall.rating} / 1000</p>
           <ToNext rank={overall} className="relative mt-1" />
         </>

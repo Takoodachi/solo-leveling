@@ -25,7 +25,7 @@ export default function RecapHighlights({ recap }: { recap: Recap }) {
             <p className="text-sm text-muted-foreground">
               {rankedUp
                 ? rank.from ? `Overall rank, up from ${rank.from.label}` : 'Your first overall rank'
-                : gained > 0 ? `Overall rank · +${gained} rating this ${recap.period}` : 'Overall rank held'}
+                : gained > 0 ? `Overall rank, +${gained} rating this ${recap.period}` : 'Overall rank held'}
             </p>
           </div>
         </Link>

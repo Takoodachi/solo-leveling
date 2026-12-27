@@ -75,10 +75,10 @@ function bestsOf(sets: DatedSet[], exercise: Exercise, unit: WeightUnit, day: (d
   const loaded = sets.filter(s => s.weight && s.reps && !s.kind)
   if (loaded.length > 0) {
     const w = (kg: number) => `${shownWeight(kg, unit)} ${unit}`
-    add('Best set', top(loaded, s => est1RM(s.weight!, s.reps!)), s => `${w(s.weight!)} × ${s.reps} · est. 1RM ${w(Math.round(est1RM(s.weight!, s.reps!) * 10) / 10)}`)
+    add('Best set', top(loaded, s => est1RM(s.weight!, s.reps!)), s => `${w(s.weight!)} × ${s.reps}, est. 1RM ${w(Math.round(est1RM(s.weight!, s.reps!) * 10) / 10)}`)
     add('Heaviest', top(loaded, s => s.weight! * 1000 + s.reps!), s => `${w(s.weight!)} × ${s.reps}`) // more reps wins a tie
     // The same set twice says nothing new
-    if (bests.length === 2 && bests[1].value === bests[0].value.split(' · ')[0] && bests[1].day === bests[0].day) bests.pop()
+    if (bests.length === 2 && bests[1].value === bests[0].value.split(', ')[0] && bests[1].day === bests[0].day) bests.pop()
     return bests
   }
   add('Most reps', top(sets, s => s.reps ?? 0), s => `${s.reps} reps`)

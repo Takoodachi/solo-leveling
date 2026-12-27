@@ -93,7 +93,7 @@ export default function BarcodeScanner({ onResult, onCancel }: Props) {
   return (
     <div className="flex flex-col gap-3 p-4">
       {!online && (
-        <p role="status" className="flex items-start gap-2 rounded-2xl bg-amber-500/15 px-3 py-2.5 text-xs text-amber-700 dark:text-amber-400">
+        <p role="status" className="flex items-start gap-2 rounded-2xl bg-amber-500/15 px-3 py-2.5 text-sm text-amber-700 dark:text-amber-400">
           <WifiOff size={16} className="mt-px shrink-0" />
           <span>
             <span className="font-semibold">You’re offline.</span> Products you’ve scanned and saved before still work. A new one can’t be looked up until you’re back online.
@@ -114,7 +114,7 @@ export default function BarcodeScanner({ onResult, onCancel }: Props) {
         )}
       </div>
 
-      <p className={error ? 'text-center text-sm text-destructive' : 'text-center text-xs text-muted-foreground'}>
+      <p className={error ? 'text-center text-sm text-destructive' : 'text-center text-sm text-muted-foreground'}>
         {error ?? 'Hold the barcode inside the frame, about a hand’s length away.'}
       </p>
 
@@ -128,7 +128,7 @@ export default function BarcodeScanner({ onResult, onCancel }: Props) {
         />
         <Button type="submit" variant="secondary" disabled={manual.replace(/\D/g, '').length < 8}>Look up</Button>
       </form>
-      {manualError && <p className="text-xs text-destructive">{manualError}</p>}
+      {manualError && <p className="text-sm text-destructive">{manualError}</p>}
 
       <Button variant="ghost" onClick={onCancel}>Cancel</Button>
     </div>

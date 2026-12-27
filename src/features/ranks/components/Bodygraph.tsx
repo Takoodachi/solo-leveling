@@ -91,7 +91,7 @@ export default function Bodygraph(props: Props) {
         <Figure {...props} label="Back" shapes={BACK} center={CENTER_BACK} tierOf={tierOf} gradient={gradient} />
       </div>
       {/* Tier colour key */}
-      <div className="flex items-center gap-2 text-[0.6875rem] text-muted-foreground">
+      <div className="flex items-center gap-2 text-xs text-muted-foreground">
         <span className="flex items-center gap-1">
           <span className="h-2.5 w-2.5 rounded-full border" style={{ borderColor: MUSCLE_LINE, backgroundColor: MUSCLE_FILL }} /> Unranked
         </span>

@@ -55,7 +55,7 @@ export default function BlockCard({ block, blockIdx, isFirst, isLast, onShowInfo
                 <button
                   type="button"
                   onClick={onReplace}
-                  className="flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-secondary px-3 text-xs font-semibold text-foreground/80 hover:bg-accent"
+                  className="flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-secondary px-3 text-sm font-semibold text-foreground/80 hover:bg-accent"
                 >
                   <ArrowLeftRight size={14} /> Replace
                 </button>

@@ -14,7 +14,7 @@ export default function ExtrasCard() {
         <div key={x.key} id={`extras--${x.key}`} className="flex items-center gap-3 border-b border-foreground/5 py-3.5 last:border-0">
           <div className="min-w-0 flex-1">
             <p className="font-medium">{x.label}</p>
-            <p className="text-xs text-muted-foreground">{x.description}</p>
+            <p className="text-sm text-muted-foreground">{x.description}</p>
           </div>
           <Switch
             checked={extraOn(x.key, settings?.extras)}

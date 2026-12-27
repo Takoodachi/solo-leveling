@@ -55,7 +55,7 @@ export default function StretchSession({ onShowInfo, onFinish }: Props) {
   return (
     <div className="flex flex-col gap-5">
       <div className="text-center">
-        <p className="text-xs text-muted-foreground">Stretch {at.b + 1} of {draft.blocks.length} · about {minutes} min left</p>
+        <p className="text-sm text-muted-foreground">Stretch {at.b + 1} of {draft.blocks.length}, about {minutes} min left</p>
         <button type="button" onClick={() => onShowInfo(block.exercise)} className="mt-2 font-heading text-2xl font-bold leading-tight">
           {block.exercise.name}
         </button>
@@ -83,7 +83,7 @@ export default function StretchSession({ onShowInfo, onFinish }: Props) {
         </button>
       </div>
       {phase.kind === 'ready' && (
-        <p className="-mt-2 text-center text-xs text-muted-foreground">
+        <p className="-mt-2 text-center text-sm text-muted-foreground">
           {extraOn('stretchSounds', settings?.extras) ? 'It chimes when a hold ends and starts the next one by itself.' : 'It starts the next hold by itself.'}
         </p>
       )}

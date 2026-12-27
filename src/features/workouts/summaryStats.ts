@@ -29,7 +29,7 @@ export function summaryStats(workout: WorkoutWithSets, unit: WeightUnit, { share
   }
   if (stretches.length > 0) {
     const minutes = stretches.reduce((sum, s) => sum + (s.duration ?? 0), 0)
-    stats.push(['Stretches held:', `${stretches.length} · ${formatClock(minutes)}`]) // "12 · 6:30"
+    stats.push(['Stretches held:', `${stretches.length}, ${formatClock(minutes)}`]) // "12, 6:30"
   }
   if (cardio.length > 0) {
     stats.push(['Cardio time:', `${cardioMin} min`])

@@ -44,7 +44,7 @@ export default function RecapPage() {
       <PageHeader
         back="/home"
         title={title}
-        eyebrow={periodLabel(period, start)}
+        sub={periodLabel(period, start)}
         action={
           <div className="flex">
             {/* Any day: the week, month or year it falls in */}
@@ -61,7 +61,7 @@ export default function RecapPage() {
         <>
           <div className="rounded-3xl bg-brand-gradient p-5 text-primary-foreground">
             <p className="eyebrow opacity-80">{current ? `This ${period} so far` : `Your ${period}`}</p>
-            <p className="mt-1 text-xl font-semibold leading-snug">{headline(recap)}</p>
+            <p className="mt-1 text-lg font-semibold leading-snug">{headline(recap)}</p>
           </div>
           {!recap.empty && (
             <>

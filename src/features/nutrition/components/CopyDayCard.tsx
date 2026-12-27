@@ -30,7 +30,7 @@ export default function CopyDayCard({ date }: { date: string }) {
       className="bg-card"
       icon={<Copy size={16} className="shrink-0 text-primary" />}
       title={`Copy ${format(parseISO(prev), 'EEEE')}’s food`}
-      subtitle={`${itemCount(yesterday.logs.length)} · ${formatKcal(yesterday.kcal)} cal, same meals`}
+      subtitle={`${itemCount(yesterday.logs.length)}, ${formatKcal(yesterday.kcal)} cal, same meals`}
       onAdd={() => void copy()}
     />
   )

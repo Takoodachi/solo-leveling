@@ -29,7 +29,7 @@ export default function GymsCard() {
     <div id="workouts--gyms" className="flex flex-col gap-3 rounded-3xl bg-card p-4">
       <div>
         <p className="font-medium">Gyms</p>
-        <p className="text-xs text-muted-foreground">
+        <p className="text-sm text-muted-foreground">
           The same machine reads differently from gym to gym, so machines and cables keep their own weights at each, and one gym’s count for ranks. Free weights are the same everywhere.
         </p>
       </div>
@@ -38,7 +38,7 @@ export default function GymsCard() {
           <button key={g.id} type="button" onClick={() => setOpen({ id: g.id })} className="press-row -mx-2 flex min-h-12 items-center gap-3 rounded-2xl px-2 text-left">
             <MapPin size={16} className="shrink-0 text-primary" />
             <span className="min-w-0 flex-1 truncate">{g.name}</span>
-            {shown.length > 1 && g.id === ranked && <span className="shrink-0 rounded-full bg-primary/15 px-2 py-0.5 text-xs font-medium text-primary">Counts for ranks</span>}
+            {shown.length > 1 && g.id === ranked && <span className="shrink-0 rounded-full bg-primary/15 px-2 py-0.5 text-sm font-medium text-primary">Counts for ranks</span>}
             <ChevronRight size={16} className="shrink-0 text-muted-foreground" />
           </button>
         ))}
@@ -106,8 +106,8 @@ function GymForm({ gym, fresh, gyms, ranked, onClose }: FormProps) {
       {several && (
         <label className="flex items-center gap-3">
           <span className="min-w-0 flex-1">
-            <span className="block text-sm font-medium">Its machines count for ranks</span>
-            <span className="block text-xs text-muted-foreground">
+            <span className="block font-medium">Its machines count for ranks</span>
+            <span className="block text-sm text-muted-foreground">
               {ranked ? 'To rank another gym’s machines, turn this on there.' : `Instead of ${gymName(gyms, rankedGym(gyms))}’s. Your machine ranks are worked out again from this gym’s sets.`}
             </span>
           </span>

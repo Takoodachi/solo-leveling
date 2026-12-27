@@ -24,14 +24,14 @@ function CustomTooltip({ active, payload }: TooltipProps) {
   if (!active || !payload?.length) return null
   const p = payload[0].payload
   return (
-    <div className="rounded-xl border border-border bg-popover px-2.5 py-1.5 text-xs shadow-md">
+    <div className="rounded-xl border border-border bg-popover px-2.5 py-1.5 text-sm shadow-md">
       <p className="font-medium">{formatDayDate(p.date)}</p>
       <p className="text-foreground">{p.totalKcal.toLocaleString()} kcal{p.netKcal != null && ' eaten'}</p>
       {p.netKcal != null && (
         <p className="text-foreground">−{p.stepKcal.toLocaleString()} steps = {p.netKcal.toLocaleString()} net</p>
       )}
       <p className="text-muted-foreground">
-        P {p.protein}g · C {p.carbs}g · F {p.fat}g
+        P {p.protein}g, C {p.carbs}g, F {p.fat}g
       </p>
     </div>
   )
@@ -91,7 +91,7 @@ export default function MacroAdherenceChart({ data, targetKcal }: Props) {
         </ResponsiveContainer>
       </AfterSlide>
 
-      <div className="flex items-center gap-3 mt-2 text-[0.6875rem] text-muted-foreground">
+      <div className="flex items-center gap-3 mt-2 text-xs text-muted-foreground">
         <span className="inline-flex items-center gap-1"><span className="w-2 h-2 rounded-sm bg-primary" /> Protein</span>
         <span className="inline-flex items-center gap-1"><span className="w-2 h-2 rounded-sm bg-carbs" /> Carbs</span>
         <span className="inline-flex items-center gap-1"><span className="w-2 h-2 rounded-sm bg-fat" /> Fat</span>

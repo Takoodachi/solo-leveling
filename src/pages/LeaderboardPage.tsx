@@ -61,11 +61,11 @@ export default function LeaderboardPage() {
           <Segmented size="sm" value={board} options={BOARD_OPTIONS} onChange={setBoard} />
           <Standings entries={lb.entries} board={board} weekStart={weekStart} />
           {lb.ready && friends === 0 && (
-            <p className="-mt-3 px-2 text-center text-xs text-muted-foreground">
+            <p className="-mt-3 px-2 text-center text-sm text-muted-foreground">
               No friends here yet. Everyone with an account shows up after they next open the app.
             </p>
           )}
-          {lb.error && !lb.rows && <p className="-mt-3 px-2 text-center text-xs text-destructive">Couldn’t load the leaderboard: {lb.error}</p>}
+          {lb.error && !lb.rows && <p className="-mt-3 px-2 text-center text-sm text-destructive">Couldn’t load the leaderboard: {lb.error}</p>}
 
           <section className="flex flex-col gap-3">
             <div>

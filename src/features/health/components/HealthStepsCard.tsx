@@ -88,10 +88,10 @@ export default function HealthStepsCard() {
         </span>
         <div className="min-w-0 flex-1">
           <p className="font-medium">Samsung Health</p>
-          <p className="text-xs text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
             {status === 'connected'
               ? lastImport
-                ? `Connected · last import ${lastImport >= now.getTime() ? 'just now' : formatDistance(lastImport, now, { addSuffix: true })}`
+                ? `Connected, last import ${lastImport >= now.getTime() ? 'just now' : formatDistance(lastImport, now, { addSuffix: true })}`
                 : 'Connected'
               : 'Through Health Connect'}
           </p>

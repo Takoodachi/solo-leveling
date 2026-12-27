@@ -28,14 +28,14 @@ export default function MuscleCrowns({ entries }: { entries: LeaderboardEntry[] 
         const body = (
           <>
             <span className="flex items-center justify-between gap-2">
-              <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t.label}</span>
+              <span className="text-sm font-semibold text-muted-foreground">{t.label}</span>
               <Crown size={16} style={rank ? { color: ink(rank.tier.color) } : undefined} className={rank ? undefined : 'text-muted-foreground/40'} />
             </span>
             <span className="mt-1 block truncate font-semibold">{holder ? (holder.me ? 'You' : holder.name) : 'Unclaimed'}</span>
             {rank ? (
-              <span className="block text-xs font-semibold" style={{ color: ink(rank.tier.color) }}>{rank.label}</span>
+              <span className="block text-sm font-semibold" style={{ color: ink(rank.tier.color) }}>{rank.label}</span>
             ) : (
-              <span className="block text-xs text-muted-foreground">Nobody ranked yet</span>
+              <span className="block text-sm text-muted-foreground">Nobody ranked yet</span>
             )}
           </>
         )

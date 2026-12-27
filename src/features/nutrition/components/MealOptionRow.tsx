@@ -19,10 +19,10 @@ export default function MealOptionRow({ title, subtitle, onAdd, icon, action, cl
       <button type="button" onClick={onAdd} className="flex min-h-12 min-w-0 flex-1 items-center gap-3 px-3 py-2 text-left">
         {icon}
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-sm font-medium">{title}</span>
-          <span className="block truncate text-xs text-muted-foreground">{subtitle}</span>
+          <span className="block truncate font-medium">{title}</span>
+          <span className="block truncate text-sm text-muted-foreground">{subtitle}</span>
         </span>
-        <span className="flex h-7 shrink-0 items-center gap-1 rounded-full bg-primary/15 px-2.5 text-xs font-semibold text-primary">
+        <span className="flex h-7 shrink-0 items-center gap-1 rounded-full bg-primary/15 px-2.5 text-sm font-semibold text-primary">
           <Plus size={12} strokeWidth={3} /> Add
         </span>
       </button>

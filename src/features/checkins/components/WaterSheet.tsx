@@ -32,13 +32,13 @@ export default function WaterSheet({ open, onOpenChange, date, today }: Props) {
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent side="bottom" className="max-h-[90dvh] overflow-y-auto px-4">
         <SheetHeader className="text-left">
-          <SheetTitle className="text-xl">Water · {formatDisplayDate(date)}</SheetTitle>
+          <SheetTitle className="text-lg">Water, {formatDisplayDate(date)}</SheetTitle>
           <SheetDescription>Tap + on the Home card to add a glass in one go.</SheetDescription>
         </SheetHeader>
 
         <div className="flex flex-col items-center gap-1 py-5">
-          <p className="font-heading text-5xl font-bold tabular-nums">
-            {ml.toLocaleString()}<span className="ml-1 text-xl text-muted-foreground">ml</span>
+          <p className="font-heading text-4xl font-bold tabular-nums">
+            {ml.toLocaleString()}<span className="ml-1 text-lg text-muted-foreground">ml</span>
           </p>
           <p className="text-sm text-muted-foreground">of {goal.toLocaleString()} ml goal</p>
           <div className="mt-3 h-2 w-full max-w-xs overflow-hidden rounded-full bg-secondary">

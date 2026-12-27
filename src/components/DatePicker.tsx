@@ -80,7 +80,7 @@ export default function DatePicker({ value, onChange, min, max, onClear, classNa
                 className={cn(
                   'flex h-10 w-10 items-center justify-center rounded-full text-sm tabular-nums transition-colors disabled:opacity-30',
                   day === today && 'font-bold ring-1 ring-foreground/30',
-                  day === value ? 'bg-primary font-bold text-primary-foreground' : 'hover:bg-accent',
+                  day === value ? 'picked font-bold' : 'hover:bg-accent',
                 )}
               >
                 {format(date, 'd')}

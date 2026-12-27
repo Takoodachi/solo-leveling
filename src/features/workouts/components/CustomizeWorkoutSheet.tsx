@@ -8,7 +8,7 @@ export default function CustomizeWorkoutSheet({ open, onOpenChange }: { open: bo
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent side="bottom" className="px-5">
         <SheetHeader className="mb-4 text-left">
-          <SheetTitle className="text-xl">Customize this screen</SheetTitle>
+          <SheetTitle className="text-lg">Customize this screen</SheetTitle>
           <SheetDescription className="sr-only">Which workout screen, what it shows and where. Also in Settings, under Workouts.</SheetDescription>
         </SheetHeader>
         <WorkoutScreenOptions />

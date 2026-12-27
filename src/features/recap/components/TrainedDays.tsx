@@ -15,7 +15,7 @@ export default function TrainedDays({ recap, today }: { recap: Recap; today: str
           return (
             // 31 columns whatever the month, so a day of the month is in the same place in every row
             <li key={month} className="grid grid-cols-[1.25rem_repeat(31,minmax(0,1fr))] items-center gap-x-[3px]">
-              <span aria-hidden="true" className="text-[0.6875rem] font-semibold leading-none text-muted-foreground">{name[0]}</span>
+              <span aria-hidden="true" className="text-xs font-semibold leading-none text-muted-foreground">{name[0]}</span>
               <span className="sr-only">{count} {count === 1 ? 'day' : 'days'} trained in {name}</span>
               {days.map((on, i) => (
                 <span key={i} aria-hidden="true" className={cn('aspect-square rounded-[calc(0.15rem*var(--round))]', on ? 'bg-primary' : on === false && 'bg-foreground/10')} />

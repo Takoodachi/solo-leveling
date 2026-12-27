@@ -59,7 +59,7 @@ export default function QuickAddSheet({ open, onOpenChange }: Props) {
       <Sheet open={open} onOpenChange={change}>
         <SheetContent side="bottom" className="max-h-[90dvh] overflow-y-auto px-4">
           <SheetHeader className="mb-2 text-left">
-            <SheetTitle className="text-xl">{customizing ? 'Your + button' : 'Quick add'}</SheetTitle>
+            <SheetTitle className="text-lg">{customizing ? 'Your + button' : 'Quick add'}</SheetTitle>
             <div className="flex items-center justify-between gap-3">
               <SheetDescription>{customizing ? 'Drag to reorder, switch off what you don’t use.' : 'What do you want to log?'}</SheetDescription>
               <button type="button" onClick={() => setCustomizing(!customizing)} className="eyebrow -my-3 shrink-0 py-3 pl-2 text-primary">{customizing ? 'Done' : 'Customize'}</button>
@@ -82,7 +82,7 @@ export default function QuickAddSheet({ open, onOpenChange }: Props) {
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block font-semibold">{label}</span>
-                      <span className="block text-xs text-muted-foreground">{hint}</span>
+                      <span className="block text-sm text-muted-foreground">{hint}</span>
                     </span>
                     {!isSupplement(id) && <ChevronRight size={18} className="text-muted-foreground" />}
                   </button>

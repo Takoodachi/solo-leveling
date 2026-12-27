@@ -19,8 +19,8 @@ function Eaten({ date }: { date: string }) {
   const { byMeal, totals } = useDailyLog(date)
   return (
     <div className="flex flex-col gap-4 px-4 pb-4 pt-1">
-      <p className="text-xs text-muted-foreground tabular-nums">
-        Protein {Math.round(totals.protein)} g · Carbs {Math.round(totals.carbs)} g · Fat {Math.round(totals.fat)} g
+      <p className="text-sm text-muted-foreground tabular-nums">
+        Protein {Math.round(totals.protein)} g, Carbs {Math.round(totals.carbs)} g, Fat {Math.round(totals.fat)} g
       </p>
       {MEAL_OPTIONS.filter(meal => byMeal[meal.value].length > 0).map(meal => (
         <div key={meal.value}>
@@ -28,8 +28,8 @@ function Eaten({ date }: { date: string }) {
           {byMeal[meal.value].map(entry => (
             <div key={entry.uuid} className="flex items-center justify-between gap-3 py-1.5">
               <span className="min-w-0">
-                <span className="block truncate text-sm font-medium">{entry.food.name}</span>
-                <span className="block text-xs text-muted-foreground">{amountLabel(entry.food, entry.servings)}</span>
+                <span className="block truncate font-medium">{entry.food.name}</span>
+                <span className="block text-sm text-muted-foreground">{amountLabel(entry.food, entry.servings)}</span>
               </span>
               <span className="shrink-0 text-sm tabular-nums">{formatKcal(entry.food.kcalPerServing * entry.servings)} kcal</span>
             </div>
@@ -56,14 +56,14 @@ export default function FoodDayRow({ day, open, onToggle }: Props) {
       >
         <div className="flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-xl bg-secondary">
           <span className="text-lg font-bold leading-none">{format(date, 'd')}</span>
-          <span className="mt-0.5 text-[0.625rem] font-semibold uppercase tracking-wider text-muted-foreground">{format(date, 'MMM')}</span>
+          <span className="mt-0.5 text-xs font-semibold text-muted-foreground">{format(date, 'MMM')}</span>
         </div>
         <div className="min-w-0 flex-1">
           <p className="flex items-baseline justify-between gap-3 font-semibold">
             <span className="truncate">{format(date, 'EEEE')}</span>
             <span className="shrink-0 tabular-nums">{formatKcal(day.kcal)} kcal</span>
           </p>
-          <p className="truncate text-xs text-muted-foreground">{day.names.join(', ')}</p>
+          <p className="truncate text-sm text-muted-foreground">{day.names.join(', ')}</p>
         </div>
         <ChevronDown size={18} className={cn('shrink-0 text-muted-foreground transition-transform duration-200', open && 'rotate-180')} />
       </button>

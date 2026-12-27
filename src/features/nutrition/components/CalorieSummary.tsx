@@ -25,11 +25,11 @@ export default function CalorieSummary({ totals, budget }: Props) {
     <div className="flex flex-col gap-4 rounded-3xl bg-card p-5">
       <div>
         <div className="flex items-baseline justify-between">
-          <span className="font-heading text-3xl font-bold tabular-nums"><CountUp value={net} rise="kcal" /></span>
+          <span className="font-heading text-2xl font-bold tabular-nums"><CountUp value={net} rise="kcal" /></span>
           <span className="text-sm text-muted-foreground">/ {formatKcal(targets.kcal)} kcal</span>
         </div>
         {burn && (
-          <button type="button" onClick={() => setOpen(true)} className="-mb-2 flex min-h-11 items-center gap-1.5 text-left text-xs text-muted-foreground tabular-nums hover:text-foreground">
+          <button type="button" onClick={() => setOpen(true)} className="-mb-2 flex min-h-11 items-center gap-1.5 text-left text-sm text-muted-foreground tabular-nums hover:text-foreground">
             {formatKcal(totals.kcal)} eaten − {formatKcal(burn.kcal)} from {burn.steps.toLocaleString()} steps
             <Info size={14} className="shrink-0" />
           </button>

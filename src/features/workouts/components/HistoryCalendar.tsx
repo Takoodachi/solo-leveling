@@ -54,7 +54,7 @@ export default function HistoryCalendar({ month, trained, selected, today, first
             >
               {format(date, 'd')}
               {count > 1 && (
-                <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[0.625rem] font-bold text-primary-foreground ring-2 ring-card">
+                <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-xs font-bold text-primary-foreground ring-2 ring-card">
                   {count}
                 </span>
               )}
@@ -62,7 +62,7 @@ export default function HistoryCalendar({ month, trained, selected, today, first
           )
         }}
       />
-      <p className="mt-3 text-center text-xs text-muted-foreground">{summary}</p>
+      <p className="mt-3 text-center text-sm text-muted-foreground">{summary}</p>
     </section>
   )
 }

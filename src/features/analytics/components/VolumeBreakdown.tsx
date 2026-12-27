@@ -30,8 +30,8 @@ export default function VolumeBreakdown({ axes, active, onActive }: Props) {
               className={cn('flex w-full flex-col gap-1.5 rounded-2xl px-2 py-2.5 text-left', a.key === active && 'bg-foreground/5')}
             >
               <span className="flex w-full items-baseline gap-2">
-                <span className="min-w-0 flex-1 truncate text-sm font-medium">{a.name}</span>
-                <span className="flex shrink-0 items-center gap-1.5 text-xs text-muted-foreground">
+                <span className="min-w-0 flex-1 truncate font-medium">{a.name}</span>
+                <span className="flex shrink-0 items-center gap-1.5 text-sm text-muted-foreground">
                   <span className="h-2 w-2 rounded-full" style={{ backgroundColor: s.color }} />
                   {s.label}
                 </span>

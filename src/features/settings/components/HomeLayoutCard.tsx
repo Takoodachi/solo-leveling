@@ -16,7 +16,7 @@ export default function HomeLayoutCard() {
       <div className="flex items-center gap-3 rounded-3xl bg-card p-4">
         <div className="min-w-0 flex-1">
           <p className="font-medium">Search bar</p>
-          <p className="text-xs text-muted-foreground">Search for anything in the app from under the greeting on Home.</p>
+          <p className="text-sm text-muted-foreground">Search for anything in the app from under the greeting on Home.</p>
         </div>
         <Switch
           checked={settings?.showSearch !== false}

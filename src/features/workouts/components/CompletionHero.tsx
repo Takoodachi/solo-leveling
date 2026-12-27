@@ -38,7 +38,7 @@ export default function CompletionHero({ xp }: { xp: number }) {
       >
         <Check size={56} strokeWidth={3} className="text-primary-foreground" />
       </motion.div>
-      <h1 className="relative mt-8 text-3xl font-bold">Training complete!</h1>
+      <h1 className="relative mt-8 text-2xl font-bold">Training complete!</h1>
       <p className="relative mt-2 text-muted-foreground">Great job! You crushed today’s session.</p>
       {xp > 0 && (
         <span className="relative mt-4 rounded-full bg-primary/15 px-3 py-1 text-sm font-semibold text-primary">+{xp} XP</span>

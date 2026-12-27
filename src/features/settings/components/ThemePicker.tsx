@@ -35,7 +35,7 @@ export function Swatch({ theme, active, onPick }: { theme: Theme; active: boolea
           style={{ backgroundImage: `linear-gradient(135deg, ${hsl(v['brand-from'])}, ${hsl(v['brand-to'])})` }}
         />
       </span>
-      <span className="flex items-center justify-between gap-1 px-0.5 text-xs font-medium">
+      <span className="flex items-center justify-between gap-1 px-0.5 text-sm font-medium">
         <span className="truncate">{theme.name}</span>
         {active && <Check size={14} className="shrink-0 text-primary" />}
       </span>
@@ -89,7 +89,7 @@ export default function ThemePicker() {
         <label className="flex items-center gap-3">
           <span className="min-w-0 flex-1">
             <span className="block font-medium">Day and night themes</span>
-            <span className="block text-xs text-muted-foreground">One for each, following your phone’s light and dark mode</span>
+            <span className="block text-sm text-muted-foreground">One for each, following your phone’s light and dark mode</span>
           </span>
           <Switch checked={!!auto} onCheckedChange={on => void follow(on)} />
         </label>
@@ -121,7 +121,7 @@ export default function ThemePicker() {
             <span className="flex h-16 items-center justify-center rounded-xl border border-dashed border-foreground/25 text-muted-foreground">
               {own ? <Pencil size={18} /> : <Plus size={20} />}
             </span>
-            <span className="truncate px-0.5 text-xs font-medium">{own ? 'Edit colours' : 'Make your own'}</span>
+            <span className="truncate px-0.5 text-sm font-medium">{own ? 'Edit colours' : 'Make your own'}</span>
           </button>
         </div>
       </div>

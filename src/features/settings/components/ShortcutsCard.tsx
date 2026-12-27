@@ -14,7 +14,7 @@ export default function ShortcutsCard() {
       {pages.map(p => (
         <Link key={p.to} to={p.to} className="flex flex-col items-center gap-1.5 rounded-2xl bg-card px-2 py-3.5 text-center transition-colors hover:bg-accent">
           <p.Icon size={20} className="text-primary" />
-          <span className="text-xs font-medium">{p.label}</span>
+          <span className="text-sm font-medium">{p.label}</span>
         </Link>
       ))}
     </div>

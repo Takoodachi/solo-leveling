@@ -53,7 +53,7 @@ export const BOARDS: Board[] = [
     },
     detail: (s, w) => {
       const t = thisWeek(s, w)
-      return [`${t.minutes} min`, t.sets > 0 && `${t.sets} sets`, t.runKm > 0 && `${t.runKm} km run`].filter(Boolean).join(' · ')
+      return [`${t.minutes} min`, t.sets > 0 && `${t.sets} sets`, t.runKm > 0 && `${t.runKm} km run`].filter(Boolean).join(', ')
     },
     empty: 'Resets every Monday. Finish a workout to get on it.',
   },
@@ -62,7 +62,7 @@ export const BOARDS: Board[] = [
     // The shared `xp` is only what's been earned inside the current level
     score: s => totalXp(s.level ?? 1, s.xp ?? 0),
     value: s => `Level ${s.level ?? 1}`,
-    detail: s => `${totalXp(s.level ?? 1, s.xp ?? 0).toLocaleString()} XP · ${s.streak ?? 0}-day streak`,
+    detail: s => `${totalXp(s.level ?? 1, s.xp ?? 0).toLocaleString()} XP, ${s.streak ?? 0}-day streak`,
     empty: '',
   },
 ]

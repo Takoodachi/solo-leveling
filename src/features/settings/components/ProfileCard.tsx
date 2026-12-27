@@ -64,7 +64,7 @@ export default function ProfileCard() {
           </button>
           <p className="truncate text-sm text-muted-foreground">{email ?? 'Data stays on this device'}</p>
           {settings?.avatar && (
-            <button type="button" onClick={() => void updateSettings({ avatar: undefined })} className="-my-1 py-1 text-xs text-muted-foreground hover:text-foreground">
+            <button type="button" onClick={() => void updateSettings({ avatar: undefined })} className="-my-1 py-1 text-sm text-muted-foreground hover:text-foreground">
               Remove photo
             </button>
           )}
@@ -90,7 +90,7 @@ export default function ProfileCard() {
       <div className="mt-5">
         <div className="flex items-center justify-between text-sm">
           <span className="flex items-center gap-1.5 font-semibold"><Star size={15} className="fill-amber-400 text-amber-500 dark:fill-amber-300 dark:text-amber-300" />Level {level}</span>
-          <span className="text-xs text-muted-foreground tabular-nums"><CountUp value={xp} rise="xp" /> / {needed.toLocaleString()} XP</span>
+          <span className="text-sm text-muted-foreground tabular-nums"><CountUp value={xp} rise="xp" /> / {needed.toLocaleString()} XP</span>
         </div>
         <div className="mt-2 h-2 overflow-hidden rounded-full bg-secondary">
           <div ref={rise} className="bar-fill h-full rounded-full transition-[width] duration-700" style={xpFill(clampPercent(xp, needed))} />
@@ -101,12 +101,12 @@ export default function ProfileCard() {
         <div className="rounded-2xl bg-secondary py-3">
           <Flame size={18} className="mx-auto fill-primary text-primary" />
           <p className="mt-1 font-semibold">{currentStreak}</p>
-          <p className="text-[0.6875rem] text-muted-foreground">Streak</p>
+          <p className="text-xs text-muted-foreground">Streak</p>
         </div>
         <div className="rounded-2xl bg-secondary py-3">
           <Flame size={18} className="mx-auto text-muted-foreground" />
           <p className="mt-1 font-semibold">{longestStreak}</p>
-          <p className="text-[0.6875rem] text-muted-foreground">Best</p>
+          <p className="text-xs text-muted-foreground">Best</p>
         </div>
       </div>
       <FlairSheet open={flairOpen} onOpenChange={setFlairOpen} name={name} avatar={settings?.avatar} overall={overall} />

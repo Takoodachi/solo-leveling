@@ -33,7 +33,7 @@ export default function NutritionHistoryPage() {
   const monthName = format(parseISO(`${month}-01`), 'MMMM')
   const summary = days.length === 0
     ? `No food logged in ${monthName}`
-    : `${days.length} ${days.length === 1 ? 'day' : 'days'} logged · ${formatKcal(days.reduce((sum, d) => sum + d.kcal, 0) / days.length)} kcal a day on average`
+    : `${days.length} ${days.length === 1 ? 'day' : 'days'} logged, ${formatKcal(days.reduce((sum, d) => sum + d.kcal, 0) / days.length)} kcal a day on average`
 
   return (
     <FullScreen className="flex flex-col gap-3">
@@ -57,8 +57,8 @@ export default function NutritionHistoryPage() {
 
           {day && (
             <div className="flex items-center justify-between px-1 pt-1">
-              <h2 className="text-sm font-semibold">{format(parseISO(day), 'EEEE d MMMM')}</h2>
-              <button type="button" onClick={() => setView({ ...view, day: null })} className="-my-2 h-10 px-1 text-xs font-semibold text-primary">
+              <h2 className="font-semibold">{format(parseISO(day), 'EEEE d MMMM')}</h2>
+              <button type="button" onClick={() => setView({ ...view, day: null })} className="-my-2 h-10 px-1 text-sm font-semibold text-primary">
                 Whole month
               </button>
             </div>

@@ -48,7 +48,7 @@ export default function GymPill({ plain = false }: { plain?: boolean }) {
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetContent side="bottom" className="max-h-[90dvh] overflow-y-auto px-4">
           <SheetHeader className="text-left">
-            <SheetTitle className="text-xl">Which gym?</SheetTitle>
+            <SheetTitle className="text-lg">Which gym?</SheetTitle>
             <SheetDescription>
               Machines and cables keep their own weights at each gym, so their numbers come from your last session there. Free weights are the same everywhere.
             </SheetDescription>
@@ -63,12 +63,12 @@ export default function GymPill({ plain = false }: { plain?: boolean }) {
               >
                 <span className="min-w-0">
                   <span className="block truncate font-medium">{g.name}</span>
-                  {g.id === ranked && <span className="block text-xs text-muted-foreground">Its machines count for ranks</span>}
+                  {g.id === ranked && <span className="block text-sm text-muted-foreground">Its machines count for ranks</span>}
                 </span>
                 {g.id === current && <Check size={18} className="shrink-0 text-primary" />}
               </button>
             ))}
-            <p className="px-4 pt-2 text-xs text-muted-foreground">Add, rename or remove gyms in Settings → Workouts.</p>
+            <p className="px-4 pt-2 text-sm text-muted-foreground">Add, rename or remove gyms in Settings → Workouts.</p>
           </div>
         </SheetContent>
       </Sheet>

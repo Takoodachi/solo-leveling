@@ -23,7 +23,7 @@ import { REST_PAUSE_SECONDS } from './setKinds'
  */
 export interface RestPick {
   seconds: number
-  /** Why it's that long, for the rest bar ("Heavy lift · failure"); empty for a fixed time. */
+  /** Why it's that long, for the rest bar ("Heavy lift, failure"); empty for a fixed time. */
   why: string
 }
 
@@ -45,7 +45,7 @@ export function autoRest(exercise: Movement, failure = false): RestPick | null {
   const mode = setModeFor(exercise)
   if (mode === 'stretch' || mode === 'cardio') return null
   const [seconds, label] = mode === 'time' ? HOLD : BY_KIND[liftKind(exercise.name)]
-  return failure ? { seconds: seconds + FAILURE_EXTRA, why: `${label} · failure` } : { seconds, why: label }
+  return failure ? { seconds: seconds + FAILURE_EXTRA, why: `${label}, failure` } : { seconds, why: label }
 }
 
 /**

@@ -19,7 +19,7 @@ export default function FoodAmountStep({ food, amount, onChange, onBack, onAdd }
       <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain px-4 pb-4">
         <div className="rounded-2xl bg-muted p-3">
           <p className="font-medium">{food.name}</p>
-          <p className="mt-0.5 text-xs text-muted-foreground">per {food.servingSize}{food.servingUnit}</p>
+          <p className="mt-0.5 text-sm text-muted-foreground">per {food.servingSize}{food.servingUnit}</p>
         </div>
         <FoodAmountFields food={food} draft={amount} onChange={onChange} />
         {food.isCustom && (

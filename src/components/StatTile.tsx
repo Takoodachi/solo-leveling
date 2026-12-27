@@ -15,7 +15,7 @@ export default function StatTile({ Icon, value, label, className }: Props) {
       <Icon size={26} strokeWidth={1.6} className="text-foreground/90" />
       <div>
         <p className="text-sm font-semibold leading-tight">{value}</p>
-        {label && <p className="text-[0.6875rem] text-muted-foreground">{label}</p>}
+        {label && <p className="text-xs text-muted-foreground">{label}</p>}
       </div>
     </div>
   )

@@ -59,7 +59,7 @@ describe('a routine’s page', () => {
     })
     const { gym, aims } = await routineAims(plan(item(BENCH, 3, 8), item(PULLDOWN, 3, 10), item(PUSHUP, 3, 20), item(HAMSTRING, 2, 30), item(RUN, 1, 30)), false)
     expect(gym).toBeUndefined()
-    expect(aims.map(a => a?.last)).toEqual(['60 kg × 8 · 8 · 8', '50 kg × 10 · 9 · 8', '12 · 10 · 9 reps', '30 · 45 s', '28 min · 5.2 km'])
+    expect(aims.map(a => a?.last)).toEqual(['60 kg × 8, 8, 8', '50 kg × 10, 9, 8', '12, 10, 9 reps', '30, 45 s', '28 min, 5.2 km'])
     expect(aims.map(a => a?.tag && [a.tag.weight, a.tag.says])).toEqual([['62.5 kg', 'up 2.5'], ['50 kg', 'add reps'], [undefined, 'add reps'], undefined, undefined])
   })
 
@@ -80,7 +80,7 @@ describe('a routine’s page', () => {
     await trained(3, { [BENCH]: sets(60, 8, 8, 8) })
     await db.settings.put({ id: 1, workoutTips: false })
     const { aims } = await routineAims(plan(item(BENCH, 3, 8), item(PULLDOWN, 3, 10), item('gone', 3, 10)), false)
-    expect(aims).toEqual([{ last: '60 kg × 8 · 8 · 8', newHere: false, tag: undefined }, { last: undefined, newHere: false, tag: undefined }, undefined])
+    expect(aims).toEqual([{ last: '60 kg × 8, 8, 8', newHere: false, tag: undefined }, { last: undefined, newHere: false, tag: undefined }, undefined])
   })
 
   it('reads a machine at the gym the workout would start at', async () => {
@@ -90,7 +90,7 @@ describe('a routine’s page', () => {
     const items = [item(PULLDOWN, 3, 8), item(BENCH, 3, 8)]
     const home = await routineAims(plan(...items), false)
     expect(home.gym).toBe('Home')
-    expect(home.aims.map(a => a?.last)).toEqual(['64 kg × 9 · 8 · 7', '65 kg × 6 · 6 · 6'])
+    expect(home.aims.map(a => a?.last)).toEqual(['64 kg × 9, 8, 7', '65 kg × 6, 6, 6'])
     // The other routine was done at the other gym, where the pulldown is new
     const campus = await routineAims({ uuid: 'r2', exercises: items }, false)
     expect(campus.gym).toBe('Campus')
@@ -103,7 +103,7 @@ describe('a routine’s page', () => {
     await trained(3, { [BENCH]: sets(60, 8, 8, 8) })
     await db.exerciseNotes.put({ uuid: `note-${BENCH}`, exerciseId: BENCH, text: '', unit: 'lb', updatedAt: 0 } as never)
     const [bench] = (await routineAims(plan(item(BENCH, 3, 8)), false)).aims
-    expect(bench?.last).toBe('132.3 lb × 8 · 8 · 8')
+    expect(bench?.last).toBe('132.3 lb × 8, 8, 8')
     expect(bench?.tag?.weight).toBe('137.5 lb')
   })
 })

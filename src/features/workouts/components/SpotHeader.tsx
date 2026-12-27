@@ -27,7 +27,7 @@ export default function SpotHeader({ draft, doneSets, totalSets, onClose, onCust
             className="block w-full truncate bg-transparent font-heading text-lg font-bold leading-tight outline-none"
             aria-label="Workout name"
           />
-          <p className="mt-0.5 flex items-center gap-1.5 whitespace-nowrap text-xs text-muted-foreground">
+          <p className="mt-0.5 flex items-center gap-1.5 whitespace-nowrap text-sm text-muted-foreground">
             <SessionClock startedAt={draft.startedAt} />
             {/* A narrow phone keeps the gym's name instead: the bars below say how far along it is */}
             <span aria-label={`${doneSets} of ${totalSets} sets done`} className="max-[379px]:hidden">· {doneSets}/{totalSets}</span>

@@ -27,7 +27,7 @@ export default function FoodAmountFields({ food, draft, onChange }: Props) {
                 type="button"
                 onClick={() => { rememberUnit(m); onChange({ ...draft, mode: m }) }}
                 className={cn(
-                  'px-3 py-1 rounded text-xs font-medium transition-colors',
+                  'px-3 py-1 rounded text-sm font-medium transition-colors',
                   draft.mode === m ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground',
                 )}
               >
@@ -69,7 +69,7 @@ export default function FoodAmountFields({ food, draft, onChange }: Props) {
         )}
       </div>
 
-      <div className="text-xs text-muted-foreground bg-muted/50 rounded p-2 flex justify-between">
+      <div className="text-sm text-muted-foreground bg-muted/50 rounded p-2 flex justify-between">
         <span><span className="text-foreground font-medium">{macros.kcal}</span> cal</span>
         <span>P <span className="text-foreground font-medium">{macros.protein}</span>g</span>
         <span>C <span className="text-foreground font-medium">{macros.carbs}</span>g</span>

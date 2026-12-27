@@ -8,7 +8,7 @@ interface Props {
   /** When the running rest ends; null with none running. */
   endAt: number | null
   totalSeconds: number
-  /** What Auto rest picked it from ("Heavy lift · failure"), under the clock. */
+  /** What Auto rest picked it from ("Heavy lift, failure"), under the clock. */
   why?: string
   onAdjust: (delta: number) => void
   onSkip: () => void
@@ -42,9 +42,9 @@ export default function RestBanner({ endAt, totalSeconds, why, onAdjust, onSkip,
           <div className="flex items-center gap-3 p-3">
             <Timer size={20} className="ml-1 text-primary" />
             <div className="min-w-0 flex-1">
-              <p className="text-[0.6875rem] uppercase tracking-wider text-muted-foreground">Rest</p>
+              <p className="text-xs text-muted-foreground">Rest</p>
               <p className="font-heading text-2xl font-bold tabular-nums leading-none">{formatDuration(secondsLeft)}</p>
-              {why && <p className="mt-1 truncate text-[0.6875rem] text-muted-foreground">{why}</p>}
+              {why && <p className="mt-1 truncate text-xs text-muted-foreground">{why}</p>}
             </div>
             <button type="button" onClick={() => onAdjust(-15)} className="h-10 rounded-full bg-secondary px-3 text-sm font-semibold">−15</button>
             <button type="button" onClick={() => onAdjust(15)} className="h-10 rounded-full bg-secondary px-3 text-sm font-semibold">+15</button>

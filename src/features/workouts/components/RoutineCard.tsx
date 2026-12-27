@@ -1,67 +1,46 @@
-import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { Clock } from 'lucide-react'
-import { Badge } from '@/components/ui/badge'
-import type { RoutineCategory, RoutineLevel } from '@/types'
-import { cn } from '@/lib/utils'
-import { CATEGORY_META, LEVEL_META } from '../categories'
-import RoutineArt from './RoutineArt'
-import { toneStyle, usePhotoTone } from '../photoTone'
+import type { RoutineExercise } from '@/types'
+import { plural } from '@/lib/format'
 import { useMorphLink } from '@/hooks/useMorphLink'
+import { toneStyle, usePhotoTone } from '../photoTone'
+import RoutineArt from './RoutineArt'
+import RoutineRange from './RoutineRange'
 
 interface Props {
-  to: string
+  /** The routine's id: its page, and what the card grows into there (lib/morph.ts). */
+  id: string
   name: string
-  category: RoutineCategory
-  level: RoutineLevel
+  exercises: RoutineExercise[]
   minutes: number
-  /** Extra line under the chips, e.g. scheduled days. */
-  footer?: ReactNode
+  /** A few words before the count: the days it's planned for, a template's level. */
+  first?: string
   /** The routine's own photo. */
   image?: string
-  /** The routine's id: the card then grows into the picture at the top of its page (lib/morph.ts). */
-  morph?: string
-  className?: string
 }
 
-export default function RoutineCard({ to, name, category, level, minutes, footer, image, morph, className }: Props) {
-  const cat = CATEGORY_META[category]
-  const lvl = LEVEL_META[level]
+/** A routine in a list: its name and size, and the ground it covers. */
+export default function RoutineCard({ id, name, exercises, minutes, first, image }: Props) {
+  const to = `/workouts/routine/${id}`
   // Text and fade in the colours that read over this photo, whatever the theme
   const tone = usePhotoTone(image, 'left')
   const morphLink = useMorphLink()
   return (
     <Link
       to={to}
-      data-morph={morph ? `routine-card:${morph}` : undefined}
-      onClick={morph ? morphLink(to, `routine-hero:${morph}`) : undefined}
+      data-morph={`routine-card:${id}`}
+      onClick={morphLink(to, `routine-hero:${id}`)}
       style={toneStyle(tone)}
-      className={cn(
-        'relative block min-h-[148px] overflow-hidden rounded-3xl bg-card p-5 text-foreground',
-        className,
-      )}
+      className="relative flex min-h-[5.75rem] items-center overflow-hidden rounded-3xl bg-card py-3.5 pl-5 text-foreground"
     >
-      <RoutineArt category={category} image={image} />
-      <div className="relative flex h-full flex-col gap-3">
-        <Badge variant="tag" className="w-fit gap-1.5">
-          <cat.Icon size={13} />
-          {cat.label}
-        </Badge>
-        <div className="mt-auto">
-          <h3 className="text-lg font-semibold leading-tight">{name}</h3>
-          <div className="mt-2 flex items-center gap-4 text-sm text-foreground/85">
-            <span className="flex items-center gap-1.5">
-              <lvl.Icon size={16} className="text-foreground/70" />
-              {lvl.label}
-            </span>
-            <span className="flex items-center gap-1.5">
-              <Clock size={15} className="text-foreground/70" />
-              {minutes} min
-            </span>
-          </div>
-          {footer && <div className="mt-2 text-xs text-muted-foreground">{footer}</div>}
-        </div>
-      </div>
+      <RoutineArt image={image} />
+      <RoutineRange exercises={exercises} height={64} className="absolute bottom-0 right-0 w-[46%] [mask-image:linear-gradient(90deg,transparent,#000_28%)]" />
+      <span className="relative block w-[60%]">
+        <span className="block text-balance font-heading text-lg font-bold tracking-tight">{name}</span>
+        <span className="mt-0.5 block text-sm text-muted-foreground">
+          {first && <span className="block font-medium text-foreground/80">{first}</span>}
+          {plural(exercises.length, 'exercise')}, {minutes} min
+        </span>
+      </span>
     </Link>
   )
 }

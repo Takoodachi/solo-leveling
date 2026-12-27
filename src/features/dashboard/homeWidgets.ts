@@ -6,7 +6,7 @@ export interface HomeWidgetDef {
   label: string
   description: string
   icon: LucideIcon
-  /** Half-width tile; neighbouring tiles share a row. */
+  /** Half as wide; neighbouring ones share a row. */
   tile?: boolean
   /** Off Home until it's switched on (Customize, the setup's "what to track", or setting goals). */
   optIn?: boolean
@@ -21,7 +21,7 @@ export const HOME_WIDGETS: HomeWidgetDef[] = [
   { id: 'creatine',  label: 'Creatine',        description: 'Daily check-off',                       icon: Pill,       tile: true },
   // Added after every account had its Home, so it waits to be asked for
   { id: 'magnesium', label: 'Magnesium',       description: 'Daily check-off',                       icon: Moon,       tile: true, optIn: true },
-  { id: 'quest',     label: 'Daily quest',     description: 'Today’s objectives, and XP for clearing them', icon: Swords },
+  { id: 'quest',     label: 'Daily quest',     description: 'Today’s objectives, and XP for clearing them', icon: Swords, tile: true },
   { id: 'macros',    label: 'Macros',          description: 'Protein, carbs and fat',                icon: PieChart },
   // Comes with the first goals set (features/goals)
   { id: 'goals',     label: 'Goals for the year', description: 'Up to three, with your pace',      icon: Flag, optIn: true },

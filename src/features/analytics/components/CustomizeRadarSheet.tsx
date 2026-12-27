@@ -20,7 +20,7 @@ export default function CustomizeRadarSheet({ open, onOpenChange, shown, onChang
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent side="bottom" className="px-4">
         <SheetHeader className="text-left">
-          <SheetTitle className="text-xl">Customize radar</SheetTitle>
+          <SheetTitle className="text-lg">Customize radar</SheetTitle>
           <SheetDescription>Choose the muscle groups on the chart. Keep at least {MIN_RADAR_MUSCLES}.</SheetDescription>
         </SheetHeader>
         <ul className="mt-4 flex flex-col gap-2">
@@ -28,7 +28,7 @@ export default function CustomizeRadarSheet({ open, onOpenChange, shown, onChang
             const on = shown.includes(m.key)
             return (
               <li key={m.key} className="flex min-h-12 items-center gap-3 rounded-2xl bg-secondary/60 py-1.5 pl-4 pr-3">
-                <span className="min-w-0 flex-1 text-sm font-semibold">{m.label}</span>
+                <span className="min-w-0 flex-1 font-semibold">{m.label}</span>
                 <Switch
                   checked={on}
                   disabled={on && shown.length <= MIN_RADAR_MUSCLES}

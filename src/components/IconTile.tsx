@@ -15,8 +15,8 @@ export default function IconTile({ Icon, value, label, note }: Props) {
       <span className="flex h-10 w-10 items-center justify-center rounded-full bg-secondary"><Icon size={18} /></span>
       <div>
         <p className="text-lg font-semibold tabular-nums leading-tight">{value}</p>
-        <p className="text-xs text-muted-foreground">{label}</p>
-        {note && <p className="mt-1 text-xs text-muted-foreground">{note}</p>}
+        <p className="text-sm text-muted-foreground">{label}</p>
+        {note && <p className="mt-1 text-sm text-muted-foreground">{note}</p>}
       </div>
     </div>
   )

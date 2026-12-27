@@ -18,7 +18,7 @@ export default function UnitsCard() {
           onChange={weightUnit => void updateSettings({ weightUnit })}
           className="bg-secondary"
         />
-        <p className="text-xs text-muted-foreground">Your body weight and what you lift. A lift switched to the other unit on its own card in a workout keeps that one.</p>
+        <p className="text-sm text-muted-foreground">Your body weight and what you lift. A lift switched to the other unit on its own card in a workout keeps that one.</p>
       </div>
       <div id="units--height" className="flex flex-col gap-1.5">
         <Label>Height</Label>

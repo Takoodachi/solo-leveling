@@ -24,8 +24,8 @@ export default function FavoriteFoods({ date, mealType }: Props) {
     <div className="flex flex-col gap-1">
       <div className="flex items-center gap-1.5">
         <Star size={13} className="text-yellow-500" />
-        <span className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
-          Favorites · add to {MEAL_LABELS[mealType].toLowerCase()}
+        <span className="text-sm font-medium text-muted-foreground">
+          Favorites, add to {MEAL_LABELS[mealType].toLowerCase()}
         </span>
       </div>
       <div className="no-scrollbar w-full overflow-x-auto">

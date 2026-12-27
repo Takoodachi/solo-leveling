@@ -33,8 +33,8 @@ export default function MuscleRankings({ groups, selected, onSelect }: Props) {
               <RankBadge tier={g.rank?.tier.key ?? 'wood'} division={g.rank?.division} size={44} locked={!g.rank} />
               <span className="min-w-0 flex-1">
                 <span className="block font-semibold">{g.label}</span>
-                <span className="block text-xs">
-                  {g.rank && <span className="font-semibold" style={{ color: ink(g.rank.tier.color) }}>{g.rank.label} · </span>}
+                <span className="block text-sm">
+                  {g.rank && <span className="font-semibold" style={{ color: ink(g.rank.tier.color) }}>{g.rank.label}, </span>}
                   <span className="text-muted-foreground">{complete ? 'All muscles ranked' : `${g.ranked}/${total} ranked`}</span>
                 </span>
               </span>
@@ -51,10 +51,10 @@ export default function MuscleRankings({ groups, selected, onSelect }: Props) {
                     >
                       <RankBadge tier={r.rank?.tier.key ?? 'wood'} size={30} locked={!r.rank} />
                       <span className="min-w-0 flex-1">
-                        <span className="block text-sm font-medium">{r.label}</span>
-                        <span className="block truncate text-xs text-muted-foreground">{r.topLift ?? 'Not trained yet'}</span>
+                        <span className="block font-medium">{r.label}</span>
+                        <span className="block truncate text-sm text-muted-foreground">{r.topLift ?? 'Not trained yet'}</span>
                       </span>
-                      <span className="shrink-0 text-xs font-semibold" style={r.rank ? { color: ink(r.rank.tier.color) } : undefined}>
+                      <span className="shrink-0 text-sm font-semibold" style={r.rank ? { color: ink(r.rank.tier.color) } : undefined}>
                         {r.rank?.label ?? <span className="font-normal text-muted-foreground">Unranked</span>}
                       </span>
                     </button>

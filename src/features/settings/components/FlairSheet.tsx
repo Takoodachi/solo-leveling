@@ -39,10 +39,10 @@ function TitleRow({ icon, title, how, worn, onPick, children }: TitleRowProps) {
   const Row = onPick ? 'button' : 'div'
   return (
     <Row onClick={onPick} aria-pressed={onPick && worn} className={cn('flex min-h-[3.5rem] w-full items-center gap-3 border-b border-foreground/[0.06] py-2 text-left last:border-0', !onPick && 'opacity-50')}>
-      <span className="w-7 shrink-0 text-center text-xl" aria-hidden="true">{icon}</span>
+      <span className="w-7 shrink-0 text-center text-lg" aria-hidden="true">{icon}</span>
       <span className="min-w-0 flex-1">
         <span className="block truncate font-semibold leading-tight">{title}</span>
-        <span className="block truncate text-xs text-muted-foreground">{how}</span>
+        <span className="block truncate text-sm text-muted-foreground">{how}</span>
       </span>
       {children}
     </Row>
@@ -96,7 +96,7 @@ function Frames({ name, avatar, overall }: Pick<Props, 'name' | 'avatar' | 'over
             disabled={!open}
             aria-pressed={t.key === worn}
             onClick={() => void updateLook({ frame: t.key === worn ? undefined : t.key })}
-            className={cn('press flex flex-col items-center gap-2 rounded-3xl bg-secondary py-4 text-xs font-semibold', t.key === worn && 'ring-2 ring-primary', !open && 'opacity-40')}
+            className={cn('press flex flex-col items-center gap-2 rounded-3xl bg-secondary py-4 text-sm font-semibold', t.key === worn && 'ring-2 ring-primary', !open && 'opacity-40')}
           >
             <Avatar name={name} src={avatar} size={48} frame={t} />
             <span className="flex items-center gap-1">{!open && <Lock size={12} />}{t.name}</span>
@@ -115,7 +115,7 @@ export default function FlairSheet({ open, onOpenChange, name, avatar, overall }
       <SheetContent side="bottom" className="max-h-[90dvh] overflow-y-auto px-4">
         <SheetHeader className="items-center text-center">
           <Avatar name={name} src={avatar} size={72} frame={frameTier(look.frame)} />
-          <SheetTitle className="text-xl">{name || 'You'}</SheetTitle>
+          <SheetTitle className="text-lg">{name || 'You'}</SheetTitle>
           <WornTitle flair={{ ...look, overall }} className="-mt-1.5 text-sm" />
           <SheetDescription>Friends see both on the leaderboard. Tap what you’re wearing to take it off.</SheetDescription>
         </SheetHeader>

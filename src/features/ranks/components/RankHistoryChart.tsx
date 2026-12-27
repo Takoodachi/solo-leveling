@@ -33,14 +33,14 @@ export default function RankHistoryChart() {
   const ticks = TIERS.map(t => t.min).filter(v => v >= lo && v <= hi)
 
   return (
-    <ChartCard id="rank-progress" title="Rank progress" subtitle={`Rating at the end of each week · last ${WEEKS} weeks`}>
+    <ChartCard id="rank-progress" title="Rank progress" subtitle={`Rating at the end of each week, last ${WEEKS} weeks`}>
       <div className="no-scrollbar -mx-5 mb-4 flex gap-2 overflow-x-auto px-5">
         {SERIES.map(s => (
           <button
             key={s.key}
             type="button"
             onClick={() => setSeries(s.key)}
-            className={`h-9 shrink-0 rounded-full px-3.5 text-sm font-medium ${s.key === series ? 'bg-foreground text-background' : 'bg-secondary text-foreground/80'}`}
+            className={`h-9 shrink-0 rounded-full px-3.5 text-sm font-medium ${s.key === series ? 'picked' : 'bg-secondary text-foreground/80'}`}
           >
             {s.label}
           </button>
@@ -74,7 +74,7 @@ export default function RankHistoryChart() {
                 labelFormatter={(l, p) => `Week ending ${dayLabel(l, p)}`}
                 formatter={v => {
                   const n = Number(v)
-                  return [`${n} pts · ${rankFor(n).label}`, SERIES.find(s => s.key === series)?.label ?? '']
+                  return [`${n} pts, ${rankFor(n).label}`, SERIES.find(s => s.key === series)?.label ?? '']
                 }}
               />
               <Line

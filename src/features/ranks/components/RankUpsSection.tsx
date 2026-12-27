@@ -41,7 +41,7 @@ export default function RankUpsSection({ ups, animate = false, onReplay }: Props
                 <p className="flex items-center gap-2">
                   <span className="truncate font-semibold">{u.id === 'overall' ? 'Overall rank' : u.name}</span>
                   {newTier && u.from && (
-                    <span className="shrink-0 rounded-full px-2 py-0.5 text-[0.625rem] font-bold uppercase" style={{ backgroundColor: `${u.to.tier.color}26`, color: ink(u.to.tier.color) }}>
+                    <span className="shrink-0 rounded-full px-2 py-0.5 text-xs font-bold" style={{ backgroundColor: `${u.to.tier.color}26`, color: ink(u.to.tier.color) }}>
                       New tier
                     </span>
                   )}

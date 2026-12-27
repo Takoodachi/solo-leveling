@@ -51,7 +51,7 @@ const liftSessions = cached([db.workoutSets, db.workouts, db.exercises, db.setti
 })
 
 /** A machine's name with its gym, when there's more than one (its weights are that gym's). */
-const atGym = (name: string, gyms: Gym[], gym: string) => (gyms.length > 1 ? `${name} · ${gymName(gyms, gym)}` : name)
+const atGym = (name: string, gyms: Gym[], gym: string) => (gyms.length > 1 ? `${name}, ${gymName(gyms, gym)}` : name)
 
 /** Home: every lift that has plateaued, by what's logged up to `now`. */
 export async function liftPlateaus(now = Date.now()): Promise<LiftPlateau[]> {

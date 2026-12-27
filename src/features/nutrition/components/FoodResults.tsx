@@ -38,7 +38,7 @@ export default function FoodResults({ rows, meals, searching, added, onSelect, o
               key={m.uuid}
               icon={<Bookmark size={16} className="shrink-0 text-primary" />}
               title={m.name}
-              subtitle={`${formatKcal(m.kcal)} cal · ${m.names}`}
+              subtitle={`${formatKcal(m.kcal)} cal, ${m.names}`}
               onAdd={() => onAddMeal(m)}
             />
           ))}
@@ -54,12 +54,12 @@ export default function FoodResults({ rows, meals, searching, added, onSelect, o
             <div className="flex items-center rounded-xl pr-1 transition-colors hover:bg-accent">
               <button type="button" onClick={() => onSelect(food, servings)} className="min-w-0 flex-1 px-3 py-2 text-left">
                 <span className="flex items-center gap-1.5">
-                  <span className="truncate text-[0.9375rem] font-medium">{food.name}</span>
-                  {tag && <span className="shrink-0 rounded bg-primary/15 px-1.5 py-0.5 text-[0.625rem] font-medium text-primary">{tag}</span>}
+                  <span className="truncate text-base font-medium">{food.name}</span>
+                  {tag && <span className="shrink-0 rounded bg-primary/15 px-1.5 py-0.5 text-xs font-medium text-primary">{tag}</span>}
                 </span>
-                <span className="block truncate text-[0.8125rem] text-muted-foreground">
+                <span className="block truncate text-sm text-muted-foreground">
                   {servings != null
-                    ? [amountLabel(food, servings), `${formatKcal(food.kcalPerServing * servings)} cal`, often].filter(Boolean).join(' · ')
+                    ? [amountLabel(food, servings), `${formatKcal(food.kcalPerServing * servings)} cal`, often].filter(Boolean).join(', ')
                     : `${food.kcalPerServing} cal / ${food.servingSize}${food.servingUnit}`}
                 </span>
               </button>

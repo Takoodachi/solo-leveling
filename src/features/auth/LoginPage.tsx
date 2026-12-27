@@ -45,7 +45,7 @@ export default function LoginPage({ embedded = false }: { embedded?: boolean }) 
         <div className="flex flex-col items-center gap-4 text-center">
           <Logo size={80} className="text-foreground drop-shadow-[0_0_24px_hsl(var(--primary)/0.35)]" />
           <div>
-            <h1 className="text-3xl font-bold">Solo Leveling</h1>
+            <h1 className="text-2xl font-bold">Solo Leveling</h1>
             <p className="mt-1 text-muted-foreground">Sign in to sync across your devices</p>
           </div>
         </div>
@@ -96,7 +96,7 @@ export default function LoginPage({ embedded = false }: { embedded?: boolean }) 
         {!embedded && (
           <div className="flex flex-col items-center gap-2 border-t border-foreground/5 pt-6 text-center">
             <Button variant="ghost" onClick={continueWithoutAccount}>Continue without an account</Button>
-            <p className="text-xs text-muted-foreground">Everything works offline. Your data stays on this device until you sign in.</p>
+            <p className="text-sm text-muted-foreground">Everything works offline. Your data stays on this device until you sign in.</p>
           </div>
         )}
       </div>

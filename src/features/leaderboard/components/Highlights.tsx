@@ -56,19 +56,19 @@ export default function Highlights({ entries, canHighFive }: { entries: Leaderbo
               <RankBadge tier={rank.tier.key} division={rank.division} size={34} />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm">
-                  <b>{h.who.me ? 'You' : h.who.name}</b> · {h.name}
+                  <b>{h.who.me ? 'You' : h.who.name}</b>, {h.name}
                 </span>
-                <span className="block truncate text-xs text-muted-foreground">
-                  {h.kind === 'lift' ? sharedSetText(h.set, h.detail, unit) : h.detail} · <span style={{ color: ink(rank.tier.color) }}>{rank.label}</span>
+                <span className="block truncate text-sm text-muted-foreground">
+                  {h.kind === 'lift' ? sharedSetText(h.set, h.detail, unit) : h.detail}, <span style={{ color: ink(rank.tier.color) }}>{rank.label}</span>
                 </span>
                 {senders.length > 0 && (
-                  <span className="mt-0.5 flex items-center gap-1 text-xs text-primary">
+                  <span className="mt-0.5 flex items-center gap-1 text-sm text-primary">
                     <Hand size={12} strokeWidth={2.5} className="shrink-0" aria-hidden="true" />
                     <span className="truncate">High-fived by {joinNames(senders)}</span>
                   </span>
                 )}
               </span>
-              <span className="shrink-0 text-xs text-muted-foreground">{ago(h.date, now)}</span>
+              <span className="shrink-0 text-sm text-muted-foreground">{ago(h.date, now)}</span>
             </Link>
             {!h.who.me && canHighFive && fives && (
               <button

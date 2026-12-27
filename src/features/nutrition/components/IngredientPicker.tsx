@@ -53,8 +53,8 @@ export default function IngredientPicker({ open, onClose, onSelect, excludeUuid 
         {selected ? (
           <div className="px-4 pb-4 flex flex-col gap-4">
             <div className="rounded-md bg-muted p-3">
-              <p className="font-medium text-sm">{selected.name}</p>
-              <p className="text-xs text-muted-foreground mt-0.5">
+              <p className="font-medium">{selected.name}</p>
+              <p className="text-sm text-muted-foreground mt-0.5">
                 {selected.kcalPerServing} cal per {selected.servingSize}{selected.servingUnit}
               </p>
             </div>
@@ -69,7 +69,7 @@ export default function IngredientPicker({ open, onClose, onSelect, excludeUuid 
                 placeholder="100"
               />
               {selected.servingUnit !== 'g' && selected.servingUnit !== 'ml' && (
-                <p className="text-[0.6875rem] text-amber-700 dark:text-amber-400/80">
+                <p className="text-xs text-amber-700 dark:text-amber-400/80">
                   This source is per {selected.servingUnit}, not grams. Grams will be treated as servings of the source.
                 </p>
               )}
@@ -108,7 +108,7 @@ export default function IngredientPicker({ open, onClose, onSelect, excludeUuid 
                     className="w-full text-left px-3 py-2.5 rounded-md transition-colors hover:bg-accent"
                   >
                     <p className="text-sm truncate">{food.name}</p>
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-sm text-muted-foreground">
                       {food.kcalPerServing} cal / {food.servingSize}{food.servingUnit}
                     </p>
                   </button>

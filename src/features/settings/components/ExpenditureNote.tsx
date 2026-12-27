@@ -16,7 +16,7 @@ const weekly = (kg: number, unit: WeightUnit) => (Math.abs(kg) < 0.05 ? 'held st
 export default function ExpenditureNote({ measured, believable }: Props) {
   const unit = useUnits(s => s.weight)
   if (!measured) return null
-  const box = 'rounded-2xl bg-secondary px-4 py-3 text-xs leading-relaxed text-muted-foreground'
+  const box = 'rounded-2xl bg-secondary px-4 py-3 text-sm leading-relaxed text-muted-foreground'
 
   if (!measured.ready) {
     const { foodDays, weighIns } = measured

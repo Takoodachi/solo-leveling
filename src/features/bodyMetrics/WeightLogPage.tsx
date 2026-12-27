@@ -84,15 +84,15 @@ export default function WeightLogPage() {
       {latest && (
         <div className="grid grid-cols-2 gap-3 rounded-3xl bg-card p-4">
           <div>
-            <p className="text-xs text-muted-foreground">Latest</p>
-            <p className="text-3xl font-bold">{bodyWeight(latest.weightKg, unit)} <span className="text-lg font-normal text-muted-foreground">{unit}</span></p>
-            <p className="text-xs text-muted-foreground mt-0.5">{formatShortDate(latest.date)}</p>
+            <p className="text-sm text-muted-foreground">Latest</p>
+            <p className="text-2xl font-bold">{bodyWeight(latest.weightKg, unit)} <span className="text-lg font-normal text-muted-foreground">{unit}</span></p>
+            <p className="text-sm text-muted-foreground mt-0.5">{formatShortDate(latest.date)}</p>
           </div>
           {trendNow != null && points.length > 1 && (
             <div>
-              <p className="text-xs text-muted-foreground">Trend</p>
-              <p className="text-3xl font-bold">{inUnit(trendNow, unit).toFixed(1)} <span className="text-lg font-normal text-muted-foreground">{unit}</span></p>
-              <p className="text-xs text-muted-foreground mt-0.5">{slope != null ? pace(slope * 7, unit) : 'Pace after a week of weigh-ins'}</p>
+              <p className="text-sm text-muted-foreground">Trend</p>
+              <p className="text-2xl font-bold">{inUnit(trendNow, unit).toFixed(1)} <span className="text-lg font-normal text-muted-foreground">{unit}</span></p>
+              <p className="text-sm text-muted-foreground mt-0.5">{slope != null ? pace(slope * 7, unit) : 'Pace after a week of weigh-ins'}</p>
             </div>
           )}
           {toGoal && goal != null && (
@@ -135,7 +135,7 @@ export default function WeightLogPage() {
         <div className="rounded-3xl bg-card p-4">
           <div className="mb-3 flex items-center justify-between gap-3">
             <h2 className="font-semibold">Weigh-ins and trend</h2>
-            <p className="flex items-center gap-3 text-[0.6875rem] text-muted-foreground">
+            <p className="flex items-center gap-3 text-xs text-muted-foreground">
               <span className="flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-muted-foreground" /> Weigh-in</span>
               <span className="flex items-center gap-1.5"><span className="h-0.5 w-4 rounded-full bg-primary" /> Trend</span>
             </p>
@@ -151,7 +151,7 @@ export default function WeightLogPage() {
               {goal != null && <ReferenceLine y={bodyWeight(goal, unit)} ifOverflow="extendDomain" stroke="hsl(var(--foreground))" strokeDasharray="4 4" label={{ value: `Goal ${bodyText(goal, unit)}`, position: goal < (trendNow ?? goal) ? 'insideBottomRight' : 'insideTopRight', fontSize: '0.625rem', fill: 'hsl(var(--foreground))' }} />}
             </LineChart>
           </ResponsiveContainer>
-          <p className="mt-2 text-xs text-muted-foreground">
+          <p className="mt-2 text-sm text-muted-foreground">
             The scale swings from day to day with water and food. The trend is the same weigh-ins with those swings smoothed out.
           </p>
         </div>
@@ -169,7 +169,7 @@ export default function WeightLogPage() {
               <div key={m.uuid} className="flex items-center justify-between border-b border-border last:border-0">
                 <span className="text-sm">{formatShortDate(m.date)}</span>
                 <div className="flex items-center gap-1">
-                  <span className="text-sm font-medium">{bodyText(m.weightKg, unit)}</span>
+                  <span className="font-semibold tabular-nums">{bodyText(m.weightKg, unit)}</span>
                   <button
                     type="button"
                     onClick={() => void deleteMetric(m)}

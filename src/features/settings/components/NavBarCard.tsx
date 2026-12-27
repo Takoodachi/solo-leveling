@@ -9,7 +9,7 @@ function PreviewTab({ tab }: { tab: NavTab }) {
   return (
     <span className="flex flex-col items-center gap-1 text-muted-foreground">
       <tab.Icon size={20} strokeWidth={1.8} />
-      <span className="max-w-full truncate text-[0.625rem] font-medium leading-none">{tab.label}</span>
+      <span className="max-w-full truncate text-xs font-medium leading-none">{tab.label}</span>
     </span>
   )
 }
@@ -32,7 +32,7 @@ export default function NavBarCard() {
       <div className="grid grid-cols-5 items-center gap-1 rounded-2xl bg-background px-1 py-3" aria-hidden="true">
         <PreviewTab tab={HOME_TAB} />
         <PreviewTab tab={NAV_CHOICES[slots[0]]} />
-        <span className="mx-auto flex h-9 w-9 items-center justify-center rounded-xl bg-foreground text-background"><Plus size={20} /></span>
+        <span className="summit mx-auto flex h-10 w-9 items-center justify-center bg-foreground pt-1.5 text-background"><Plus size={20} /></span>
         <PreviewTab tab={NAV_CHOICES[slots[1]]} />
         <PreviewTab tab={SETTINGS_TAB} />
       </div>
@@ -52,7 +52,7 @@ export default function NavBarCard() {
                   onClick={() => choose(slot, id)}
                   className={cn(
                     'flex h-11 items-center gap-1.5 rounded-full px-3.5 text-sm font-medium transition-colors',
-                    on ? 'bg-primary text-primary-foreground' : 'bg-secondary text-foreground hover:bg-accent',
+                    on ? 'picked' : 'bg-secondary text-foreground hover:bg-accent',
                   )}
                 >
                   <tab.Icon size={16} />
@@ -63,11 +63,11 @@ export default function NavBarCard() {
           </div>
         </div>
       ))}
-      <p className="text-xs text-muted-foreground">Home and Settings stay at the ends. Pages that aren’t in the bar are listed on your Profile.</p>
+      <p className="text-sm text-muted-foreground">Home and Settings stay at the ends. Pages that aren’t in the bar are listed on your Profile.</p>
 
       <div id="bottom-bar--add" className="flex flex-col gap-2 border-t border-foreground/[0.06] pt-4">
         <p className="font-medium">The + button</p>
-        <p className="-mt-1 mb-1 text-xs text-muted-foreground">What it offers. Drag to reorder, switch off what you don’t use.</p>
+        <p className="-mt-1 mb-1 text-sm text-muted-foreground">What it offers. Drag to reorder, switch off what you don’t use.</p>
         <QuickActionsEditor />
       </div>
     </div>

@@ -17,7 +17,7 @@ function Side({ rating, win, align }: { rating: number | null; win: boolean; ali
   const rank = rating ? rankFor(rating) : null
   return (
     <div className={align === 'left' ? 'flex flex-col items-end gap-1' : 'flex flex-col items-start gap-1'}>
-      <span className="text-xs font-semibold tabular-nums" style={rank ? { color: ink(rank.tier.color) } : undefined}>
+      <span className="text-sm font-semibold tabular-nums" style={rank ? { color: ink(rank.tier.color) } : undefined}>
         {rank?.label ?? <span className="font-normal text-muted-foreground">–</span>}
       </span>
       <span className={align === 'left' ? 'flex h-1.5 w-full justify-end rounded-full bg-secondary' : 'flex h-1.5 w-full rounded-full bg-secondary'}>
@@ -48,7 +48,7 @@ export default function HeadToHead({ me, them, name }: Props) {
         {rows.map(r => (
           <li key={r.key} className="grid grid-cols-[1fr_4.5rem_1fr] items-end gap-2">
             <Side rating={r.a} win={(r.a ?? 0) >= (r.b ?? 0)} align="left" />
-            <span className="pb-0.5 text-center text-[0.6875rem] font-semibold uppercase tracking-wide text-muted-foreground">{r.label}</span>
+            <span className="pb-0.5 text-center text-xs font-semibold text-muted-foreground">{r.label}</span>
             <Side rating={r.b} win={(r.b ?? 0) >= (r.a ?? 0)} align="right" />
           </li>
         ))}

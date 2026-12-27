@@ -50,7 +50,7 @@ export default function MusclesWorked({ sets }: { sets: WorkoutSetWithExercise[]
 
   return (
     <div>
-      <p className="mb-3 text-xs text-muted-foreground">{label}</p>
+      <p className="mb-3 text-sm text-muted-foreground">{label}</p>
       <div className="flex items-center gap-4">
         <div className="grid w-[56%] shrink-0 grid-cols-2 gap-1">
           <Figure label="Front" shapes={FRONT} center={CENTER_FRONT} level={level} />
@@ -65,7 +65,7 @@ export default function MusclesWorked({ sets }: { sets: WorkoutSetWithExercise[]
               </div>
             </li>
           ))}
-          {ranked.length > LISTED && <li className="text-xs text-muted-foreground">+{ranked.length - LISTED} more</li>}
+          {ranked.length > LISTED && <li className="text-sm text-muted-foreground">+{ranked.length - LISTED} more</li>}
         </ul>
       </div>
     </div>

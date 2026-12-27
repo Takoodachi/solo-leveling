@@ -58,7 +58,7 @@ export default function FriendPage() {
 
   return (
     <FullScreen className="flex flex-col gap-6">
-      <PageHeader back="/leaderboard" eyebrow={self ? 'What friends see' : undefined} title={self ? 'Your profile' : entry.name}
+      <PageHeader back="/leaderboard" sub={self ? 'What friends see' : undefined} title={self ? 'Your profile' : entry.name}
         action={<Avatar name={entry.name} src={s.avatar} me={self} size={36} flair={s} morph={`profile-avatar:${entry.userId}`} />}
       />
 
@@ -69,7 +69,7 @@ export default function FriendPage() {
         <motion.div initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', damping: 14, stiffness: 160 }}>
           <RankBadge tier={overall?.tier.key ?? 'wood'} division={overall?.division} size={120} locked={!overall} />
         </motion.div>
-        <h2 className="font-heading text-2xl font-bold uppercase tracking-wide" style={overall ? { color: ink(overall.tier.color) } : undefined}>
+        <h2 className="font-heading text-2xl font-bold" style={overall ? { color: ink(overall.tier.color) } : undefined}>
           {overall?.label ?? 'Unranked'}
         </h2>
         <WornTitle flair={s} />
@@ -79,7 +79,7 @@ export default function FriendPage() {
           <Flame size={14} className={s.streak > 0 ? 'fill-primary text-primary' : ''} /> {s.streak}-day streak
           {s.running && <><span>·</span> {rankFor(s.running.rating).label} runner</>}
         </p>
-        {!self && entry.updatedAt && <p className="mt-0.5 text-xs text-muted-foreground">Updated {ago(entry.updatedAt.slice(0, 10), now)}</p>}
+        {!self && entry.updatedAt && <p className="mt-0.5 text-sm text-muted-foreground">Updated {ago(entry.updatedAt.slice(0, 10), now)}</p>}
       </section>
 
       <section className="flex flex-col gap-3">

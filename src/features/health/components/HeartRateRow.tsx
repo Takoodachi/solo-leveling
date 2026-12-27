@@ -25,14 +25,14 @@ export default function HeartRateRow() {
   }
 
   if (!supported) {
-    return <p className="text-xs text-muted-foreground">Install the latest Android app to fill in each workout’s heart rate from your watch.</p>
+    return <p className="text-sm text-muted-foreground">Install the latest Android app to fill in each workout’s heart rate from your watch.</p>
   }
   if (allowed === null) return null
   return (
     <div className="flex items-center gap-3 rounded-2xl bg-secondary px-3 py-2.5">
       <div className="min-w-0 flex-1">
-        <p className="text-sm font-medium">Heart rate in workouts</p>
-        <p className="text-xs text-muted-foreground">
+        <p className="font-medium">Heart rate in workouts</p>
+        <p className="text-sm text-muted-foreground">
           {allowed
             ? 'Filled in from your watch after each workout, with the calorie estimate'
             : 'Fill in each workout’s heart rate from your watch'}

@@ -70,7 +70,7 @@ function GoalWeightField({ kg, onChange }: { kg?: number; onChange: (kg: number 
     <div id="body-goals--goal-weight" className="flex flex-col gap-1.5">
       <Label htmlFor="goal-weight">Goal weight ({unit})</Label>
       <Input id="goal-weight" type="number" inputMode="decimal" placeholder={unit === 'lb' ? '165' : '75'} value={text} onChange={e => change(e.target.value)} />
-      <p className="text-xs text-muted-foreground">Optional. The body weight page shows how far your trend is from it, and roughly when it gets there at your recent pace.</p>
+      <p className="text-sm text-muted-foreground">Optional. The body weight page shows how far your trend is from it, and roughly when it gets there at your recent pace.</p>
     </div>
   )
 }
@@ -110,7 +110,7 @@ export default function BodyGoalsCard() {
       {bmi && cat && (
         <div className="flex items-center justify-between rounded-2xl bg-secondary px-4 py-3">
           <span className="text-sm text-muted-foreground">BMI</span>
-          <span className="flex items-center gap-2 font-semibold">{bmi}<Badge variant="outline" className={cn('text-xs', cat.color)}>{cat.label}</Badge></span>
+          <span className="flex items-center gap-2 font-semibold">{bmi}<Badge variant="outline" className={cn('text-sm', cat.color)}>{cat.label}</Badge></span>
         </div>
       )}
       <div className="flex flex-col gap-1.5">
@@ -122,7 +122,7 @@ export default function BodyGoalsCard() {
           onChange={day => void updateSettings({ trainingSince: day })}
           onClear={() => void updateSettings({ trainingSince: '' })}
         />
-        <p className="text-xs text-muted-foreground">
+        <p className="text-sm text-muted-foreground">
           {level
             ? `${level.label}: the weekly set targets on Analytics follow from this. Clear the date to pick the level there yourself.`
             : 'Roughly when you started lifting. It decides whether Analytics holds your weekly sets to a beginner’s, an intermediate’s or an advanced lifter’s targets.'}
@@ -136,11 +136,11 @@ export default function BodyGoalsCard() {
         <div className="flex flex-col gap-1.5">
           <Label>Pace (of your weight, a week)</Label>
           <Segmented size="sm" value={String(settings?.goalPace ?? 0.5)} options={CUT_PACES.map(p => ({ value: String(p), label: `${p}%` }))} onChange={v => void updateSettings({ goalPace: Number(v) })} className="bg-secondary" />
-          <p className="text-xs text-muted-foreground">Slower keeps more muscle. The weekly check-in on Home aims for it.</p>
+          <p className="text-sm text-muted-foreground">Slower keeps more muscle. The weekly check-in on Home aims for it.</p>
         </div>
       )}
       {goalType === 'bulk' && (
-        <p className="-mt-3 text-xs text-muted-foreground">Gaining 0.25% of your weight a week, or 0.5% in your first year of lifting, when it builds the most muscle.</p>
+        <p className="-mt-3 text-sm text-muted-foreground">Gaining 0.25% of your weight a week, or 0.5% in your first year of lifting, when it builds the most muscle.</p>
       )}
       {/* Mounted once settings are read, so the field starts from the saved goal */}
       {settings && <GoalWeightField kg={settings.goalWeightKg} onChange={kg => void updateSettings({ goalWeightKg: kg })} />}
@@ -148,10 +148,10 @@ export default function BodyGoalsCard() {
         <div className="flex flex-col gap-2">
           <ExpenditureNote measured={measured} believable={believable} />
           <Button variant="secondary" onClick={() => void apply()}>Apply suggested targets for {goalType}</Button>
-          {countsSteps(settings) && <p className="text-xs text-muted-foreground">Leaves walking out, since your steps are subtracted day by day.</p>}
+          {countsSteps(settings) && <p className="text-sm text-muted-foreground">Leaves walking out, since your steps are subtracted day by day.</p>}
         </div>
       ) : (
-        <p className="text-xs text-muted-foreground">
+        <p className="text-sm text-muted-foreground">
           {!weight ? 'Log your weight (Analytics → Body weight) to get target suggestions.' : 'Fill in height, sex and goal to get target suggestions.'}
         </p>
       )}

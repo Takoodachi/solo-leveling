@@ -112,7 +112,7 @@ export async function bestsOf(first: string, last: string): Promise<RecapBest[]>
     .sort((a, b) => b.to / b.from - a.to / a.from)
     .map(({ exerciseId, gym, cardio, from, to }) => ({
       exerciseId,
-      name: `${exerciseOf.get(exerciseId)?.name ?? 'Exercise'}${gym && gyms.length > 1 ? ` · ${gymName(gyms, gym)}` : ''}`,
+      name: `${exerciseOf.get(exerciseId)?.name ?? 'Exercise'}${gym && gyms.length > 1 ? `, ${gymName(gyms, gym)}` : ''}`,
       from: Math.round(from * 10) / 10,
       to: Math.round(to * 10) / 10,
       kind: cardio ? 'distance' : '1rm',

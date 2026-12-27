@@ -17,7 +17,7 @@ export default function WorkoutPrefsCard() {
       <div id="workouts--screen" className="flex flex-col gap-3 rounded-3xl bg-card p-4">
         <div>
           <p className="font-medium">Workout screen</p>
-          <p className="text-xs text-muted-foreground">The new one, or the one from before, and what it shows. The sliders at the top of a workout open this too.</p>
+          <p className="text-sm text-muted-foreground">The new one, or the one from before, and what it shows. The sliders at the top of a workout open this too.</p>
         </div>
         <WorkoutScreenOptions />
       </div>
@@ -25,7 +25,7 @@ export default function WorkoutPrefsCard() {
       <button type="button" onClick={() => setPickingMusic(true)} className="flex items-center gap-3 rounded-3xl bg-card p-4 text-left">
         <span className="min-w-0 flex-1">
           <span className="block font-medium">Music app</span>
-          <span className="block text-xs text-muted-foreground">The music button on the workout screen opens it (on this device)</span>
+          <span className="block text-sm text-muted-foreground">The music button on the workout screen opens it (on this device)</span>
         </span>
         <span className="shrink-0 text-sm text-muted-foreground">{music?.name ?? 'Choose'}</span>
         <ChevronRight size={18} className="shrink-0 text-muted-foreground" />
@@ -39,7 +39,7 @@ export default function WorkoutPrefsCard() {
       <Link to="/workouts/plan" className="flex items-center gap-3 rounded-3xl bg-card p-4">
         <span className="min-w-0 flex-1">
           <span className="block font-medium">Your plan</span>
-          <span className="block text-xs text-muted-foreground">Schedule, weekly goal and rest timer</span>
+          <span className="block text-sm text-muted-foreground">Schedule, weekly goal and rest timer</span>
         </span>
         <ChevronRight size={18} className="shrink-0 text-muted-foreground" />
       </Link>

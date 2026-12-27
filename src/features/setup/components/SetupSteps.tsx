@@ -38,7 +38,7 @@ export function NameStep({ form, onChange }: StepProps) {
           <Input id="setup-name" value={form.name} onChange={e => onChange({ name: e.target.value })} placeholder="Your name" autoComplete="given-name" maxLength={40} enterKeyHint="next" />
         </div>
       </div>
-      <p className="mt-3 text-xs text-muted-foreground">Tap the circle to add a photo. Friends on the leaderboard see your name and photo.</p>
+      <p className="mt-3 text-sm text-muted-foreground">Tap the circle to add a photo. Friends on the leaderboard see your name and photo.</p>
     </>
   )
 }
@@ -79,7 +79,7 @@ export function BodyStep({ form, onChange }: StepProps) {
         <div className="flex flex-col gap-2">
           <Label htmlFor="setup-since">When did you start lifting? (roughly)</Label>
           <DatePicker id="setup-since" value={form.trainingSince || undefined} onChange={day => onChange({ trainingSince: day })} onClear={() => onChange({ trainingSince: '' })} />
-          <p className="text-xs text-muted-foreground">New to it or years in: it sets how many sets a week Analytics aims you at.</p>
+          <p className="text-sm text-muted-foreground">New to it or years in: it sets how many sets a week Analytics aims you at.</p>
         </div>
       </div>
     </>
@@ -106,10 +106,10 @@ export function GoalStep({ form, onChange }: StepProps) {
             role="radio"
             aria-checked={form.goal === g.value}
             onClick={() => onChange({ goal: g.value })}
-            className={cn('flex min-h-14 items-center justify-between gap-3 rounded-2xl px-4 py-3 text-left transition-colors', form.goal === g.value ? 'bg-foreground text-background' : 'bg-card')}
+            className={cn('flex min-h-14 items-center justify-between gap-3 rounded-2xl px-4 py-3 text-left transition-colors', form.goal === g.value ? 'picked' : 'bg-card')}
           >
             <span className="font-semibold">{g.label}</span>
-            <span className={cn('text-sm', form.goal === g.value ? 'text-background/75' : 'text-muted-foreground')}>{g.hint}</span>
+            <span className="text-sm text-muted-foreground">{g.hint}</span>
           </button>
         ))}
       </div>

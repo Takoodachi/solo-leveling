@@ -17,7 +17,7 @@ function describeLast(s: LastSet | undefined, mode: SetRowMode, unit: WeightUnit
   const parts: string[] = []
   if (s.duration != null) parts.push(`${s.duration}m`)
   if (s.distanceKm != null) parts.push(`${s.distanceKm}km`)
-  return parts.join(' · ') || '—'
+  return parts.join(', ') || '—'
 }
 
 interface Props {
@@ -65,7 +65,7 @@ export default function SetRow({ number, set, mode, unit = 'kg', last, onChange,
         {set.kind
           ? <CornerDownRight size={16} strokeWidth={2.5} aria-hidden="true" />
           : set.failure
-            ? <span className="flex size-6 items-center justify-center rounded-md bg-primary text-xs font-bold text-primary-foreground">F</span>
+            ? <span className="flex size-6 items-center justify-center rounded-md bg-primary text-sm font-bold text-primary-foreground">F</span>
             : number}
       </button>
       <button
@@ -75,7 +75,7 @@ export default function SetRow({ number, set, mode, unit = 'kg', last, onChange,
         // With nothing to copy it lets a press through to the row (which can be held to move the set)
         className={cn(
           'select-none truncate text-left text-sm disabled:pointer-events-none',
-          set.kind ? 'text-xs font-semibold text-primary' : 'text-muted-foreground disabled:opacity-60',
+          set.kind ? 'text-sm font-semibold text-primary' : 'text-muted-foreground disabled:opacity-60',
         )}
         aria-label="Copy previous set"
       >

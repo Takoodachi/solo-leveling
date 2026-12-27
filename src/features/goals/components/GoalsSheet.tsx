@@ -93,7 +93,7 @@ function GoalField({ draft, setup, lifts, onChange, onRemove }: FieldProps) {
         />
         <span className="shrink-0 text-sm text-muted-foreground">{unit}</span>
       </div>
-      <p className="mt-1.5 text-xs text-muted-foreground">{hint}</p>
+      <p className="mt-1.5 text-sm text-muted-foreground">{hint}</p>
     </li>
   )
 }
@@ -173,7 +173,7 @@ function GoalsContent({ today }: { today: string }) {
   return (
     <>
       <SheetHeader className="text-left">
-        <SheetTitle className="text-xl">Goals{setup && ` for ${setup.year}`}</SheetTitle>
+        <SheetTitle className="text-lg">Goals{setup && ` for ${setup.year}`}</SheetTitle>
         <SheetDescription className="text-balance">Up to three goals for the year. They sit on Home, with your pace.</SheetDescription>
       </SheetHeader>
       {setup ? <GoalsForm setup={setup} /> : <div className="h-72" />}

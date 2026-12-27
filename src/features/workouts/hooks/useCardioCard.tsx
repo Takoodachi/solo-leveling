@@ -20,7 +20,7 @@ export interface CardioCardProps extends BlockCardProps {
 export function useCardioCard({ block, blockIdx, runRank, sex }: CardioCardProps) {
   const { toggleDone, foldWhenDone } = useWorkoutStore()
   const last = block.lastSets?.[0]
-  const lastText = [last?.duration && `${last.duration} min`, last?.distanceKm && formatKm(last.distanceKm)].filter(Boolean).join(' · ')
+  const lastText = [last?.duration && `${last.duration} min`, last?.distanceKm && formatKm(last.distanceKm)].filter(Boolean).join(', ')
   const ranked = sex && isRunExercise(block.exercise.uuid) ? sex : null
   const entries = block.sets.map(s => ({ duration: parsePositive(s.duration), distanceKm: parsePositive(s.distanceKm) }))
   const rank = ranked
@@ -37,7 +37,7 @@ export function useCardioCard({ block, blockIdx, runRank, sex }: CardioCardProps
     const to = liveRunRank(ranked, entries[setIdx], before)
     if (rating <= 0 || !to || (before && to.step <= before.step)) return
     toast(before ? `Rank up! ${to.label}` : `Ranked ${to.label}`, {
-      description: before ? `Running · was ${before.label}` : 'Running',
+      description: before ? `Running, was ${before.label}` : 'Running',
       icon: <RankBadge tier={to.tier.key} size={28} />,
     })
   }

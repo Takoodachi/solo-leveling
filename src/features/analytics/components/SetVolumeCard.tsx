@@ -62,7 +62,7 @@ export default function SetVolumeCard() {
       {since && sinceLevel ? (
         <p className="flex min-h-11 items-center justify-between gap-3 rounded-2xl bg-secondary px-4 text-sm">
           <span>
-            <b>{TRAINING_LEVELS.find(l => l.value === level)?.label}</b> · training since {format(parseDate(since), 'MMM yyyy')}
+            <b>{TRAINING_LEVELS.find(l => l.value === level)?.label}</b>, training since {format(parseDate(since), 'MMM yyyy')}
           </span>
           <Link to="/profile#body-goals" className="flex h-11 items-center font-semibold text-primary">Change</Link>
         </p>
@@ -75,7 +75,7 @@ export default function SetVolumeCard() {
           className="bg-secondary"
         />
       )}
-      <p className="mt-2 px-1 text-xs text-muted-foreground">{TRAINING_LEVELS.find(l => l.value === level)?.blurb}</p>
+      <p className="mt-2 px-1 text-sm text-muted-foreground">{TRAINING_LEVELS.find(l => l.value === level)?.blurb}</p>
 
       <div className="mt-4 flex items-center rounded-2xl bg-secondary">
         <button type="button" className={navBtn} onClick={() => setWeeksBack(w => w + 1)} aria-label="Previous week">
@@ -86,7 +86,7 @@ export default function SetVolumeCard() {
           max={toDateStr(now)}
           onChange={day => setWeeksBack(differenceInCalendarWeeks(now, parseISO(day), { weekStartsOn: 1 }))}
           aria-label={`Week of ${format(start, 'MMMM d')}: pick another week`}
-          className="flex h-11 flex-1 items-center justify-center gap-2 text-sm font-semibold uppercase tracking-wide tabular-nums"
+          className="flex h-11 flex-1 items-center justify-center gap-2 text-sm font-semibold tabular-nums"
         >
           <CalendarDays size={16} className="text-muted-foreground" />
           {format(start, 'MMM d')} – {format(addDays(start, 6), 'MMM d')}
@@ -102,7 +102,7 @@ export default function SetVolumeCard() {
         </AfterSlide>
       </div>
 
-      <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
+      <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
         {Object.values(STATUS).map(s => (
           <li key={s.label} className="flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: s.color }} /> {s.label}
@@ -118,8 +118,8 @@ export default function SetVolumeCard() {
       <div className="mt-3 min-h-11 rounded-2xl bg-secondary/60 px-4 py-2.5 text-center text-sm">
         {focus ? (
           <>
-            <p><b>{focus.name}</b>: {formatSets(focus.sets)} sets · <span style={{ color: ink(STATUS[focus.status].color) }}>{STATUS[focus.status].label}</span></p>
-            <p className="text-xs text-muted-foreground tabular-nums">MEV {focus.t.mev} · MAV {focus.t.mavLow}–{focus.t.mavHigh} · MRV {focus.t.mrv} sets / week</p>
+            <p><b>{focus.name}</b>: {formatSets(focus.sets)} sets, <span style={{ color: ink(STATUS[focus.status].color) }}>{STATUS[focus.status].label}</span></p>
+            <p className="text-sm text-muted-foreground tabular-nums">MEV {focus.t.mev}, MAV {focus.t.mavLow}–{focus.t.mavHigh}, MRV {focus.t.mrv} sets / week</p>
           </>
         ) : volume && volume.totalSets > 0 ? (
           <p className="text-muted-foreground">

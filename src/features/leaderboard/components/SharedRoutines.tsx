@@ -20,7 +20,7 @@ interface Props {
   initialOpen?: string | null
 }
 
-const dayList = (days: number[]) => WEEK_ORDER.filter(d => days.includes(d)).map(d => WEEKDAY_SHORT[d]).join(' · ')
+const dayList = (days: number[]) => WEEK_ORDER.filter(d => days.includes(d)).map(d => WEEKDAY_SHORT[d]).join(', ')
 
 /** A friend's routines: what's in each, a tap to make one yours, or their whole week. */
 export default function SharedRoutines({ routines, name, self, initialOpen = null }: Props) {
@@ -64,8 +64,8 @@ export default function SharedRoutines({ routines, name, self, initialOpen = nul
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block truncate font-semibold">{r.name}</span>
-                <span className="block truncate text-xs text-muted-foreground">
-                  {[`${r.items.length} ${r.items.length === 1 ? 'exercise' : 'exercises'}`, `${minutes} min`, dayList(r.days)].filter(Boolean).join(' · ')}
+                <span className="block truncate text-sm text-muted-foreground">
+                  {[`${r.items.length} ${r.items.length === 1 ? 'exercise' : 'exercises'}`, `${minutes} min`, dayList(r.days)].filter(Boolean).join(', ')}
                 </span>
               </span>
               <ChevronDown size={18} className={cn('shrink-0 text-muted-foreground transition-transform duration-200', isOpen && 'rotate-180')} />
@@ -84,7 +84,7 @@ export default function SharedRoutines({ routines, name, self, initialOpen = nul
                 })}
               </ul>
               {!self && (copies[r.id] ? (
-                <Button variant="secondary" className="mt-3 w-full" onClick={() => navigate(`/workouts/routine/${copies[r.id]}`)}>Added · open yours</Button>
+                <Button variant="secondary" className="mt-3 w-full" onClick={() => navigate(`/workouts/routine/${copies[r.id]}`)}>Added, open yours</Button>
               ) : (
                 <Button className="mt-3 w-full" onClick={() => void add(r)}>Add to my routines</Button>
               ))}
@@ -96,7 +96,7 @@ export default function SharedRoutines({ routines, name, self, initialOpen = nul
       {!self && planned.length > 0 && (
         <Button variant="secondary" className="mt-1" onClick={() => setAsking(true)}>Use {name}’s week</Button>
       )}
-      {self && <p className="px-1 text-xs text-muted-foreground">Friends can open these and add them to their own routines.</p>}
+      {self && <p className="px-1 text-sm text-muted-foreground">Friends can open these and add them to their own routines.</p>}
 
       <Dialog open={asking} onOpenChange={setAsking}>
         <DialogContent className="max-w-sm">

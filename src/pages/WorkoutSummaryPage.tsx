@@ -117,7 +117,7 @@ function WorkoutSummary() {
       ) : (
         <PageHeader
           back="/workouts"
-          eyebrow={format(parseISO(workout.date), 'EEEE, d MMMM')}
+          sub={format(parseISO(workout.date), 'EEEE, d MMMM')}
           title={workout.name ?? 'Workout'}
           action={
             <Button variant="ghost" size="icon" className="shrink-0 rounded-full text-muted-foreground" aria-label="Share workout" disabled={!canShare} onClick={() => setSharing(true)}>
@@ -159,7 +159,7 @@ function WorkoutSummary() {
             return (
               <li key={g.name} className="py-3 first:pt-0 last:pb-0">
                 <p className="font-medium">{g.name}</p>
-                <p className="mt-0.5 text-sm text-muted-foreground">{g.sets.map(s => describeSet(s, s.exercise, unitOf(s.exerciseId), true)).join('  ·  ')}</p>
+                <p className="mt-0.5 text-sm text-muted-foreground">{g.sets.map(s => describeSet(s, s.exercise, unitOf(s.exerciseId), true)).join(', ')}</p>
                 {plateau && <ProgressHint hint={plateauHint(plateau)} className="mb-0 mt-3" />}
               </li>
             )
@@ -183,7 +183,7 @@ function WorkoutSummary() {
             <Button variant="ghost" className="gap-2 text-destructive hover:text-destructive" onClick={() => void handleDelete()}>
               <Trash2 size={16} /> Delete workout
             </Button>
-            {!editable && <p className="text-center text-xs text-muted-foreground">Workouts can be edited for {EDIT_WINDOW_DAYS} days.</p>}
+            {!editable && <p className="text-center text-sm text-muted-foreground">Workouts can be edited for {EDIT_WINDOW_DAYS} days.</p>}
           </>
         )}
       </div>

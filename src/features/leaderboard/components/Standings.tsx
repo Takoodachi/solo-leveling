@@ -44,8 +44,8 @@ export default function Standings({ entries, board: key, weekStart }: Props) {
                   {tier && <RankBadge tier={tier} size={24} className="absolute -bottom-1 -right-2" />}
                 </span>
                 <span className="w-full truncate text-sm font-semibold">{r.entry.me ? 'You' : r.entry.name}</span>
-                <WornTitle flair={r.entry.snapshot} className="-mt-1 w-full text-[0.6875rem]" />
-                <span className="w-full truncate text-xs font-semibold tabular-nums">{board.value(r.entry.snapshot, weekStart)}</span>
+                <WornTitle flair={r.entry.snapshot} className="-mt-1 w-full text-xs" />
+                <span className="w-full truncate text-sm font-semibold tabular-nums">{board.value(r.entry.snapshot, weekStart)}</span>
                 <span
                   className={cn('mt-1 flex w-full items-start justify-center rounded-t-2xl pt-1.5 font-heading text-lg font-bold', p.height)}
                   style={{ backgroundColor: `${p.color}26`, color: p.color }}
@@ -73,11 +73,11 @@ export default function Standings({ entries, board: key, weekStart }: Props) {
                   <Avatar name={r.entry.name} src={r.entry.snapshot.avatar} me={r.entry.me} size={36} flair={r.entry.snapshot} morph={`board-avatar:${r.entry.userId}`} />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-medium">{r.entry.me ? `${r.entry.name} (you)` : r.entry.name}</span>
-                    <WornTitle flair={r.entry.snapshot} className="text-xs" />
-                    <span className="block truncate text-xs text-muted-foreground">{board.detail(r.entry.snapshot, weekStart)}</span>
+                    <WornTitle flair={r.entry.snapshot} className="text-sm" />
+                    <span className="block truncate text-sm text-muted-foreground">{board.detail(r.entry.snapshot, weekStart)}</span>
                   </span>
                   {tier && <RankBadge tier={tier} size={28} />}
-                  <span className="shrink-0 text-sm font-semibold tabular-nums">{board.value(r.entry.snapshot, weekStart)}</span>
+                  <span className="shrink-0 font-semibold tabular-nums">{board.value(r.entry.snapshot, weekStart)}</span>
                 </Link>
               </li>
             )

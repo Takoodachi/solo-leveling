@@ -28,11 +28,11 @@ export default function CheckInLine({ today }: { today: string }) {
   }
 
   return (
-    <NewsFold Icon={Target} title="New targets for this week" detail={`${next.dailyKcal.toLocaleString()} kcal${signed(next.dailyKcal - current.dailyKcal)}`}>
-      <p className="rounded-2xl bg-secondary px-4 py-3 text-sm font-semibold tabular-nums">
-        Protein {next.dailyProtein} g · Carbs {next.dailyCarbs} g · Fat {next.dailyFat} g
+    <NewsFold Icon={Target} title="New targets for this week" detail={`${next.dailyKcal.toLocaleString()} kcal`}>
+      <p className="font-semibold tabular-nums">
+        {next.dailyKcal.toLocaleString()} kcal{signed(next.dailyKcal - current.dailyKcal)}: protein {next.dailyProtein} g, carbs {next.dailyCarbs} g, fat {next.dailyFat} g
       </p>
-      <p className="text-xs leading-relaxed text-muted-foreground">
+      <p className="text-sm leading-relaxed text-muted-foreground">
         From your logs you burn about {checkIn.burn.toLocaleString()} kcal a day. {paceText(checkIn.pace)}
         {checkIn.trimmed ? ', kept small while training is under half your plan.' : '.'}
         {checkIn.held && ' Changed by at most 150 kcal a week, so it settles in gently.'}

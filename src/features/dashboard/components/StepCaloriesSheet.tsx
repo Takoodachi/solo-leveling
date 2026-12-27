@@ -17,14 +17,14 @@ export default function StepCaloriesSheet({ open, onClose, eaten, burn, target }
   const units = useUnits()
   const rows = [
     { label: 'Eaten', value: `${formatKcal(eaten)} kcal` },
-    { label: `${burn.steps.toLocaleString()} steps · ${burn.km.toFixed(1)} km`, value: `−${formatKcal(burn.kcal)} kcal` },
+    { label: `${burn.steps.toLocaleString()} steps, ${burn.km.toFixed(1)} km`, value: `−${formatKcal(burn.kcal)} kcal` },
   ]
 
   return (
     <Sheet open={open} onOpenChange={o => !o && onClose()}>
       <SheetContent side="bottom" className="px-4">
         <SheetHeader className="mb-4 text-left">
-          <SheetTitle className="text-xl">Calories from steps</SheetTitle>
+          <SheetTitle className="text-lg">Calories from steps</SheetTitle>
         </SheetHeader>
 
         <div className="flex flex-col gap-2 rounded-2xl bg-secondary p-4 text-sm tabular-nums">
@@ -40,7 +40,7 @@ export default function StepCaloriesSheet({ open, onClose, eaten, burn, target }
           </div>
         </div>
 
-        <div className="mt-4 flex flex-col gap-2 text-xs leading-relaxed text-muted-foreground">
+        <div className="mt-4 flex flex-col gap-2 text-sm leading-relaxed text-muted-foreground">
           <p>
             Walking burns about {units.weight === 'lb' ? (NET_KCAL_PER_KG_KM * 0.45359237).toFixed(2) : NET_KCAL_PER_KG_KM} kcal per {units.weight} of body weight per km on top of what you burn at rest,
             which your target already covers.

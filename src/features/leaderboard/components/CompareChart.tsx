@@ -58,7 +58,7 @@ export default function CompareChart({ them, name, me }: Props) {
                   cursor={lineCursor}
                   contentStyle={tooltipStyle}
                   labelFormatter={(l, p) => `Week ending ${dayLabel(l, p)}`}
-                  formatter={(v, key) => [`${rankFor(Number(v)).label} · ${v} pts`, key === 'you' ? 'You' : name]}
+                  formatter={(v, key) => [`${rankFor(Number(v)).label}, ${v} pts`, key === 'you' ? 'You' : name]}
                 />
                 {me && <Line type="monotone" dataKey="you" stroke={YOU} strokeWidth={2} strokeDasharray="5 4" dot={false} connectNulls isAnimationActive={false} />}
                 <Line type="monotone" dataKey="them" stroke={THEM} strokeWidth={2} dot={{ r: 3.5, fill: THEM, stroke: 'hsl(var(--card))', strokeWidth: 2 }} connectNulls isAnimationActive={false} />
@@ -66,7 +66,7 @@ export default function CompareChart({ them, name, me }: Props) {
             </ResponsiveContainer>
           </div>
           {me && (
-            <div className="mt-3 flex justify-center gap-4 text-xs text-muted-foreground">
+            <div className="mt-3 flex justify-center gap-4 text-sm text-muted-foreground">
               <span className="flex items-center gap-1.5"><span className="h-0.5 w-4 rounded" style={{ backgroundColor: THEM }} /> {name}</span>
               <span className="flex items-center gap-1.5"><span className="h-0.5 w-4 rounded border-t-2 border-dashed" style={{ borderColor: YOU }} /> You</span>
             </div>

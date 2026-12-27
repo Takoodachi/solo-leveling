@@ -29,8 +29,8 @@ function AmountForm({ entry, onClose }: { entry: FoodLogWithFood; onClose: () =>
     // min-w-0: the dialog is a grid, and a grid item is otherwise as wide as its widest field wants
     <div className="flex min-w-0 flex-col gap-4">
       <div className="rounded-md bg-muted p-3">
-        <p className="text-sm font-medium">{entry.food.name}</p>
-        <p className="mt-0.5 text-xs text-muted-foreground">per {entry.food.servingSize}{entry.food.servingUnit}</p>
+        <p className="font-medium">{entry.food.name}</p>
+        <p className="mt-0.5 text-sm text-muted-foreground">per {entry.food.servingSize}{entry.food.servingUnit}</p>
       </div>
       <Segmented size="sm" value={meal} options={MEAL_OPTIONS} onChange={setMeal} className="bg-secondary" />
       <FoodAmountFields

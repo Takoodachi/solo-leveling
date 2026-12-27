@@ -14,7 +14,7 @@ describe('greetingFor', () => {
     const fromEpoch = days.slice(days.indexOf('2026-01-01'))
     for (let start = 0; start + GREETINGS.length <= fromEpoch.length; start += GREETINGS.length) {
       const round = fromEpoch.slice(start, start + GREETINGS.length).map(day => greetingFor(day, 'Luong').text)
-      expect(new Set(round).size).toBe(GREETINGS.length)
+      expect(new Set(round).size).toBe(GREETINGS.length) // (New Year's Day has a greeting of its own)
     }
   })
 

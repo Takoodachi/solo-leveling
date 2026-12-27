@@ -52,7 +52,7 @@ export default function FinishWorkoutDialog({ open, onOpenChange, elapsedMin, do
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-sm">
         <DialogHeader className="text-left">
-          <DialogTitle className="text-xl">{editing ? 'Save changes?' : 'Finish workout?'}</DialogTitle>
+          <DialogTitle className="text-lg">{editing ? 'Save changes?' : 'Finish workout?'}</DialogTitle>
           <DialogDescription>
             {doneSets} of {totalSets} checked off.{' '}
             {editing ? 'Unchecked sets are removed. Edits don’t change XP.' : 'Only checked sets and cardio are saved.'}

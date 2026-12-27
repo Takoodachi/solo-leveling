@@ -17,7 +17,7 @@ export default function MusicAppSheet({ open, onOpenChange, current, onPick }: P
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent side="bottom" className="max-h-[90dvh] overflow-y-auto px-4">
         <SheetHeader className="text-left">
-          <SheetTitle className="text-xl">Your music app</SheetTitle>
+          <SheetTitle className="text-lg">Your music app</SheetTitle>
           <SheetDescription>The music button on the workout screen opens it. Change it any time in Settings → Workouts.</SheetDescription>
         </SheetHeader>
         <div className="flex flex-col gap-1 pb-safe pt-3">

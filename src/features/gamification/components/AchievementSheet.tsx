@@ -27,10 +27,10 @@ export default function AchievementSheet({ open, achievement: a, value, isGoal, 
         {a && (
           <>
             <SheetHeader className="items-center text-center">
-              <span className={a.unlocked ? 'text-6xl' : 'text-6xl opacity-60 grayscale'} aria-hidden="true">{a.icon}</span>
-              <SheetTitle className="text-xl">{a.title}</SheetTitle>
+              <span className={a.unlocked ? 'text-4xl' : 'text-4xl opacity-60 grayscale'} aria-hidden="true">{a.icon}</span>
+              <SheetTitle className="text-lg">{a.title}</SheetTitle>
               <SheetDescription>{describeAchievement(a, unit)}</SheetDescription>
-              <p className="text-xs font-semibold text-primary">+{achievementXp(a)} XP</p>
+              <p className="text-sm font-semibold text-primary">+{achievementXp(a)} XP</p>
             </SheetHeader>
             {a.unlocked ? (
               <p className="py-5 text-center text-sm font-medium">
@@ -47,7 +47,7 @@ export default function AchievementSheet({ open, achievement: a, value, isGoal, 
                 <Button variant={isGoal ? 'secondary' : 'default'} size="lg" className="gap-2" onClick={onToggleGoal}>
                   <Target size={18} /> {isGoal ? 'Remove goal' : 'Set as goal'}
                 </Button>
-                <p className="text-center text-xs text-muted-foreground">
+                <p className="text-center text-sm text-muted-foreground">
                   Goals stay at the top of your achievements with their progress. Up to {MAX_ACHIEVEMENT_GOALS} at a time.
                 </p>
               </div>

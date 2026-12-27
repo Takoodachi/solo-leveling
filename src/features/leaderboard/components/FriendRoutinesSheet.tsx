@@ -28,7 +28,7 @@ export default function FriendRoutinesSheet({ open, onClose, routines, name, sel
     <Sheet open={open} onOpenChange={o => !o && onClose()}>
       <SheetContent side="bottom" className="max-h-[85dvh] overflow-y-auto px-4">
         <SheetHeader className="mb-2 text-left">
-          <SheetTitle className="text-xl">{self ? 'Your routines' : `${name}’s routines`}</SheetTitle>
+          <SheetTitle className="text-lg">{self ? 'Your routines' : `${name}’s routines`}</SheetTitle>
           <SheetDescription>{self ? 'What friends see on your profile.' : 'Open one to see what’s in it and add it to yours.'}</SheetDescription>
         </SheetHeader>
         <div className="flex flex-col gap-4">

@@ -41,7 +41,7 @@ export default function RankUpScene({ up }: { up: RankUp }) {
       transition={{ duration: 0.25 }}
     >
       <motion.p
-        className="text-[0.8125rem] font-semibold uppercase tracking-[0.32em]"
+        className="text-sm font-semibold uppercase tracking-[0.32em]"
         style={{ color }}
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
@@ -50,7 +50,7 @@ export default function RankUpScene({ up }: { up: RankUp }) {
         {KIND_LABEL[kind]}
       </motion.p>
       <motion.p
-        className="mt-1.5 font-heading text-xl font-semibold text-zinc-100"
+        className="mt-1.5 font-heading text-lg font-semibold text-zinc-100"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.15, duration: 0.35 }}
@@ -127,7 +127,7 @@ export default function RankUpScene({ up }: { up: RankUp }) {
         <p className="flex items-center gap-2 text-sm text-zinc-400">
           {subline(up)}
           {xp > 0 && (
-            <span className="rounded-full px-2 py-0.5 text-xs font-semibold" style={{ backgroundColor: tint(color, 20), color }}>+{xp} XP</span>
+            <span className="rounded-full px-2 py-0.5 text-sm font-semibold" style={{ backgroundColor: tint(color, 20), color }}>+{xp} XP</span>
           )}
         </p>
         {reached >= 0 && (
@@ -135,7 +135,7 @@ export default function RankUpScene({ up }: { up: RankUp }) {
             {DIVISIONS.map((d, i) => (
               <motion.span
                 key={d}
-                className="flex h-6 min-w-9 items-center justify-center rounded-full border px-2 text-[0.6875rem] font-bold"
+                className="flex h-6 min-w-9 items-center justify-center rounded-full border px-2 text-xs font-bold"
                 style={i <= reached ? { backgroundColor: tint(color, 22), borderColor: tint(color, 45), color } : { borderColor: 'rgb(255 255 255 / 0.14)', color: '#71717a' }}
                 animate={i === reached ? { scale: [1, 1.3, 1] } : undefined}
                 transition={{ delay: t.burst + 0.75, duration: 0.45 }}

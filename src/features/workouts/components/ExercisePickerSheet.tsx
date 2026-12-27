@@ -48,7 +48,7 @@ export default function ExercisePickerSheet({ open, onOpenChange, onSelect, titl
     <Sheet open={open} onOpenChange={o => (o ? onOpenChange(true) : close())}>
       <SheetContent side="bottom" className="flex h-[90dvh] flex-col gap-3 px-4">
         <SheetHeader className="text-left">
-          <SheetTitle className="text-xl">{creating ? 'New exercise' : title}</SheetTitle>
+          <SheetTitle className="text-lg">{creating ? 'New exercise' : title}</SheetTitle>
         </SheetHeader>
 
         {creating ? (
@@ -73,7 +73,7 @@ export default function ExercisePickerSheet({ open, onOpenChange, onSelect, titl
                   onClick={() => setCategory(c)}
                   className={cn(
                     'h-9 shrink-0 rounded-full px-4 text-sm font-medium transition-colors',
-                    category === c ? 'bg-foreground text-background' : 'bg-secondary text-foreground/80',
+                    category === c ? 'picked' : 'bg-secondary text-foreground/80',
                   )}
                 >
                   {c ?? 'All'}
@@ -93,8 +93,8 @@ export default function ExercisePickerSheet({ open, onOpenChange, onSelect, titl
                 >
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-medium">{e.name}</p>
-                    <p className="truncate text-xs text-muted-foreground">
-                      {e.category}{e.muscles?.[0] ? ` · ${e.muscles[0]}` : ''}{e.isCustom ? ' · Custom' : ''}
+                    <p className="truncate text-sm text-muted-foreground">
+                      {e.category}{e.muscles?.[0] ? `, ${e.muscles[0]}` : ''}{e.isCustom ? ', Custom' : ''}
                     </p>
                   </div>
                   <ChevronRight size={16} className="text-muted-foreground" />

@@ -50,7 +50,7 @@ function Fill({ from, to, shade }: { from: number; to: number; shade: (t: number
 function Mark({ r, deg, color, children }: { r: number; deg: number; color?: string; children: ReactNode }) {
   const [x, y] = point(r, deg)
   return (
-    <text x={x} y={y + 3.5} textAnchor="middle" fontSize={10.5} fontWeight={700} letterSpacing="0.08em" fill={color ?? 'hsl(var(--muted-foreground))'} className="uppercase">
+    <text x={x} y={y + 3.5} textAnchor="middle" fontSize={10.5} fontWeight={700} letterSpacing="0.08em" fill={color ?? 'hsl(var(--muted-foreground))'}>
       {children}
     </text>
   )

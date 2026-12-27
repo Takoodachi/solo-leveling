@@ -43,7 +43,7 @@ export default function MealSection({ mealType, entries, date }: Props) {
         <div className="flex items-center gap-2">
           <span className="font-semibold">{MEAL_LABELS[mealType]}</span>
           {entries.length > 0 && (
-            <span className="text-xs text-muted-foreground">{formatKcal(mealKcal)} cal</span>
+            <span className="text-sm text-muted-foreground">{formatKcal(mealKcal)} cal</span>
           )}
         </div>
         {open ? <ChevronUp size={16} className="text-muted-foreground" /> : <ChevronDown size={16} className="text-muted-foreground" />}
@@ -67,7 +67,7 @@ export default function MealSection({ mealType, entries, date }: Props) {
             <MealOptionRow
               icon={<History size={16} className="shrink-0 text-primary" />}
               title={`Same as ${pastDayLabel(last.date, date)}`}
-              subtitle={`${formatKcal(last.kcal)} cal · ${last.names}`}
+              subtitle={`${formatKcal(last.kcal)} cal, ${last.names}`}
               onAdd={() => void repeatLast()}
             />
           )}

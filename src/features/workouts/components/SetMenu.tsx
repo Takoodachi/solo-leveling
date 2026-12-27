@@ -27,7 +27,7 @@ export default function SetMenu({ title, onClose, failure, onFailure, onAdd, onR
     <Sheet open={title != null} onOpenChange={open => { if (!open) onClose() }}>
       <SheetContent side="bottom" className="px-5">
         <SheetHeader className="mb-3 text-left">
-          <SheetTitle className="text-xl">{title}</SheetTitle>
+          <SheetTitle className="text-lg">{title}</SheetTitle>
           <SheetDescription>{onAdd ? 'How it went, and what came straight after it.' : 'This set’s options.'}</SheetDescription>
         </SheetHeader>
         <div className="flex flex-col gap-2 pb-2">
@@ -38,7 +38,7 @@ export default function SetMenu({ title, onClose, failure, onFailure, onAdd, onR
               onClick={then(onFailure)}
               className={cn('press flex h-14 items-center gap-3 rounded-2xl px-4 text-left', failure ? 'bg-primary/15' : 'bg-secondary')}
             >
-              <span className={cn('flex size-7 items-center justify-center rounded-lg text-xs font-bold', failure ? 'bg-primary text-primary-foreground' : 'bg-background text-muted-foreground')}>F</span>
+              <span className={cn('flex size-7 items-center justify-center rounded-lg text-sm font-bold', failure ? 'bg-primary text-primary-foreground' : 'bg-background text-muted-foreground')}>F</span>
               <span className="flex-1 font-medium">Taken to failure</span>
               {failure && <Check size={18} className="text-primary" aria-hidden="true" />}
             </button>
@@ -48,7 +48,7 @@ export default function SetMenu({ title, onClose, failure, onFailure, onAdd, onR
               <CornerDownRight size={18} className="shrink-0 text-primary" aria-hidden="true" />
               <span className="min-w-0 flex-1">
                 <span className="block font-medium">Add {k.label.toLowerCase()}</span>
-                <span className="block text-xs text-muted-foreground">{k.hint}</span>
+                <span className="block text-sm text-muted-foreground">{k.hint}</span>
               </span>
             </button>
           ))}

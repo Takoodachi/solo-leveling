@@ -25,7 +25,7 @@ export function WeightTrendCard() {
     <ChartCard
       id="body-weight"
       title="Body weight"
-      subtitle={latest ? `${bodyText(latest.weightKg, unit)} · ${formatShortDate(latest.date)}${trend != null && data.length > 1 ? ` · trend ${inUnit(trend, unit).toFixed(1)} ${unit}` : ''}` : 'Not logged yet'}
+      subtitle={latest ? `${bodyText(latest.weightKg, unit)}, ${formatShortDate(latest.date)}${trend != null && data.length > 1 ? `, trend ${inUnit(trend, unit).toFixed(1)} ${unit}` : ''}` : 'Not logged yet'}
       action={
         <Link to="/analytics/weight" className="-mr-2 flex items-center gap-0.5 rounded-full px-2 py-1 text-sm font-semibold text-primary">
           Log <ChevronRight size={16} />
@@ -70,7 +70,7 @@ export function StepsCard() {
   const avg = logged.length ? Math.round(logged.reduce((n, d) => n + d.steps, 0) / logged.length) : 0
 
   return (
-    <ChartCard id="steps" title="Steps" subtitle={logged.length ? `Avg ${avg.toLocaleString()} on logged days · last 14 days` : 'Last 14 days'}>
+    <ChartCard id="steps" title="Steps" subtitle={logged.length ? `Avg ${avg.toLocaleString()} on logged days, last 14 days` : 'Last 14 days'}>
       <div className="h-36">
         <AfterSlide className="h-full">
           <ResponsiveContainer width="100%" height="100%">

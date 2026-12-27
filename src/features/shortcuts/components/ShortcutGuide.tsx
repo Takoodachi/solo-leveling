@@ -6,7 +6,7 @@ import { APP_KEY, SHORTCUT_URL, copy } from '../shortcutKey'
 
 function CopyChip({ text, label }: { text: string | null; label: string }) {
   return (
-    <button type="button" onClick={() => copy(text, label)} className="mx-0.5 inline-flex h-9 items-center gap-1.5 rounded-full bg-background/60 px-3 align-middle text-xs font-semibold text-foreground">
+    <button type="button" onClick={() => copy(text, label)} className="mx-0.5 inline-flex h-9 items-center gap-1.5 rounded-full bg-background/60 px-3 align-middle text-sm font-semibold text-foreground">
       <Copy size={13} /> {label}
     </button>
   )
@@ -35,7 +35,7 @@ const PARTS = ['Water (make this one first)', 'Creatine and magnesium', 'Steps f
 export default function ShortcutGuide({ myKey }: { myKey: string | null }) {
   const [open, setOpen] = useState<number | null>(null)
   const part = (i: number, children: ReactNode) => (
-    <Part key={i} title={`${i + 1} · ${PARTS[i]}`} open={open === i} onToggle={() => setOpen(open === i ? null : i)}>{children}</Part>
+    <Part key={i} title={`${i + 1}. ${PARTS[i]}`} open={open === i} onToggle={() => setOpen(open === i ? null : i)}>{children}</Part>
   )
 
   return (

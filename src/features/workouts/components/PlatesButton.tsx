@@ -43,7 +43,7 @@ export default function PlatesButton({ unit, weight, className }: { unit: Weight
         {/* Focus the sheet, not the field: a keyboard coming up would cover the answer */}
         <SheetContent side="bottom" className="px-5" onOpenAutoFocus={e => { e.preventDefault(); (e.currentTarget as HTMLElement).focus() }}>
           <SheetHeader className="mb-4 text-left">
-            <SheetTitle className="text-xl">Plate calculator</SheetTitle>
+            <SheetTitle className="text-lg">Plate calculator</SheetTitle>
             <SheetDescription>What goes on each side of the bar.</SheetDescription>
           </SheetHeader>
           {/* Mounted afresh each time the sheet opens, so it starts from the set's weight */}
@@ -77,7 +77,7 @@ function Calculator({ unit, initial }: { unit: WeightUnit; initial: string }) {
         <span className="shrink-0 text-muted-foreground">{unit}</span>
       </label>
       <div className="flex flex-col gap-1.5">
-        <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Bar</span>
+        <span className="text-sm font-semibold text-muted-foreground">Bar</span>
         <Segmented size="sm" value={String(bar)} options={BARS[unit].map(b => ({ value: String(b), label: `${b} ${unit}` }))} onChange={chooseBar} />
       </div>
 
@@ -96,7 +96,7 @@ function Calculator({ unit, initial }: { unit: WeightUnit; initial: string }) {
               {result.perSide.map((plate, i) => (
                 <div
                   key={i}
-                  className="ml-0.5 flex w-7 min-w-0 shrink items-center justify-center rounded-md bg-primary text-[0.625rem] font-bold text-primary-foreground"
+                  className="ml-0.5 flex w-7 min-w-0 shrink items-center justify-center rounded-md bg-primary text-xs font-bold text-primary-foreground"
                   style={{ height: `${HEIGHT[unit][plate] ?? 50}%` }}
                 >
                   {plate}

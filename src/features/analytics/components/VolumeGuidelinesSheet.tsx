@@ -6,7 +6,7 @@ interface Props {
   onOpenChange: (open: boolean) => void
 }
 
-const th = 'pb-2 text-right text-[0.625rem] font-semibold uppercase tracking-wider text-muted-foreground'
+const th = 'pb-2 text-right text-xs font-semibold text-muted-foreground'
 const td = 'py-2 text-right tabular-nums text-muted-foreground'
 const tdMav = 'py-2 text-right font-semibold tabular-nums text-primary'
 
@@ -17,7 +17,7 @@ export default function VolumeGuidelinesSheet({ open, onOpenChange }: Props) {
       <SheetContent side="bottom" className="px-5">
         <SheetHeader className="text-left">
           <SheetTitle className="text-2xl">Volume guidelines</SheetTitle>
-          <SheetDescription className="text-[0.9375rem] leading-relaxed">
+          <SheetDescription className="text-base leading-relaxed">
             Research-based weekly set ranges per muscle group for muscle growth.
           </SheetDescription>
         </SheetHeader>
@@ -28,7 +28,7 @@ export default function VolumeGuidelinesSheet({ open, onOpenChange }: Props) {
           <div><dt className="inline font-semibold">MRV</dt> <dd className="inline text-muted-foreground">= Maximum Recoverable Volume: the ceiling you can still recover from.</dd></div>
         </dl>
 
-        <ul className="mt-4 grid grid-cols-2 gap-x-3 gap-y-1.5 text-xs">
+        <ul className="mt-4 grid grid-cols-2 gap-x-3 gap-y-1.5 text-sm">
           <li className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: STATUS.below.color }} /> Below MEV: under the minimum</li>
           <li className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: STATUS.growing.color }} /> Growing: MEV up to MAV</li>
           <li className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: STATUS.sweet.color }} /> Sweet spot: within MAV</li>
@@ -46,7 +46,7 @@ export default function VolumeGuidelinesSheet({ open, onOpenChange }: Props) {
             ))}
           </tbody>
         </table>
-        <p className="mt-1 text-xs text-muted-foreground">Beginner: under 1 year of training. Intermediate: 1–3 years. Advanced: 3+ years.</p>
+        <p className="mt-1 text-sm text-muted-foreground">Beginner: under 1 year of training. Intermediate: 1–3 years. Advanced: 3+ years.</p>
 
         <h3 className="eyebrow mt-6 text-primary">By muscle group (intermediate)</h3>
         <table className="mt-2 w-full text-sm">
@@ -65,7 +65,7 @@ export default function VolumeGuidelinesSheet({ open, onOpenChange }: Props) {
           </tbody>
         </table>
 
-        <div className="mt-4 flex flex-col gap-1.5 text-xs italic text-muted-foreground">
+        <div className="mt-4 flex flex-col gap-1.5 text-sm italic text-muted-foreground">
           <p>Based on Renaissance Periodization volume landmarks (Israetel et al.). * Not in RP’s tables, so these are conservative estimates.</p>
           <p>The radar scales these by level (beginner ×0.75, advanced ×1.25). A set counts fully for its target muscles and half for the muscles that assist (front delts from pressing don’t count toward shoulders). A set of 1–3 reps counts as half a working set: it gives a muscle much less to grow from than one of 5 or more. Ranges vary between people, so use them as a guide.</p>
         </div>

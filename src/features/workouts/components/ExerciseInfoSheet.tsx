@@ -18,7 +18,7 @@ export default function ExerciseInfoSheet({ exercise, onClose }: Props) {
         {exercise && (
           <>
             <SheetHeader className="mb-3 text-left">
-              <SheetTitle className="pr-8 text-xl">{exercise.name}</SheetTitle>
+              <SheetTitle className="pr-8 text-lg">{exercise.name}</SheetTitle>
               <SheetDescription>{exercise.category}</SheetDescription>
             </SheetHeader>
             {(exercise.muscles?.length || exercise.musclesSecondary?.length) ? (
@@ -36,7 +36,7 @@ export default function ExerciseInfoSheet({ exercise, onClose }: Props) {
                 <Search size={16} /> How to do it on Google
               </a>
             </Button>
-            <h4 className="mb-1.5 mt-5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Your note</h4>
+            <h4 className="mb-1.5 mt-5 text-sm font-semibold text-muted-foreground">Your note</h4>
             <ExerciseNote key={exercise.uuid} exerciseId={exercise.uuid} cardio={exercise.type === 'cardio'} />
             <ExerciseHistory exercise={exercise} />
           </>

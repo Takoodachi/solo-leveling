@@ -18,11 +18,11 @@ export default function AddedBar({ added, onUndo, onDone }: { added: Added[]; on
       <Check size={16} className="shrink-0 text-primary" />
       <span className="min-w-0 flex-1 text-sm">
         <span className="block truncate">{added[added.length - 1].label}</span>
-        <span className="block text-xs text-muted-foreground">
-          {added.length} added · {formatKcal(added.reduce((sum, a) => sum + a.kcal, 0))} cal
+        <span className="block text-sm text-muted-foreground">
+          {added.length} added, {formatKcal(added.reduce((sum, a) => sum + a.kcal, 0))} cal
         </span>
       </span>
-      <button type="button" onClick={onUndo} className="h-10 shrink-0 px-2 text-xs text-muted-foreground hover:text-foreground">Undo</button>
+      <button type="button" onClick={onUndo} className="h-10 shrink-0 px-2 text-sm text-muted-foreground hover:text-foreground">Undo</button>
       <Button size="sm" className="shrink-0" onClick={onDone}>Done</Button>
     </div>
   )

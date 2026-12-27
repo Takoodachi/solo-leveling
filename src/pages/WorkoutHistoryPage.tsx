@@ -57,7 +57,7 @@ export default function WorkoutHistoryPage() {
   const monthName = format(parseISO(`${month}-01`), 'MMMM')
   const summary = inMonth.length === 0
     ? `No workouts in ${monthName}`
-    : `${count(inMonth.length)} · ${formatDurationMin(inMonth.reduce((sum, w) => sum + w.durationMin, 0))}`
+    : `${count(inMonth.length)}, ${formatDurationMin(inMonth.reduce((sum, w) => sum + w.durationMin, 0))}`
 
   return (
     <FullScreen className="flex flex-col gap-3">
@@ -105,11 +105,11 @@ export default function WorkoutHistoryPage() {
 
           {(searching || day) && (
             <div className="flex items-center justify-between px-1 pt-1">
-              <h2 className="text-sm font-semibold">
+              <h2 className="font-semibold">
                 {searching ? `${count(shown.length)} with “${query.trim()}”` : format(parseISO(day!), 'EEEE d MMMM')}
               </h2>
               {!searching && (
-                <button type="button" onClick={() => update({ day: null })} className="-my-2 h-10 px-1 text-xs font-semibold text-primary">
+                <button type="button" onClick={() => update({ day: null })} className="-my-2 h-10 px-1 text-sm font-semibold text-primary">
                   Whole month
                 </button>
               )}

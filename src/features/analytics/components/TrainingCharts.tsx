@@ -18,7 +18,7 @@ export function WeeklyVolumeCard() {
   const unit = useUnits(s => s.weight)
 
   return (
-    <ChartCard id="training-volume" title="Training volume" subtitle={`Last 8 weeks · ${total} workouts`}>
+    <ChartCard id="training-volume" title="Training volume" subtitle={`Last 8 weeks, ${total} workouts`}>
       {!weeks || total === 0 ? (
         <p className="py-10 text-center text-sm text-muted-foreground">Finish a workout to see your weekly volume.</p>
       ) : (
@@ -42,7 +42,7 @@ export function WeeklyVolumeCard() {
                   labelFormatter={dayLabel}
                   formatter={(_v, _k, item) => {
                     const { workouts, kg } = item.payload as { workouts: number; kg: number }
-                    return [`${formatVolume(kg, unit)} · ${workouts} ${workouts === 1 ? 'workout' : 'workouts'}`, 'Week']
+                    return [`${formatVolume(kg, unit)}, ${workouts} ${workouts === 1 ? 'workout' : 'workouts'}`, 'Week']
                   }}
                 />
                 <Bar dataKey="volume" fill="url(#volBar)" radius={[8, 8, 8, 8]} maxBarSize={28} />

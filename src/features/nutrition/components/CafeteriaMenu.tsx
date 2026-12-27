@@ -47,7 +47,7 @@ export default function CafeteriaMenu({ date, mealType, query, onPick }: Props) 
           options={HALLS.map(h => ({ value: h.slug, label: h.short }))}
           className="bg-secondary"
         />
-        <p className="px-1 pt-1.5 text-xs text-muted-foreground">{MEAL_LABEL[meal]} menu</p>
+        <p className="px-1 pt-1.5 text-sm text-muted-foreground">{MEAL_LABEL[meal]} menu</p>
       </div>
 
       {loading ? (
@@ -66,7 +66,7 @@ export default function CafeteriaMenu({ date, mealType, query, onPick }: Props) 
       ) : (
         shown.map(station => (
           <section key={station.name}>
-            <h3 className="px-3 pb-1 pt-3 text-[0.6875rem] font-semibold uppercase tracking-wide text-muted-foreground">{station.name}</h3>
+            <h3 className="px-3 pb-1 pt-3 text-xs font-semibold text-muted-foreground">{station.name}</h3>
             {station.items.map(item => (
               <button
                 key={item.id}
@@ -76,12 +76,12 @@ export default function CafeteriaMenu({ date, mealType, query, onPick }: Props) 
               >
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm">{item.name}</span>
-                  <span className="block text-xs text-muted-foreground">
-                    P {item.protein}g · C {item.carbs}g · F {item.fat}g · {item.servingSize} {item.servingUnit}
+                  <span className="block text-sm text-muted-foreground">
+                    P {item.protein}g, C {item.carbs}g, F {item.fat}g, {item.servingSize} {item.servingUnit}
                   </span>
                 </span>
                 <span className="shrink-0 text-sm tabular-nums">
-                  {item.kcal} <span className="text-xs text-muted-foreground">cal</span>
+                  {item.kcal} <span className="text-sm text-muted-foreground">cal</span>
                 </span>
               </button>
             ))}

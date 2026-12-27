@@ -159,6 +159,7 @@ export interface Look {
   auto?: { day: string; night: string } // one theme for the phone's light mode and one for its dark mode (ids, as `theme`; unset = `theme`, always)
   corners?: 'soft' | 'sharp' // unset = round
   text?: 'small' | 'large' // unset = normal
+  calm?: boolean // no mountains (components/Vista); unset = drawn
   add?: QuickActionId[] // what the + button offers, in order (unset = the first five; components/quickActions.ts)
   title?: string // the achievement worn under the name (its key; features/settings/flair.ts)
   frame?: string // the rank worn as a frame around the photo (its tier's key)

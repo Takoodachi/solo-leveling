@@ -37,7 +37,7 @@ export default function ExerciseMenu({ open, onClose, block, blockIdx, isFirst, 
     <Sheet open={open} onOpenChange={o => { if (!o) onClose() }}>
       <SheetContent side="bottom" className="px-5">
         <SheetHeader className="mb-3 pr-8 text-left">
-          <SheetTitle className="text-xl">{block.exercise.name}</SheetTitle>
+          <SheetTitle className="text-lg">{block.exercise.name}</SheetTitle>
           <SheetDescription className="sr-only">What to do with this exercise</SheetDescription>
         </SheetHeader>
         <div className="flex flex-col gap-2 pb-2">

@@ -462,7 +462,7 @@ function exercisesBlock(ctx: Ctx, sets: WorkoutSetWithExercise[], unitOf: Workou
   for (const s of sets) groups.set(s.exerciseId, [...(groups.get(s.exerciseId) ?? []), s])
   if (groups.size === 0) return null
   setType(ctx, SM)
-  const sep = ' · '
+  const sep = ', '
   const items = [...groups.values()].map(group => {
     const parts = group.map(s => describeSet(s, s.exercise, unitOf(s.exerciseId), true))
     const lines: string[] = []

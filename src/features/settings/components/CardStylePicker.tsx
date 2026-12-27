@@ -48,14 +48,14 @@ export default function CardStylePicker() {
                 </span>
               </span>
             </span>
-            <span className="flex items-center justify-between gap-1 px-0.5 text-xs font-medium">
+            <span className="flex items-center justify-between gap-1 px-0.5 text-sm font-medium">
               <span className="truncate">{s.name}</span>
               {s.id === active && <Check size={14} className="shrink-0 text-primary" />}
             </span>
           </button>
         ))}
       </div>
-      <p className="px-1 text-xs text-muted-foreground">{CARD_STYLES.find(s => s.id === active)?.blurb}</p>
+      <p className="px-1 text-sm text-muted-foreground">{CARD_STYLES.find(s => s.id === active)?.blurb}</p>
     </div>
   )
 }

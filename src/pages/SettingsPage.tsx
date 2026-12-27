@@ -91,19 +91,19 @@ export default function SettingsPage() {
           <SettingsSection id="reminders" title="Reminders" summary={remindersOn ? `${remindersOn} on` : 'None on'} Icon={Bell}>
             <RemindersCard />
           </SettingsSection>
-          <SettingsSection id="units" title="Units" summary={`${unitsOf(settings).weight} · ${unitsOf(settings).height === 'cm' ? 'cm' : 'ft, in'}`} Icon={Scale}>
+          <SettingsSection id="units" title="Units" summary={`${unitsOf(settings).weight}, ${unitsOf(settings).height === 'cm' ? 'cm' : 'ft, in'}`} Icon={Scale}>
             <UnitsCard />
           </SettingsSection>
-          <SettingsSection id="workouts" title="Workouts" summary={[settings?.look?.workout === 'classic' && 'Classic screen', settings?.workoutTips === false ? 'Tips off' : 'Tips on', gymsOf(settings).length > 1 && `${gymsOf(settings).length} gyms`, music?.name].filter(Boolean).join(' · ')} Icon={Dumbbell}>
+          <SettingsSection id="workouts" title="Workouts" summary={[settings?.look?.workout === 'classic' && 'Classic screen', settings?.workoutTips === false ? 'Tips off' : 'Tips on', gymsOf(settings).length > 1 && `${gymsOf(settings).length} gyms`, music?.name].filter(Boolean).join(', ')} Icon={Dumbbell}>
             <WorkoutPrefsCard />
           </SettingsSection>
-          <SettingsSection id="theme" title="Theme" summary={`${[...new Set(dayAndNight(settings).map(t => t.name))].join(' / ')} · ${CARD_STYLES.find(s => s.id === cardStyleOf(settings?.cardStyle))?.name} cards`} Icon={Palette}>
+          <SettingsSection id="theme" title="Theme" summary={`${[...new Set(dayAndNight(settings).map(t => t.name))].join(' / ')}, ${CARD_STYLES.find(s => s.id === cardStyleOf(settings?.cardStyle))?.name} cards`} Icon={Palette}>
             <ThemePicker />
             <CardStylePicker />
             <ShapeCard />
             <WallpaperCard />
           </SettingsSection>
-          <SettingsSection id="bottom-bar" title="Bottom bar" summary={`${NAV_CHOICES[left].label} · ${NAV_CHOICES[right].label}`} Icon={PanelBottom}>
+          <SettingsSection id="bottom-bar" title="Bottom bar" summary={`${NAV_CHOICES[left].label}, ${NAV_CHOICES[right].label}`} Icon={PanelBottom}>
             <NavBarCard />
           </SettingsSection>
           <SettingsSection id="home-screen" title="Home screen" summary={`${homeWidgetsFrom(settings).length} of ${HOME_WIDGETS.length} cards shown`} Icon={LayoutGrid}>
@@ -116,12 +116,12 @@ export default function SettingsPage() {
             <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-secondary"><ClipboardList size={18} /></span>
             <span className="min-w-0 flex-1">
               <span className="block font-semibold">Setup questions</span>
-              <span className="block truncate text-xs text-muted-foreground">Answer them again to fit Home, targets and your plan</span>
+              <span className="block truncate text-sm text-muted-foreground">Answer them again to fit Home, targets and your plan</span>
             </span>
             <ChevronRight size={20} className="shrink-0 text-muted-foreground" />
           </Link>
           {isAndroidApp() && (
-            <SettingsSection id="app-icon" title="App icon" summary={shortcuts.map(id => APP_SHORTCUTS[id].label).join(' · ') || 'No shortcuts'} Icon={Smartphone}>
+            <SettingsSection id="app-icon" title="App icon" summary={shortcuts.map(id => APP_SHORTCUTS[id].label).join(', ') || 'No shortcuts'} Icon={Smartphone}>
               <AppShortcutsCard />
             </SettingsSection>
           )}
@@ -141,9 +141,9 @@ export default function SettingsPage() {
           <button
             type="button"
             onClick={() => setTaps(n => n + 1)}
-            className="mx-auto mt-3 flex items-center justify-center gap-2 text-xs text-muted-foreground"
+            className="mx-auto mt-3 flex items-center justify-center gap-2 text-sm text-muted-foreground"
           >
-            <Logo size={16} /> Solo Leveling · v{APP_VERSION}
+            <Logo size={16} /> Solo Leveling v{APP_VERSION}
           </button>
         </>
       )}

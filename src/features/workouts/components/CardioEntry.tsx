@@ -10,7 +10,7 @@ import { parsePositive, sanitizeNumeric, type BlockDraft } from '../types'
 function Field({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
   return (
     <label className="flex min-w-0 flex-col gap-1">
-      <span className="px-1 text-[0.625rem] font-semibold uppercase tracking-wider text-muted-foreground">{label}</span>
+      <span className="px-1 text-xs font-semibold text-muted-foreground">{label}</span>
       <input
         type="text"
         inputMode="decimal"
@@ -62,8 +62,8 @@ export default function CardioEntry({ block, blockIdx, setIdx, bodyKg, rated, on
       />
       <div className="flex items-center gap-3">
         <p className="min-w-0 flex-1 text-sm text-muted-foreground">
-          {[pace, kcal > 0 ? `≈ ${kcal} kcal` : null].filter(Boolean).join(' · ') || 'Enter your time to see calories'}
-          {score && <span className="block text-xs">{score}</span>}
+          {[pace, kcal > 0 ? `≈ ${kcal} kcal` : null].filter(Boolean).join(', ') || 'Enter your time to see calories'}
+          {score && <span className="block text-sm">{score}</span>}
         </p>
         {onLog && (
           <button

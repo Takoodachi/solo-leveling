@@ -73,7 +73,7 @@ export default function SettingsSearch({ query, onQuery }: Props) {
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-secondary"><r.Icon size={18} /></span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate font-medium">{r.title}</span>
-                  <span className="block truncate text-xs text-muted-foreground">{r.subtitle}</span>
+                  <span className="block truncate text-sm text-muted-foreground">{r.subtitle}</span>
                 </span>
                 <ChevronRight size={18} className="shrink-0 text-muted-foreground" />
               </button>

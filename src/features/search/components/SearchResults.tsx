@@ -41,7 +41,7 @@ export default function SearchResults({ query, groups, onPick }: Props) {
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate font-semibold">{item.title}</span>
-                  {item.subtitle && <span className="block truncate text-xs text-muted-foreground">{item.subtitle}</span>}
+                  {item.subtitle && <span className="block truncate text-sm text-muted-foreground">{item.subtitle}</span>}
                 </span>
                 <ChevronRight size={17} className="shrink-0 text-muted-foreground" />
               </button>

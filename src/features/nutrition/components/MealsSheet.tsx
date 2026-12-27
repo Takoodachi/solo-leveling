@@ -52,14 +52,14 @@ export default function MealsSheet({ open, onOpenChange, mealType, date, entries
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent side="bottom" className="px-4">
         <SheetHeader className="mb-4 text-left">
-          <SheetTitle className="text-xl">{MEAL_LABELS[mealType]} meals</SheetTitle>
+          <SheetTitle className="text-lg">{MEAL_LABELS[mealType]} meals</SheetTitle>
           <SheetDescription>Add a whole meal in one tap.</SheetDescription>
         </SheetHeader>
 
         <div className="flex flex-col gap-6">
           {entries.length > 0 && (
             <form onSubmit={e => void save(e)} className="flex flex-col gap-2">
-              <p className="eyebrow text-muted-foreground">Save this {label} · {itemCount(entries.length)}</p>
+              <p className="eyebrow text-muted-foreground">Save this {label}, {itemCount(entries.length)}</p>
               <div className="flex gap-2">
                 <Input value={name} onChange={e => setName(e.target.value)} placeholder={`e.g. Usual ${label}`} enterKeyHint="done" maxLength={40} />
                 <Button type="submit" disabled={!name.trim()}>Save</Button>
@@ -76,7 +76,7 @@ export default function MealsSheet({ open, onOpenChange, mealType, date, entries
                 <MealOptionRow
                   key={m.uuid}
                   title={m.name}
-                  subtitle={`${formatKcal(m.kcal)} cal · ${m.names}`}
+                  subtitle={`${formatKcal(m.kcal)} cal, ${m.names}`}
                   onAdd={() => void add(m.items, `“${m.name}”`)}
                   action={
                     <button type="button" onClick={() => void remove(m)} aria-label={`Delete ${m.name}`} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:text-destructive">
@@ -95,7 +95,7 @@ export default function MealsSheet({ open, onOpenChange, mealType, date, entries
                 <MealOptionRow
                   key={r.date}
                   title={capitalize(pastDayLabel(r.date, date))}
-                  subtitle={`${formatKcal(r.kcal)} cal · ${r.names}`}
+                  subtitle={`${formatKcal(r.kcal)} cal, ${r.names}`}
                   onAdd={() => void add(r.items, itemCount(r.items.length))}
                 />
               ))}

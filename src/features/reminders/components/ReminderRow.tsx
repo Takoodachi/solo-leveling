@@ -17,7 +17,7 @@ export default function ReminderRow({ def, pref, onChange }: Props) {
       <div className="flex items-center gap-3">
         <div className="min-w-0 flex-1">
           <p className="font-medium">{def.label}</p>
-          <p className="text-xs text-muted-foreground">{def.description}</p>
+          <p className="text-sm text-muted-foreground">{def.description}</p>
         </div>
         <Switch checked={pref.on} onCheckedChange={on => onChange({ ...pref, on })} aria-label={`${def.label} reminder`} />
       </div>

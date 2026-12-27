@@ -28,7 +28,7 @@ export async function renderRecapCard(recap: Recap, owner: CardOwner, current: b
   const first = owner.name.split(/\s+/)[0]
   let y = await drawHeader(ctx, colors, owner, {
     title: `${first ? `${first}’s` : 'My'} ${recap.period}`,
-    subtitle: `${periodLabel(recap.period, recap.dates[0])}${current ? ' · so far' : ''}`,
+    subtitle: `${periodLabel(recap.period, recap.dates[0])}${current ? ', so far' : ''}`,
     headline: headline(recap, { shared: true }),
   })
   y = drawTiles(ctx, y, stats(recap))

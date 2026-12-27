@@ -51,11 +51,11 @@ export default function ClassicScreen({ draft, doneSets, totalSets, rest, cardFo
               className="w-full truncate bg-transparent font-heading text-lg font-bold outline-none"
               aria-label="Workout name"
             />
-            <p className="flex items-center gap-1.5 whitespace-nowrap text-xs text-muted-foreground">
+            <p className="flex items-center gap-1.5 whitespace-nowrap text-sm text-muted-foreground">
               {editing ? (
                 <>
                   <Pencil size={12} className="shrink-0 text-primary" />
-                  <span>Editing · {format(parseISO(editing.date), 'EEE d MMM')}</span>
+                  <span>Editing, {format(parseISO(editing.date), 'EEE d MMM')}</span>
                 </>
               ) : (
                 <>

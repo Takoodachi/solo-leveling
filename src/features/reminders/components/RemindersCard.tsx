@@ -54,7 +54,7 @@ export default function RemindersCard() {
         <span className="grid size-10 shrink-0 place-items-center rounded-full bg-primary/15 text-primary"><Bell size={20} /></span>
         <div className="min-w-0 flex-1">
           <p className="font-medium">Notifications</p>
-          <p className="text-xs text-muted-foreground">{STATUS[device.state]}</p>
+          <p className="text-sm text-muted-foreground">{STATUS[device.state]}</p>
         </div>
         {canToggle && (
           <Switch
@@ -66,12 +66,12 @@ export default function RemindersCard() {
         )}
       </div>
       {anyOn && device.state === 'off' && (
-        <p className="mt-3 rounded-2xl bg-secondary px-3 py-2 text-xs text-muted-foreground">
+        <p className="mt-3 rounded-2xl bg-secondary px-3 py-2 text-sm text-muted-foreground">
           Reminders are set, but this {here} won’t show them until notifications are switched on above.
         </p>
       )}
       {pausedTill && (prefs.workout.on || prefs.stretch.on) && (
-        <p className="mt-3 rounded-2xl bg-secondary px-3 py-2 text-xs text-muted-foreground">
+        <p className="mt-3 rounded-2xl bg-secondary px-3 py-2 text-sm text-muted-foreground">
           Training is <Link to="/workouts/plan#pause" className="underline underline-offset-2">paused</Link> until {format(parseISO(pausedTill), 'EEE, MMM d')}, so workout and stretching reminders wait until then.
         </p>
       )}
@@ -80,7 +80,7 @@ export default function RemindersCard() {
           <ReminderRow key={def.kind} def={def} pref={prefs[def.kind]} onChange={next => change(def.kind, next)} />
         ))}
       </div>
-      <p className="mt-3 text-xs text-muted-foreground">
+      <p className="mt-3 text-sm text-muted-foreground">
         A reminder is skipped once you’ve logged that thing for the day. What you choose here follows your account; the switch at the top is per device.
       </p>
     </div>

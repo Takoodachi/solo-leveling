@@ -24,11 +24,11 @@ export default function LiftRankList({ ranks }: { ranks: RanksSnapshot }) {
                 <p className="truncate font-semibold">{l.name}</p>
                 <p className="shrink-0 text-sm font-semibold tabular-nums" style={{ color: ink(l.rank.tier.color) }}>{l.rank.label}</p>
               </div>
-              <p className="text-xs text-muted-foreground">
-                Best {describeBest(l.best, unit)} · {formatShortDate(l.best.date)} · {l.rank.rating} pts
+              <p className="text-sm text-muted-foreground">
+                Best {describeBest(l.best, unit)}, {formatShortDate(l.best.date)}, {l.rank.rating} pts
               </p>
               <RankProgress rank={l.rank} showLabel={false} className="mt-2" />
-              {target && <p className="mt-1.5 text-xs text-muted-foreground">Next: <span className="text-foreground">{l.rank.nextLabel}</span> at ≈ {target}</p>}
+              {target && <p className="mt-1.5 text-sm text-muted-foreground">Next: <span className="text-foreground">{l.rank.nextLabel}</span> at ≈ {target}</p>}
             </div>
           </li>
         )

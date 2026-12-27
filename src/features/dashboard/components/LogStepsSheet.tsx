@@ -42,7 +42,7 @@ export default function LogStepsSheet({ open, onOpenChange, date }: Props) {
     <Sheet open={open} onOpenChange={o => (o ? onOpenChange(true) : close())}>
       <SheetContent side="bottom" className="px-4">
         <SheetHeader className="mb-2 text-left">
-          <SheetTitle className="text-xl">Steps · {formatDisplayDate(day)}</SheetTitle>
+          <SheetTitle className="text-lg">Steps, {formatDisplayDate(day)}</SheetTitle>
           <SheetDescription>
             {burn ? `≈ ${burn.kcal.toLocaleString()} kcal at ${burn.weightKg} kg, taken off what you ate.` : 'From your phone’s health app or watch.'}
           </SheetDescription>

@@ -49,7 +49,7 @@ export default function TargetForm() {
         <div className="col-span-2 flex flex-col gap-1">
           <Label>Daily Calories</Label>
           <Input type="number" inputMode="numeric" {...register('dailyKcal', { valueAsNumber: true })} />
-          {errors.dailyKcal && <p className="text-xs text-destructive">{errors.dailyKcal.message}</p>}
+          {errors.dailyKcal && <p className="text-sm text-destructive">{errors.dailyKcal.message}</p>}
         </div>
         <div className="flex flex-col gap-1">
           <Label>Protein (g)</Label>

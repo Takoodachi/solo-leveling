@@ -23,7 +23,7 @@ export default function ProfilePage() {
   const weight = useBodyMetrics(1).metrics?.[0]?.weightKg
   const { targets } = useTargets()
   const units = useUnits()
-  const body = [settings?.goalType && GOAL[settings.goalType], settings?.heightCm && heightText(settings.heightCm, units.height), weight && bodyText(weight, units.weight)].filter(Boolean).join(' · ')
+  const body = [settings?.goalType && GOAL[settings.goalType], settings?.heightCm && heightText(settings.heightCm, units.height), weight && bodyText(weight, units.weight)].filter(Boolean).join(', ')
 
   return (
     <div className="flex flex-col gap-6">
@@ -39,7 +39,7 @@ export default function ProfilePage() {
         <SettingsSection id="body-goals" title="Body & goals" summary={body || 'Not set yet'} Icon={Ruler}>
           <BodyGoalsCard />
         </SettingsSection>
-        <SettingsSection id="targets" title="Daily targets" summary={targets ? `${targets.dailyKcal.toLocaleString()} kcal · ${targets.dailyProtein} g protein` : 'Not set yet'} Icon={Goal}>
+        <SettingsSection id="targets" title="Daily targets" summary={targets ? `${targets.dailyKcal.toLocaleString()} kcal, ${targets.dailyProtein} g protein` : 'Not set yet'} Icon={Goal}>
           <TargetsCard />
         </SettingsSection>
       </div>
