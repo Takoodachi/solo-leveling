@@ -3,7 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts'
 import { formatShortDate } from '@/lib/date'
 import ChartCard from '@/features/analytics/components/ChartCard'
-import { tooltipStyle, axisTick, dayLabel, scrub, lineCursor, ridge } from '@/features/analytics/chartStyles'
+import { axisTick, axisWidth, dayLabel, lineCursor, ridge, scrub, tooltipStyle } from '@/features/analytics/chartStyles'
 import { rankHistory } from '../computeRanks'
 import { MUSCLE_GROUPS, type MuscleGroup } from '../standards'
 import { TIERS, rankFor } from '../tiers'
@@ -64,7 +64,7 @@ export default function RankHistoryChart() {
                 tick={axisTick}
                 axisLine={false}
                 tickLine={false}
-                width={62}
+                width={axisWidth(4.25)}
                 tickFormatter={v => TIERS.find(t => t.min === v)?.name ?? String(v)}
               />
               <Tooltip

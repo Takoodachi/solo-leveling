@@ -138,7 +138,7 @@ function ScheduleLine({ day, routine, minutes, second, onClick }: { day: number;
     >
       <span className="w-9 shrink-0 text-sm font-semibold text-muted-foreground">{!second && WEEKDAY_SHORT[day]}</span>
       {Icon && <Icon size={18} className="shrink-0 text-primary" />}
-      <span className={cn('min-w-0 flex-1 truncate', routine ? 'font-semibold' : 'text-muted-foreground')}>{routine?.name ?? 'Rest'}</span>
+      <span className={cn('min-w-0 flex-1', routine ? 'font-semibold' : 'text-muted-foreground')}>{routine?.name ?? 'Rest'}</span>
       {minutes && <span className="shrink-0 text-sm tabular-nums text-muted-foreground">{minutes} min</span>}
     </button>
   )

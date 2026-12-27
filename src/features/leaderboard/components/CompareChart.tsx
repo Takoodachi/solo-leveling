@@ -3,7 +3,7 @@ import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, CartesianG
 import { formatShortDate } from '@/lib/date'
 import Segmented from '@/components/Segmented'
 import ChartCard from '@/features/analytics/components/ChartCard'
-import { tooltipStyle, axisTick, dayLabel, scrub, lineCursor } from '@/features/analytics/chartStyles'
+import { axisTick, axisWidth, dayLabel, lineCursor, scrub, tooltipStyle } from '@/features/analytics/chartStyles'
 import { TIERS, rankFor } from '@/features/ranks/tiers'
 import type { LeaderboardSnapshot } from '../types'
 
@@ -50,7 +50,7 @@ export default function CompareChart({ them, name, me }: Props) {
                   tick={axisTick}
                   axisLine={false}
                   tickLine={false}
-                  width={62}
+                  width={axisWidth(4.25)}
                   tickFormatter={v => TIERS.find(t => t.min === v)?.name ?? String(v)}
                 />
                 <Tooltip

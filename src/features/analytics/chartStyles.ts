@@ -10,6 +10,9 @@ export const tooltipStyle = {
 
 export const axisTick = { fontSize: '0.75rem', fill: 'hsl(var(--muted-foreground))' } as const
 
+/** The room an axis needs for its labels: in rem, since they grow with the text size (Recharts takes px). */
+export const axisWidth = (rem: number) => rem * parseFloat(getComputedStyle(document.documentElement).fontSize)
+
 /** A line over time, drawn as a ridge: straight from point to point, and filled under it (Recharts' `Area`). */
 export const ridge = { type: 'linear', stroke: 'hsl(var(--primary))', strokeWidth: 2.5, fill: 'hsl(var(--primary))', fillOpacity: 0.16 } as const
 

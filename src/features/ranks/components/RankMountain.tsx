@@ -12,7 +12,7 @@ const HEIGHT = 440
 const TOP = 346
 const BASE = HEIGHT - 58
 /** Where its summit is across the screen: the helmet stands on that line. */
-const SUMMIT = 0.7
+const SUMMIT = 0.68
 const HELMET = 112
 
 const high = (rating: number) => (rating / MAX_RATING) * TOP
@@ -67,11 +67,11 @@ export default function RankMountain({ rank, show = true, words, children }: Pro
         <>
           {/* A veil the names read on */}
           <span className="tier-veil absolute right-0 top-0 h-[20.5rem] w-32" />
-          <span className="absolute -translate-x-1/2" style={{ left: `${SUMMIT * 100}%`, top: Math.max(-8, topOf(rank?.rating ?? 40) - HELMET + 6) }}>{helmet(HELMET)}</span>
-          <ol aria-hidden="true" className="text-xs font-semibold">
+          <span className="absolute origin-bottom -translate-x-1/2 max-[399px]:scale-[0.82]" style={{ left: `${SUMMIT * 100}%`, top: Math.max(-8, topOf(rank?.rating ?? 40) - HELMET + 6) }}>{helmet(HELMET)}</span>
+          <ol aria-hidden="true" className="text-[12px] font-semibold">
             {TIERS.slice(1).map(t => (
-              <li key={t.key} className={cn('absolute right-5 flex -translate-y-1/2 items-center gap-2', t === rank?.tier ? 'text-foreground' : 'text-foreground/70')} style={{ top: topOf(t.min) }}>
-                {t.name}<span className="h-px w-3 bg-foreground/50" />
+              <li key={t.key} className={cn('absolute right-1.5 flex -translate-y-1/2 items-center gap-1.5 min-[400px]:right-3 min-[400px]:gap-2', t === rank?.tier ? 'text-foreground' : 'text-foreground/70')} style={{ top: topOf(t.min) }}>
+                {t.name}<span className="h-px w-1.5 bg-foreground/50 min-[400px]:w-2.5" />
               </li>
             ))}
           </ol>
@@ -84,7 +84,7 @@ export default function RankMountain({ rank, show = true, words, children }: Pro
         {show && calm && (
           <div className="mt-3">
             <div className="flex items-center gap-5">{helmet(104)}<div className="min-w-0">{words}</div></div>
-            {rank && <TierProgress rank={rank} className="mt-4" />}
+            {rank && <TierProgress rank={rank} showLabel={false} className="mt-4" />}
           </div>
         )}
       </div>

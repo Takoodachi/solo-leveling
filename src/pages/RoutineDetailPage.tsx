@@ -6,6 +6,7 @@ import FullScreen from '@/components/FullScreen'
 import Vista, { OnTop } from '@/components/Vista'
 import { Button } from '@/components/ui/button'
 import { db } from '@/db'
+import { cn } from '@/lib/utils'
 import { estimateKcal, routineMet } from '@/lib/workoutMath'
 import { routineAims } from '@/features/workouts/aims'
 import { WEEKDAY_SHORT, WEEK_ORDER } from '@/features/workouts/categories'
@@ -15,6 +16,7 @@ import { useActiveWorkout } from '@/features/workouts/hooks/useActiveWorkout'
 import RoutineExercises from '@/features/workouts/components/RoutineExercises'
 import { PEAK_LABELS, routinePeaks, SCENE, sceneOfPeaks } from '@/features/workouts/routineRange'
 import { useShareRoutineLink } from '@/features/leaderboard/useShareRoutineLink'
+import { useCalm } from '@/hooks/useCalm'
 import { useGoBack } from '@/hooks/useGoBack'
 import { toneStyle, usePhotoTone } from '@/features/workouts/photoTone'
 
@@ -22,6 +24,7 @@ export default function RoutineDetailPage() {
   const { id } = useParams()
   const navigate = useNavigate()
   const goBack = useGoBack('/workouts')
+  const calm = useCalm()
   const data = useRoutineOrTemplate(id)
   const image = data && 'image' in data.routine ? data.routine.image : undefined
   // The title and buttons in colours that read over the routine's photo
@@ -82,7 +85,7 @@ export default function RoutineDetailPage() {
         </div>
       </Vista>
 
-      <div className="relative -mt-4">
+      <div className={cn('relative', calm ? 'mt-6' : '-mt-4')}>
         <RoutineExercises routine={routine} read={read} exerciseMap={exerciseMap} />
       </div>
 

@@ -4,8 +4,10 @@ import { Trophy } from 'lucide-react'
 import PageHeader from '@/components/PageHeader'
 import SectionHeader from '@/components/SectionHeader'
 import Tabs from '@/components/Tabs'
+import { useCalm } from '@/hooks/useCalm'
 import { useIsNavTab } from '@/hooks/useNavTabs'
 import { usePageTab } from '@/hooks/usePageTab'
+import { cn } from '@/lib/utils'
 import { useRanks } from '@/features/ranks/useRanks'
 import type { MuscleRegion } from '@/features/ranks/standards'
 import RankMountain from '@/features/ranks/components/RankMountain'
@@ -41,6 +43,7 @@ const SECTION_TAB: Record<string, Tab> = {
 
 export default function RanksPage() {
   const ranks = useRanks()
+  const calm = useCalm()
   const [selected, setSelected] = useState<MuscleRegion | null>(null)
   const region = ranks?.regions.find(r => r.key === selected) ?? null
   const unit = useUnits(s => s.weight)
@@ -60,7 +63,7 @@ export default function RanksPage() {
         show={ranks?.status === 'ready' && tab === 'overview'}
         words={ranks && (
           <>
-            <h2 className="text-[2.125rem] font-bold leading-none">{ranks.overall?.label ?? 'Unranked'}</h2>
+            <h2 className="text-[min(2.125rem,8.3vw)] font-bold leading-none">{ranks.overall?.label ?? 'Unranked'}</h2>
             <div className="mt-2 text-sm tabular-nums text-foreground/75">
               {ranks.overall
                 ? <>{ranks.overall.rating} of {MAX_RATING.toLocaleString()}<ToNext rank={ranks.overall} className="text-foreground/75" /></>
@@ -80,7 +83,7 @@ export default function RanksPage() {
           <div key={tab} className="flex animate-fade-in flex-col gap-8">
           {tab === 'overview' && (
             <>
-              <section id="muscle-rankings" className="relative -mt-8">
+              <section id="muscle-rankings" className={cn('relative', !calm && '-mt-8')}>
                 <SectionHeader actionLabel="Bodygraph" onAction={() => document.getElementById('bodygraph')?.scrollIntoView({ behavior: 'smooth' })}>By muscle</SectionHeader>
                 <MuscleRankings ranks={ranks} selected={selected} onSelect={setSelected} />
               </section>

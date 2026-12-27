@@ -35,7 +35,7 @@ export function ToNext({ rank, className }: { rank: RankInfo; className?: string
  * each division starts, and is never drawn empty: what the research on progress bars agrees helps
  * (a goal in sight, small steps, a start already made).
  */
-export function TierProgress({ rank, className }: { rank: RankInfo; className?: string }) {
+export function TierProgress({ rank, showLabel = true, className }: { rank: RankInfo; showLabel?: boolean; className?: string }) {
   const { lo, hi, next, divisions } = tierSpan(rank)
   // A little is always filled: right after a rank-up an empty slope reads as "nothing done"
   const at = Math.min(1, Math.max(0.04, (rank.rating - lo) / (hi - lo)))
@@ -56,10 +56,12 @@ export function TierProgress({ rank, className }: { rank: RankInfo; className?: 
           <span key={d} className="absolute inset-y-0 w-0.5 bg-background/70" style={{ left: `${((i + 1) / divisions.length) * 100}%` }} />
         ))}
       </div>
-      <div className="mt-1 flex justify-between gap-3 text-sm">
-        <ToNext rank={rank} />
-        <span className="font-semibold" style={{ color: next ? ink(next.color) : undefined }}>{next?.name ?? 'Max'}</span>
-      </div>
+      {showLabel && (
+        <div className="mt-1 flex justify-between gap-3 text-sm">
+          <ToNext rank={rank} />
+          <span className="font-semibold" style={{ color: next ? ink(next.color) : undefined }}>{next?.name ?? 'Max'}</span>
+        </div>
+      )}
     </div>
   )
 }

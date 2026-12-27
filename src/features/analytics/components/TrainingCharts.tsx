@@ -7,7 +7,7 @@ import { formatVolume } from '@/lib/workoutMath'
 import { shownWeight } from '@/features/workouts/units'
 import { inUnit, useUnits } from '@/features/settings/units'
 import { useWeeklyVolume, useLiftedExercises, useOneRmHistory } from '../hooks/useTrainingAnalytics'
-import { tooltipStyle, axisTick, compactNumber, dayLabel, scrub, lineCursor, barCursor, ridge } from '../chartStyles'
+import { axisTick, axisWidth, barCursor, compactNumber, dayLabel, lineCursor, ridge, scrub, tooltipStyle } from '../chartStyles'
 import ChartCard from './ChartCard'
 import PeakBar from './PeakBar'
 import LiftPicker from './LiftPicker'
@@ -29,7 +29,7 @@ export function WeeklyVolumeCard() {
               <BarChart data={weeks.map(w => ({ ...w, kg: w.volume, volume: inUnit(w.volume, unit) }))} margin={{ top: 4, right: 0, left: -8, bottom: 0 }} barCategoryGap={0}>
                 <CartesianGrid vertical={false} stroke="hsl(var(--border))" strokeDasharray="3 5" />
                 <XAxis dataKey="label" tick={axisTick} axisLine={false} tickLine={false} interval={1} />
-                <YAxis tick={axisTick} axisLine={false} tickLine={false} width={44} tickFormatter={compactNumber} />
+                <YAxis tick={axisTick} axisLine={false} tickLine={false} width={axisWidth(2.75)} tickFormatter={compactNumber} />
                 <Tooltip
                   {...scrub}
                   cursor={barCursor}
@@ -88,7 +88,7 @@ export function OneRmCard() {
                 <AreaChart data={(points ?? []).map(p => ({ ...p, label: formatShortDate(p.date), est1RM: Math.round(inUnit(p.est1RM, unit) * 10) / 10, topWeight: shownWeight(p.topWeight, unit) }))} margin={{ top: 8, right: 8, left: -8, bottom: 0 }}>
                   <CartesianGrid vertical={false} stroke="hsl(var(--border))" strokeDasharray="3 5" />
                   <XAxis dataKey="label" tick={axisTick} axisLine={false} tickLine={false} interval="preserveStartEnd" />
-                  <YAxis domain={['auto', 'auto']} tick={axisTick} axisLine={false} tickLine={false} width={40} />
+                  <YAxis domain={['auto', 'auto']} tick={axisTick} axisLine={false} tickLine={false} width={axisWidth(2.5)} />
                   <Tooltip
                     {...scrub}
                     cursor={lineCursor}

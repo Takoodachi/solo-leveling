@@ -3,7 +3,7 @@ import {
 } from 'recharts'
 import AfterSlide from '@/components/AfterSlide'
 import { formatDayDate, formatShortDate } from '@/lib/date'
-import { axisTick, compactNumber, scrub, barCursor } from '../chartStyles'
+import { axisTick, axisWidth, barCursor, compactNumber, scrub } from '../chartStyles'
 import type { MacroDay } from '../hooks/useAnalyticsData'
 
 interface Props {
@@ -39,27 +39,26 @@ function CustomTooltip({ active, payload }: TooltipProps) {
 
 export default function MacroAdherenceChart({ data, targetKcal }: Props) {
   const chartData = data.map(p => ({ ...p, dateLabel: formatShortDate(p.date) }))
-  const tickInterval = data.length > 14 ? Math.ceil(data.length / 7) - 1 : 0
   const hasNet = data.some(p => p.netKcal != null)
 
   return (
     <div aria-label="Macro adherence">
       <AfterSlide className="h-[240px]">
         <ResponsiveContainer width="100%" height={240}>
-          <ComposedChart data={chartData} margin={{ top: 10, right: 0, left: -8, bottom: 0 }} barCategoryGap="18%">
+          <ComposedChart data={chartData} margin={{ top: 10, right: 6, left: -8, bottom: 0 }} barCategoryGap="18%">
             <CartesianGrid vertical={false} stroke="hsl(var(--border))" strokeDasharray="3 5" />
             <XAxis
               dataKey="dateLabel"
               tick={axisTick}
               tickLine={false}
               axisLine={false}
-              interval={tickInterval}
+              interval="equidistantPreserveStart"
             />
             <YAxis
               tick={axisTick}
               tickLine={false}
               axisLine={false}
-              width={44}
+              width={axisWidth(2.75)}
               tickFormatter={compactNumber}
             />
             <Tooltip {...scrub} content={<CustomTooltip />} cursor={barCursor} />

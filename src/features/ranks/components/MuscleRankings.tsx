@@ -38,7 +38,7 @@ export default function MuscleRankings({ ranks, selected, onSelect }: Props) {
                   <Peak width={54} height={g.rank ? Math.max(10, g.rank.rating * 0.082) : 26} plan={!g.rank} />
                 </span>
               </span>
-              <span className={cn('mt-1.5 whitespace-nowrap rounded-full px-1 text-xs font-semibold', isOpen && 'text-primary')}>{g.label}</span>
+              <span className={cn('mt-1.5 whitespace-nowrap rounded-full px-1 text-[12px] font-semibold', isOpen && 'text-primary')}>{g.label}</span>
             </button>
           )
         })}

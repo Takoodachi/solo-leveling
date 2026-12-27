@@ -9,7 +9,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import DatePicker from '@/components/DatePicker'
 import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, Tooltip, ReferenceLine } from 'recharts'
-import { axisTick, tooltipStyle, dayLabel, scrub, lineCursor, ridge } from '@/features/analytics/chartStyles'
+import { axisTick, axisWidth, dayLabel, lineCursor, ridge, scrub, tooltipStyle } from '@/features/analytics/chartStyles'
 import { useBodyMetrics } from './useBodyMetrics'
 import { today, formatShortDate, toDateStr } from '@/lib/date'
 import { goalProjection, weightSlope, withTrend, type GoalProjection } from '@/lib/weightTrend'
@@ -130,7 +130,7 @@ export default function WeightLogPage() {
           <ResponsiveContainer width="100%" height={190}>
             <AreaChart data={chartData} margin={{ top: 6, right: 6, left: -8, bottom: 0 }}>
               <XAxis dataKey="label" tick={axisTick} tickLine={false} axisLine={false} interval="preserveStartEnd" />
-              <YAxis tick={axisTick} tickLine={false} axisLine={false} domain={['auto', 'auto']} width={40} />
+              <YAxis tick={axisTick} tickLine={false} axisLine={false} domain={['auto', 'auto']} width={axisWidth(2.5)} />
               <Tooltip {...scrub} cursor={lineCursor} contentStyle={tooltipStyle} labelFormatter={dayLabel} formatter={(v, key) => [`${v} ${unit}`, key === 'trend' ? 'Trend' : 'Weigh-in']} />
               <Area {...ridge} dataKey="trend" />
               <Area dataKey="weight" stroke="none" fill="none" dot={{ r: 2.5, fill: 'hsl(var(--muted-foreground))', fillOpacity: 1, strokeWidth: 0 }} activeDot={{ r: 4 }} isAnimationActive={false} />

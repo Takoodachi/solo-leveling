@@ -44,7 +44,7 @@ export default function MonthGrid({ month, onMonth, min, max, day }: Props) {
           onClick={() => setYear(year == null ? first.getFullYear() : null)}
           aria-expanded={year != null}
           aria-label={year == null ? `${format(first, 'MMMM yyyy')}: pick another month` : `${year}: back to the days`}
-          className="press flex h-11 items-center gap-1 rounded-full px-3 font-heading text-lg font-bold hover:bg-accent"
+          className="press flex h-11 items-center gap-1 whitespace-nowrap rounded-full px-1.5 font-heading text-lg font-bold hover:bg-accent"
         >
           <span aria-live="polite">{year ?? format(first, 'MMMM yyyy')}</span>
           <ChevronDown size={16} className={cn('text-muted-foreground transition-transform duration-200', year != null && 'rotate-180')} />

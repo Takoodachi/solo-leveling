@@ -60,7 +60,7 @@ export default function FriendPage() {
         rank={overall}
         words={
           <>
-            <h2 className="text-[2.125rem] font-bold leading-none">{overall?.label ?? 'Unranked'}</h2>
+            <h2 className="text-[min(2.125rem,8.3vw)] font-bold leading-none">{overall?.label ?? 'Unranked'}</h2>
             <WornTitle flair={s} className="mt-1.5" />
             <p className="mt-1.5 text-sm tabular-nums text-foreground/75">
               {overall && <>{overall.rating} of {MAX_RATING.toLocaleString()}<br /></>}

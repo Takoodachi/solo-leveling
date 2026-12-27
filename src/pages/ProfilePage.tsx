@@ -27,7 +27,7 @@ export default function ProfilePage() {
       <ProfileCard />
       <div className="flex flex-col gap-1.5">
         <RankSummaryCard />
-        <LeaderboardCard />
+        <div className="mt-2.5"><LeaderboardCard /></div>
         <ShortcutsCard />
       </div>
       <AchievementsSection />

@@ -6,7 +6,7 @@ import { useBodyMetrics } from '@/features/bodyMetrics/useBodyMetrics'
 import { withTrend } from '@/lib/weightTrend'
 import { useSettings } from '@/features/settings/hooks/useSettings'
 import { useStepsHistory } from '../hooks/useTrainingAnalytics'
-import { tooltipStyle, axisTick, compactNumber, dayLabel, scrub, lineCursor, barCursor, ridge } from '../chartStyles'
+import { axisTick, axisWidth, barCursor, compactNumber, dayLabel, lineCursor, ridge, scrub, tooltipStyle } from '../chartStyles'
 import ChartCard from './ChartCard'
 import PeakBar from './PeakBar'
 import { bodyText, bodyWeight, inUnit, useUnits } from '@/features/settings/units'
@@ -36,7 +36,7 @@ export function WeightTrendCard() {
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={data} margin={{ top: 6, right: 4, left: -8, bottom: 0 }}>
                 <XAxis dataKey="label" tick={axisTick} axisLine={false} tickLine={false} interval="preserveStartEnd" />
-                <YAxis domain={['auto', 'auto']} tick={axisTick} axisLine={false} tickLine={false} width={40} />
+                <YAxis domain={['auto', 'auto']} tick={axisTick} axisLine={false} tickLine={false} width={axisWidth(2.5)} />
                 <Tooltip {...scrub} cursor={lineCursor} contentStyle={tooltipStyle} labelFormatter={dayLabel} formatter={(v, key) => [`${v} ${unit}`, key === 'trend' ? 'Trend' : 'Weigh-in']} />
                 <Area {...ridge} dataKey="trend" />
                 <Area dataKey="weight" stroke="none" fill="none" dot={{ r: 2.5, fill: 'hsl(var(--muted-foreground))', fillOpacity: 1, strokeWidth: 0 }} activeDot={{ r: 4 }} isAnimationActive={false} />
@@ -66,7 +66,7 @@ export function StepsCard() {
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={data} margin={{ top: 4, right: 0, left: -8, bottom: 0 }} barCategoryGap={0}>
               <XAxis dataKey="label" tick={axisTick} axisLine={false} tickLine={false} interval={3} />
-              <YAxis tick={axisTick} axisLine={false} tickLine={false} width={40} tickFormatter={compactNumber} />
+              <YAxis tick={axisTick} axisLine={false} tickLine={false} width={axisWidth(2.5)} tickFormatter={compactNumber} />
               <Tooltip {...scrub} cursor={barCursor} contentStyle={tooltipStyle} labelFormatter={dayLabel} formatter={v => [Number(v).toLocaleString(), 'Steps']} />
               <Bar dataKey="steps" shape={<PeakBar />}>
                 {data.map((d, i) => <Cell key={d.date} fill={i === data.length - 1 ? 'hsl(var(--primary))' : 'hsl(var(--foreground) / 0.6)'} />)}

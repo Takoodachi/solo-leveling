@@ -55,10 +55,10 @@ export default function Highlights({ entries, canHighFive }: { entries: Leaderbo
             <Link to={profileLink(h.who)} className="press flex min-w-0 flex-1 items-center gap-3 py-3">
               <RankBadge tier={rank.tier.key} division={rank.division} size={34} />
               <span className="min-w-0 flex-1">
-                <span className="block truncate">
+                <span className="block leading-snug">
                   <b>{h.who.me ? 'You' : h.who.name}</b>, {h.name}
                 </span>
-                <span className="block truncate text-sm text-muted-foreground">
+                <span className="block text-sm text-muted-foreground">
                   {h.kind === 'lift' ? sharedSetText(h.set, h.detail, unit) : h.detail}, <span style={{ color: ink(rank.tier.color) }}>{rank.label}</span>
                 </span>
                 {senders.length > 0 && (

@@ -21,14 +21,14 @@ export default function LiftRankList({ ranks }: { ranks: RanksSnapshot }) {
             <RankBadge tier={l.rank.tier.key} division={l.rank.division} size={44} />
             <div className="min-w-0 flex-1">
               <div className="flex items-baseline justify-between gap-2">
-                <p className="truncate font-semibold">{l.name}</p>
+                <p className="text-balance font-semibold leading-snug">{l.name}</p>
                 <p className="shrink-0 text-sm font-semibold tabular-nums" style={{ color: ink(l.rank.tier.color) }}>{l.rank.label}</p>
               </div>
               <p className="text-sm text-muted-foreground">
-                {describeBest(l.best, unit)} on {formatShortDate(l.best.date)}, {l.rank.rating} points
+                {describeBest(l.best, unit)} on {formatShortDate(l.best.date)}, {l.rank.rating}&nbsp;points
               </p>
               <RankProgress rank={l.rank} showLabel={false} className="mt-1.5" />
-              {target && <p className="mt-1.5 text-sm text-muted-foreground"><span className="text-foreground">{l.rank.nextLabel}</span> at about {target}</p>}
+              {target && <p className="mt-1.5 text-sm text-muted-foreground"><span className="text-foreground">{l.rank.nextLabel}</span> at about <span className="whitespace-nowrap">{target}</span></p>}
             </div>
           </li>
         )

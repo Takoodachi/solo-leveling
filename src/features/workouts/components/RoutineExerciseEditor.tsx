@@ -44,7 +44,7 @@ export default function RoutineExerciseEditor({ item, exercise, isFirst, isLast,
         onClick={() => exercise && onShowInfo(exercise)}
         className="flex min-h-9 min-w-0 flex-1 select-none items-center gap-1.5 text-left font-semibold [-webkit-touch-callout:none]"
       >
-        <span className="truncate">{exercise?.name ?? 'Unknown exercise'}</span>
+        <span className="text-balance leading-snug">{exercise?.name ?? 'Unknown exercise'}</span>
         {exercise && <Info size={14} className="shrink-0 text-muted-foreground" />}
       </button>
       <button type="button" className={iconBtn} disabled={isFirst} onClick={() => onMove(-1)} aria-label="Move up"><ArrowUp size={16} /></button>

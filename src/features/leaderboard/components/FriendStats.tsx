@@ -19,7 +19,7 @@ export function TopLifts({ s }: { s: LeaderboardSnapshot }) {
           <li key={l.name} className="flex items-center gap-3 py-3">
             <RankBadge tier={rank.tier.key} division={rank.division} size={36} />
             <span className="min-w-0 flex-1">
-              <span className="block truncate font-semibold">{l.name}</span>
+              <span className="block font-semibold leading-snug">{l.name}</span>
               <span className="block text-sm text-muted-foreground">{sharedSetText(l.set, l.best, unit)}, {formatShortDate(l.date)}</span>
             </span>
             <span className="shrink-0 text-sm font-semibold" style={{ color: ink(rank.tier.color) }}>{rank.label}</span>

@@ -15,12 +15,13 @@ export default function WorkoutHistoryRow({ workout, showYear = false }: { worko
       </span>
       <span className="min-w-0 flex-1">
         <span className="block truncate font-semibold">{workout.name ?? 'Workout'}</span>
-        <span className="block truncate text-sm text-muted-foreground">
+        <span className="block text-balance text-sm text-muted-foreground">
+          {/* (a number stays with its word when the line wraps) */}
           {[
-            workout.exerciseNames.length === 1 ? workout.exerciseNames[0] : `${workout.exerciseNames.length} exercises`,
-            workout.liftSetCount > 0 ? `${workout.liftSetCount} sets` : null,
+            workout.exerciseNames.length === 1 ? workout.exerciseNames[0] : `${workout.exerciseNames.length}\u00a0exercises`,
+            workout.liftSetCount > 0 ? `${workout.liftSetCount}\u00a0sets` : null,
             workout.distanceKm > 0 ? formatKm(workout.distanceKm) : null,
-            `${workout.durationMin} min`,
+            `${workout.durationMin}\u00a0min`,
           ].filter(Boolean).join(', ')}
         </span>
       </span>
