@@ -464,11 +464,6 @@
   .color-slider:focus-visible {
     box-shadow: 0 0 0 2px hsl(var(--ring));
   }
-  /* A progress ring's arc (ProgressRing; its length is measured as 1): moved, not redrawn, when
-     the number changes. Filling it when the app is opened is hooks/useRise. */
-  .ring-arc {
-    transition: stroke-dasharray 0.7s ease-out;
-  }
   /* What a press looks like (the consistency pass, November 2026), so everything tappable answers
      the same way: a card or a tile settles in a little (every link or button that is a card gets it
      without asking), and a row in a list lights up. Buttons have their own (ui/button), icon

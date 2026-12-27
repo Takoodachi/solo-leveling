@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import { parseISO } from 'date-fns'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { workoutsById } from '@/db/read'
 import { toDateStr } from '@/lib/date'
@@ -14,10 +15,10 @@ export function useYearRange(now: Date, height: number) {
     return { mine: weekMinutes(all, year), last: weekMinutes(all, year - 1), workouts: count(year), lastWorkouts: count(year - 1) }
   }, [year])
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps -- `day` stands for `now`, which is new every minute
   return useMemo(() => {
     if (!weeks) return undefined
-    const week = weekOf(now)
-    return { ...weeks, key: `${year}-${week}`, minutes: weeks.mine[week], scene: (minutes = weeks.mine[week]) => yearScene(weeks.mine.map((m, i) => (i === week ? minutes : m)), weeks.last, now, height) }
-  }, [weeks, day, height])
+    const today = parseISO(day) // (`now` is new every minute, the picture only every day)
+    const week = weekOf(today)
+    return { ...weeks, key: `${year}-${week}`, minutes: weeks.mine[week], scene: (minutes = weeks.mine[week]) => yearScene(weeks.mine.map((m, i) => (i === week ? minutes : m)), weeks.last, today, height) }
+  }, [weeks, day, year, height])
 }

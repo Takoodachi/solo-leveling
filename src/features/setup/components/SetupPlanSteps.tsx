@@ -7,7 +7,7 @@ import { fieldsOf, setupTargets, typedTargets, type TargetFields } from '../setu
 import { lead, title, type StepProps } from './SetupSteps'
 
 const choice = (on: boolean) =>
-  cn('flex min-h-14 w-full flex-col justify-center rounded-2xl px-4 py-3 text-left transition-colors', on ? 'picked' : 'bg-card')
+  cn('press flex min-h-14 w-full flex-col justify-center rounded-2xl px-4 py-3 text-left', on ? 'picked' : 'bg-card')
 
 /** Whether they follow a plan already; if not, one made from the templates, on the days they pick. */
 export function PlanStep({ form, onChange }: StepProps) {
@@ -41,7 +41,7 @@ export function PlanStep({ form, onChange }: StepProps) {
                 type="button"
                 aria-pressed={form.days.includes(d)}
                 onClick={() => toggleDay(d)}
-                className={cn('h-11 rounded-2xl text-sm font-semibold', form.days.includes(d) ? 'picked' : 'bg-card text-muted-foreground')}
+                className={cn('press h-11 rounded-2xl text-sm font-semibold', form.days.includes(d) ? 'picked' : 'bg-card text-muted-foreground')}
               >
                 {WEEKDAY_SHORT[d].slice(0, 2)}
               </button>
@@ -89,7 +89,7 @@ export function TargetsStep({ form, onChange }: StepProps) {
           Use the suggested ones ({suggested.dailyKcal.toLocaleString()} kcal)
         </button>
       )}
-      <p className="mt-4 rounded-2xl bg-card px-4 py-3 text-sm text-muted-foreground">Walking is counted on top, day by day. Change these any time in Profile → Daily targets.</p>
+      <p className="mt-4 text-sm text-muted-foreground">Walking is counted on top, day by day. Change these any time in Profile, under Daily targets.</p>
     </>
   )
 }

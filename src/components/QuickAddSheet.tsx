@@ -57,17 +57,17 @@ export default function QuickAddSheet({ open, onOpenChange }: Props) {
   return (
     <>
       <Sheet open={open} onOpenChange={change}>
-        <SheetContent side="bottom" className="max-h-[90dvh] overflow-y-auto px-4">
+        <SheetContent side="bottom" className="max-h-[90dvh] overflow-y-auto">
           <SheetHeader className="mb-2 text-left">
-            <SheetTitle className="text-lg">{customizing ? 'Your + button' : 'Quick add'}</SheetTitle>
+            <SheetTitle>{customizing ? 'Your + button' : 'Quick add'}</SheetTitle>
             <div className="flex items-center justify-between gap-3">
               <SheetDescription>{customizing ? 'Drag to reorder, switch off what you don’t use.' : 'What do you want to log?'}</SheetDescription>
               <button type="button" onClick={() => setCustomizing(!customizing)} className="eyebrow -my-3 shrink-0 py-3 pl-2 text-primary">{customizing ? 'Done' : 'Customize'}</button>
             </div>
           </SheetHeader>
           {customizing ? <QuickActionsEditor /> : (
-            <div className="flex flex-col gap-2">
-              {!ids.length && <p className="rounded-2xl bg-secondary px-4 py-5 text-sm text-muted-foreground">Nothing here yet. Tap Customize to pick what the + button offers.</p>}
+            <div className="rows -mx-5">
+              {!ids.length && <p className="py-5 text-sm text-muted-foreground">Nothing here yet. Tap Customize to pick what the + button offers.</p>}
               {ids.map(id => {
                 const { label, hint, Icon } = about(id)
                 return (
@@ -75,11 +75,9 @@ export default function QuickAddSheet({ open, onOpenChange }: Props) {
                     key={id}
                     type="button"
                     onClick={() => { onOpenChange(false); run(id) }}
-                    className="press flex items-center gap-4 rounded-2xl bg-secondary px-4 py-3.5 text-left hover:bg-accent"
+                    className="press-row flex w-full items-center gap-4 py-3.5 text-left"
                   >
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary">
-                      <Icon size={22} />
-                    </span>
+                    <Icon size={24} className="shrink-0 text-primary" aria-hidden="true" />
                     <span className="min-w-0 flex-1">
                       <span className="block font-semibold">{label}</span>
                       <span className="block text-sm text-muted-foreground">{hint}</span>

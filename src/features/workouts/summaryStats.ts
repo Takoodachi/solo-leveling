@@ -1,4 +1,4 @@
-import type { WeightUnit, WorkoutWithSets } from '@/types'
+import type { WeightUnit, WorkoutSetWithExercise, WorkoutWithSets } from '@/types'
 import { formatVolume, totalReps, totalVolume } from '@/lib/workoutMath'
 import { formatClock, formatKm } from '@/lib/cardio'
 import { kindLabel } from './setKinds'
@@ -37,6 +37,17 @@ export function summaryStats(workout: WorkoutWithSets, unit: WeightUnit, { share
     if (km > 0) stats.push(['Distance', formatKm(km)])
   }
   return stats
+}
+
+/** A workout's sets by exercise, in the order they were done in. */
+export function groupByExercise(sets: WorkoutSetWithExercise[]): { name: string; sets: WorkoutSetWithExercise[] }[] {
+  const groups: { name: string; sets: WorkoutSetWithExercise[] }[] = []
+  for (const s of sets) {
+    const g = groups.find(x => x.name === s.exercise.name)
+    if (g) g.sets.push(s)
+    else groups.push({ name: s.exercise.name, sets: [s] })
+  }
+  return groups
 }
 
 /** What carried the sets on: "+ 2 drop sets", "+ 3 more" for a mix (setKinds.ts). */

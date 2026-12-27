@@ -67,7 +67,7 @@ export function rgbOf(hsl: string): RGB {
   return [f(0), f(8), f(4)]
 }
 
-const rgbOfHex = (hex: string): RGB => [parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)]
+export const rgbOfHex = (hex: string): RGB => [parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)]
 
 export const mixRgb = (a: RGB, b: RGB, t: number): RGB => {
   const k = clamp01(t)
@@ -75,6 +75,14 @@ export const mixRgb = (a: RGB, b: RGB, t: number): RGB => {
 }
 
 export const rgbCss = (c: RGB, alpha = 1) => `rgb(${Math.round(c[0])} ${Math.round(c[1])} ${Math.round(c[2])} / ${alpha})`
+
+/** A theme's colours, as what a range is painted with. */
+export const paintOf = (mode: 'dark' | 'light', vars: Record<'background' | 'foreground' | 'primary', string>): Paint => ({
+  dark: mode === 'dark',
+  bg: rgbOf(vars.background),
+  fg: rgbOf(vars.foreground),
+  accent: rgbOf(vars.primary),
+})
 
 /** How high the range is at a point of the ground (`x` a share of the width, `z` as in Summit), before its rocks. */
 function heightAt(summits: Summit[], spurs: [number, number][], depth: number, x: number, z: number): number {
@@ -212,4 +220,33 @@ export function drawRange(ctx: CanvasRenderingContext2D, width: number, range: R
     const [a, b, c, d] = [mesh[j][i], mesh[j][i + 1], mesh[j + 1][i], mesh[j + 1][i + 1]]
     if (j % 2) { face(a, b, c); face(b, d, c) } else { face(a, b, d); face(a, d, c) }
   }
+}
+
+/** Ranges, back to front, on a canvas of their own. From `fade` of the height down their foot runs out into whatever is behind it. */
+export function drawRanges(width: number, height: number, scale: number, ranges: Range[], fade: number | undefined, paint: Paint): HTMLCanvasElement {
+  const picture = document.createElement('canvas')
+  picture.width = Math.round(width * scale)
+  picture.height = Math.round(height * scale)
+  const ctx = picture.getContext('2d')
+  if (!ctx) return picture
+  ctx.scale(scale, scale)
+  for (const range of ranges) drawRange(ctx, width, range, paint)
+  if (fade != null) {
+    const out = ctx.createLinearGradient(0, height * fade, 0, height)
+    out.addColorStop(0, 'transparent')
+    out.addColorStop(1, '#000')
+    ctx.globalCompositeOperation = 'destination-out'
+    ctx.fillStyle = out
+    ctx.fillRect(0, height * fade, width, height * (1 - fade))
+  }
+  return picture
+}
+
+/** The sky over a range, for a picture to send: `.sky` in index.css, drawn. */
+export function drawSky(ctx: CanvasRenderingContext2D, width: number, height: number, { dark, bg, accent }: Paint): void {
+  const sky = ctx.createLinearGradient(0, 0, 0, height)
+  const stops: [number, number][] = [[0, 0], [0.46, dark ? 0.14 : 0.07], [0.78, dark ? 0.4 : 0.3], [1, 0]]
+  for (const [at, share] of stops) sky.addColorStop(at, rgbCss(mixRgb(bg, accent, share)))
+  ctx.fillStyle = sky
+  ctx.fillRect(0, 0, width, height)
 }

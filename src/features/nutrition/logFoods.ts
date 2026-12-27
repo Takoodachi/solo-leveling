@@ -35,7 +35,7 @@ export async function logFoods(entries: NewFoodLog[]): Promise<string[]> {
     .then(async () => {
       if (forToday) {
         for (const label of await checkDailyTargetsAndGrant(day)) {
-          toast.success(`Hit your daily ${label} — +XP`, { icon: '🎯' })
+          toast.success(`Daily ${label} reached: +XP`, { icon: '🎯' })
         }
       }
       await announceAchievements(await evaluateAchievements())
@@ -68,7 +68,7 @@ export async function updateFoodLog(uuid: string, servings: number, mealType: Me
   await db.foodLog.update(uuid, { servings, mealType, updatedAt: Date.now(), syncPending: true })
   if (log.date === today()) {
     for (const label of await checkDailyTargetsAndGrant(log.date)) {
-      toast.success(`Hit your daily ${label} — +XP`, { icon: '🎯' })
+      toast.success(`Daily ${label} reached: +XP`, { icon: '🎯' })
     }
   }
   requestSync()

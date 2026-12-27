@@ -40,11 +40,11 @@ export default function LogStepsSheet({ open, onOpenChange, date }: Props) {
 
   return (
     <Sheet open={open} onOpenChange={o => (o ? onOpenChange(true) : close())}>
-      <SheetContent side="bottom" className="px-4">
-        <SheetHeader className="mb-2 text-left">
-          <SheetTitle className="text-lg">Steps, {formatDisplayDate(day)}</SheetTitle>
+      <SheetContent side="bottom">
+        <SheetHeader className="mb-4 text-left">
+          <SheetTitle>Steps</SheetTitle>
           <SheetDescription>
-            {burn ? `≈ ${burn.kcal.toLocaleString()} kcal at ${burn.weightKg} kg, taken off what you ate.` : 'From your phone’s health app or watch.'}
+            {formatDisplayDate(day)}. {burn ? `About ${burn.kcal.toLocaleString()} kcal at ${burn.weightKg} kg, taken off what you ate.` : 'Take the number from your phone’s health app or your watch.'}
           </SheetDescription>
         </SheetHeader>
         <form
@@ -59,7 +59,7 @@ export default function LogStepsSheet({ open, onOpenChange, date }: Props) {
             placeholder="e.g. 8,500"
             value={value}
             onChange={e => setDraft(e.target.value)}
-            className="h-14 text-center text-2xl font-semibold"
+            className="h-16 text-center font-heading text-2xl font-bold"
           />
           <Button type="submit" size="lg" disabled={value.trim() === ''}>
             {entry ? 'Update steps' : 'Save steps'}

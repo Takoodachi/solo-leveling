@@ -1,15 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
-import { activeTheme, type Theme } from '@/features/settings/themes'
 import { useActiveTheme } from '@/features/settings/hooks/useTheme'
-import { drawRange, rgbOf, type Paint, type Range } from '@/lib/terrain'
+import { drawRanges, paintOf, type Range } from '@/lib/terrain'
 import { cn } from '@/lib/utils'
-
-export const paintOf = ({ mode, vars }: Theme = activeTheme()): Paint => ({
-  dark: mode === 'dark',
-  bg: rgbOf(vars.background),
-  fg: rgbOf(vars.foreground),
-  accent: rgbOf(vars.primary),
-})
 
 // Flat facets look the same at a phone's full 3.5, for half the pixels
 const MAX_SCALE = 2.5
@@ -21,26 +13,6 @@ function keep(key: string, picture: HTMLCanvasElement): HTMLCanvasElement {
   kept.delete(key)
   kept.set(key, picture)
   if (kept.size > KEEP) kept.delete(kept.keys().next().value!)
-  return picture
-}
-
-function draw(width: number, height: number, scale: number, { ranges, fade }: Scene, paint: Paint): HTMLCanvasElement {
-  const picture = document.createElement('canvas')
-  picture.width = Math.round(width * scale)
-  picture.height = Math.round(height * scale)
-  const ctx = picture.getContext('2d')
-  if (!ctx) return picture
-  ctx.scale(scale, scale)
-  for (const range of ranges) drawRange(ctx, width, range, paint)
-  if (fade != null) {
-    // Its foot runs out into the page, whatever that is made of
-    const out = ctx.createLinearGradient(0, height * fade, 0, height)
-    out.addColorStop(0, 'transparent')
-    out.addColorStop(1, '#000')
-    ctx.globalCompositeOperation = 'destination-out'
-    ctx.fillStyle = out
-    ctx.fillRect(0, height * fade, width, height * (1 - fade))
-  }
   return picture
 }
 
@@ -88,7 +60,7 @@ export default function Terrain({ ranges, height, fade, className }: Scene & { c
       if (had) return put(keep(key, had))
       cancel = afterPaint(() => {
         const parts = JSON.parse(scene) as Scene
-        put(keep(key, draw(width, parts.height, scale, parts, paintOf(theme))))
+        put(keep(key, drawRanges(width, parts.height, scale, parts.ranges, parts.fade, paintOf(theme.mode, theme.vars))))
         el.animate([{ opacity: 0 }, {}], { duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 400, easing: 'ease-out' })
       })
     }

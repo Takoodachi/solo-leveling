@@ -22,14 +22,14 @@ export default function Avatar({ name, src, size = 56, frame, className }: Props
       <img
         src={photo}
         alt=""
-        className={cn('shrink-0 rounded-full object-cover shadow-lg shadow-primary/20', className)}
+        className={cn('shrink-0 rounded-full object-cover', className)}
         style={{ width: size, height: size }}
       />
     )
   }
   return (
     <div
-      className={cn('bg-brand-gradient flex shrink-0 items-center justify-center rounded-full font-heading font-bold text-primary-foreground shadow-lg shadow-primary/20', className)}
+      className={cn('bg-brand-gradient flex shrink-0 items-center justify-center rounded-full font-heading font-bold text-primary-foreground', className)}
       style={{ width: size, height: size, fontSize: size * 0.36 }}
       aria-hidden="true"
     >

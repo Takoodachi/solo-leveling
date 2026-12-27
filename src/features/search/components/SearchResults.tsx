@@ -11,7 +11,7 @@ interface Props {
 export default function SearchResults({ query, groups, onPick }: Props) {
   if (groups.length === 0) {
     return (
-      <div className="flex animate-fade-in flex-col items-center gap-1 rounded-3xl bg-card px-6 py-10 text-center">
+      <div className="flex animate-fade-in flex-col gap-1 py-6">
         <p className="font-semibold">Nothing found for “{query.trim()}”</p>
         <p className="text-sm text-muted-foreground">Try a page, a setting, an exercise, a food or a routine.</p>
       </div>
@@ -27,18 +27,16 @@ export default function SearchResults({ query, groups, onPick }: Props) {
           className="flex animate-in flex-col gap-2 duration-300 fade-in-0 slide-in-from-top-4 fill-mode-backwards"
           style={{ animationDelay: `${Math.min(i, 5) * 40}ms` }}
         >
-          <h2 className="eyebrow px-1 text-muted-foreground">{g.label}</h2>
-          <div className="flex flex-col overflow-hidden rounded-3xl bg-card">
+          <h2 className="font-semibold">{g.label}</h2>
+          <div className="rows rounded-3xl bg-card">
             {g.items.map(item => (
               <button
                 key={`${g.key}-${item.id}`}
                 type="button"
                 onClick={() => onPick(item)}
-                className="press-row flex items-center gap-3 border-b border-foreground/5 px-4 py-3 text-left last:border-b-0 hover:bg-accent"
+                className="press-row flex w-full items-center gap-4 py-3 text-left"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary">
-                  <item.Icon size={19} />
-                </span>
+                <item.Icon size={20} className="shrink-0 text-primary" aria-hidden="true" />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate font-semibold">{item.title}</span>
                   {item.subtitle && <span className="block truncate text-sm text-muted-foreground">{item.subtitle}</span>}

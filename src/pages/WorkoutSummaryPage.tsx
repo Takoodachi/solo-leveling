@@ -20,6 +20,7 @@ import { useExerciseUnits } from '@/features/workouts/hooks/useExerciseNote'
 import { useUnits } from '@/features/settings/units'
 import { describeSet } from '@/features/workouts/describeSet'
 import { DONE_SCENE, PEAK_LABELS, sceneOfWorkout, topWeight } from '@/features/workouts/routineRange'
+import { groupByExercise } from '@/features/workouts/summaryStats'
 import { shownWeight } from '@/features/workouts/units'
 import { useNow } from '@/hooks/useNow'
 import { dropFinished } from '@/features/workouts/store'
@@ -28,17 +29,6 @@ import { findRankUps, type RankUp } from '@/features/ranks/computeRanks'
 import RankUpsSection from '@/features/ranks/components/RankUpsSection'
 import RankUpCeremony from '@/features/ranks/components/RankUpCeremony'
 import { useRankUpIntro } from '@/features/ranks/useRankUpIntro'
-import type { WorkoutSetWithExercise } from '@/types'
-
-function groupByExercise(sets: WorkoutSetWithExercise[]) {
-  const groups: { name: string; sets: WorkoutSetWithExercise[] }[] = []
-  for (const s of sets) {
-    const g = groups.find(x => x.name === s.exercise.name)
-    if (g) g.sets.push(s)
-    else groups.push({ name: s.exercise.name, sets: [s] })
-  }
-  return groups
-}
 
 const NONE: never[] = []
 

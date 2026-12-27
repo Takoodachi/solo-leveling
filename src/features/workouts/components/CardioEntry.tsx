@@ -58,7 +58,6 @@ export default function CardioEntry({ block, blockIdx, setIdx, bodyKg, rated, on
         value={set.intensity ?? 'moderate'}
         options={INTENSITIES}
         onChange={v => updateSet(blockIdx, setIdx, 'intensity', v)}
-        className="bg-secondary"
       />
       <div className="flex items-center gap-3">
         <p className="min-w-0 flex-1 text-sm text-muted-foreground">
@@ -73,7 +72,7 @@ export default function CardioEntry({ block, blockIdx, setIdx, bodyKg, rated, on
             aria-pressed={set.done}
             className={cn(
               'flex h-11 shrink-0 items-center gap-1.5 rounded-full px-4 text-sm font-semibold transition-all active:scale-95 disabled:opacity-40',
-              set.done ? 'bg-primary text-primary-foreground shadow-lg shadow-primary/30' : 'bg-secondary',
+              set.done ? 'bg-primary text-primary-foreground' : 'bg-secondary',
             )}
           >
             <Check size={18} strokeWidth={3} /> {set.done ? 'Logged' : 'Log it'}

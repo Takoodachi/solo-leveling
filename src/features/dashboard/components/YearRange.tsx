@@ -3,10 +3,9 @@ import Terrain from '@/components/Terrain'
 import Vista from '@/components/Vista'
 import { useSeen } from '@/hooks/useSeen'
 import { cn } from '@/lib/utils'
-import { isDawn, placeOf, type YearScene } from '../yearRange'
+import { YEAR_HEIGHT, isDawn, placeOf, type YearScene } from '../yearRange'
 import type { useYearRange } from '../hooks/useYearRange'
 
-export const YEAR_HEIGHT = 150
 const FADE = 0.62
 /** How long this week's peak takes to rise (index.css `.peak-rise`), after a moment to look at it. */
 const RISE_MS = 2200

@@ -10,6 +10,8 @@ import type { Range, Summit } from '@/lib/terrain'
 
 /** The weeks run from Monday, the first being the one with January 1 in it, so a year has up to 53. */
 export const WEEKS = 53
+/** How tall the picture is on Home and on Profile. */
+export const YEAR_HEIGHT = 150
 /** Until a week has more, this many minutes is a full peak: one short first week mustn't tower. */
 const TALL_MIN = 200
 

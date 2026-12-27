@@ -124,7 +124,7 @@ export default function SetRow({ number, set, mode, unit = 'kg', last, onChange,
         aria-pressed={set.done}
         className={cn(
           'flex h-11 w-full items-center justify-center rounded-xl transition-all active:scale-90',
-          set.done ? 'bg-primary text-primary-foreground shadow-lg shadow-primary/30' : 'bg-secondary text-muted-foreground',
+          set.done ? 'bg-primary text-primary-foreground' : 'bg-secondary text-muted-foreground',
         )}
       >
         <Check size={20} strokeWidth={3} />

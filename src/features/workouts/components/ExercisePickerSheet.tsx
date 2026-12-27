@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Search, Plus, ChevronRight } from 'lucide-react'
+import { Search, Plus } from 'lucide-react'
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
@@ -46,9 +46,9 @@ export default function ExercisePickerSheet({ open, onOpenChange, onSelect, titl
 
   return (
     <Sheet open={open} onOpenChange={o => (o ? onOpenChange(true) : close())}>
-      <SheetContent side="bottom" className="flex h-[90dvh] flex-col gap-3 px-4">
+      <SheetContent side="bottom" className="flex h-[90dvh] flex-col gap-3">
         <SheetHeader className="text-left">
-          <SheetTitle className="text-lg">{creating ? 'New exercise' : title}</SheetTitle>
+          <SheetTitle>{creating ? 'New exercise' : title}</SheetTitle>
         </SheetHeader>
 
         {creating ? (
@@ -65,7 +65,7 @@ export default function ExercisePickerSheet({ open, onOpenChange, onSelect, titl
                 enterKeyHint="search"
               />
             </div>
-            <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4">
+            <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5">
               {[null, ...EXERCISE_CATEGORIES].map(c => (
                 <button
                   key={c ?? 'all'}
@@ -80,7 +80,7 @@ export default function ExercisePickerSheet({ open, onOpenChange, onSelect, titl
                 </button>
               ))}
             </div>
-            <div className="-mx-2 min-h-0 flex-1 overflow-y-auto overscroll-contain">
+            <div className="rows -mx-5 min-h-0 flex-1 overflow-y-auto overscroll-contain">
               {filtered.length === 0 && (
                 <p className="py-10 text-center text-sm text-muted-foreground">No matches.</p>
               )}
@@ -89,15 +89,12 @@ export default function ExercisePickerSheet({ open, onOpenChange, onSelect, titl
                   key={e.uuid}
                   type="button"
                   onClick={() => pick(e)}
-                  className="press-row flex w-full items-center gap-3 rounded-2xl px-3 py-3 text-left hover:bg-secondary"
+                  className="press-row block w-full py-3 text-left"
                 >
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate font-medium">{e.name}</p>
-                    <p className="truncate text-sm text-muted-foreground">
-                      {e.category}{e.muscles?.[0] ? `, ${e.muscles[0]}` : ''}{e.isCustom ? ', Custom' : ''}
-                    </p>
-                  </div>
-                  <ChevronRight size={16} className="text-muted-foreground" />
+                  <span className="block truncate font-medium">{e.name}</span>
+                  <span className="block truncate text-sm text-muted-foreground">
+                    {[...new Set([e.category, e.muscles?.[0], e.isCustom && 'your own'])].filter(Boolean).join(', ')}
+                  </span>
                 </button>
               ))}
             </div>

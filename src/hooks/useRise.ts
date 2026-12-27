@@ -6,7 +6,6 @@ const FRESH_MS = 1500
 const SETTLE_MS = 600
 // Away this long, and coming back counts as opening the app
 const AWAY_MS = 30 * 60_000
-const FROM = { width: { width: 0 }, left: { left: 0 }, arc: { strokeDasharray: '0 1' }, turn: { transform: 'rotate(0deg)' } } satisfies Record<string, Keyframe>
 
 /** When each bar first rose since the app was opened, by name. */
 const risen = new Map<string, number>()
@@ -56,18 +55,18 @@ export function rising(name: string): boolean {
  * moments: most bars arrive empty and get their number once it has been read, and sliding up to
  * it then would be a fill on every visit after all.
  */
-export function useRise(id: string, what: keyof typeof FROM = 'width') {
+export function useRise(id: string) {
   // Named once, when the bar appears
   const [name] = useState(() => `${location.pathname}:${id}`)
   return useCallback(
-    (el: HTMLElement | SVGElement | null) => {
+    (el: HTMLElement | null) => {
       if (!el) return
       el.style.transitionProperty = 'none'
       const settled = setTimeout(() => {
         el.style.transitionProperty = ''
       }, SETTLE_MS)
       const rise = () => {
-        if (rising(name)) el.animate([FROM[what], {}], { ...RISE, fill: 'backwards' })
+        if (rising(name)) el.animate([{ width: 0 }, {}], { ...RISE, fill: 'backwards' })
       }
       rise()
       onScreen.add(rise)
@@ -76,6 +75,6 @@ export function useRise(id: string, what: keyof typeof FROM = 'width') {
         onScreen.delete(rise)
       }
     },
-    [name, what],
+    [name],
   )
 }

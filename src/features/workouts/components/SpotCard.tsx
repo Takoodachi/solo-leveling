@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { Check, ChevronDown, MoreHorizontal, StickyNote } from 'lucide-react'
 import Collapse from '@/components/Collapse'
-import ProgressRing from '@/components/ProgressRing'
+import Peak from '@/components/Peak'
 import { ink } from '@/lib/colors'
 import { cn } from '@/lib/utils'
 import type { WeightUnit } from '@/types'
@@ -74,14 +74,12 @@ export default function SpotCard({ open, onOpen, rank, tag, onUnit, chips, child
             </>
           ) : (
             <>
-              <ProgressRing size={36} stroke={4} value={done / block.sets.length} trackColor="hsl(var(--foreground) / 0.12)">
-                {all ? <Check size={16} strokeWidth={3} className="text-primary" aria-label="Done" /> : <span className="text-xs font-semibold tabular-nums text-muted-foreground">{done}/{block.sets.length}</span>}
-              </ProgressRing>
+              <span className="text-primary"><Peak width={40} height={26} part={done / block.sets.length} /></span>
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-base font-semibold">{name}</span>
-                <span className="block truncate text-sm text-muted-foreground">{[blockLine(block), tag].filter(Boolean).join(', ')}</span>
+                <span className="block truncate text-sm text-muted-foreground">{[done > 0 && !all && `${done} of ${block.sets.length} done`, blockLine(block), tag].filter(Boolean).join(', ')}</span>
               </span>
-              <ChevronDown size={18} className="shrink-0 text-muted-foreground" aria-hidden="true" />
+              {all ? <Check size={18} strokeWidth={3} className="shrink-0 text-primary" aria-label="Done" /> : <ChevronDown size={18} className="shrink-0 text-muted-foreground" aria-hidden="true" />}
             </>
           )}
         </button>

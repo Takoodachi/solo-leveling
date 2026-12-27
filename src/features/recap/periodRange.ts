@@ -14,11 +14,11 @@ export function sceneOfPeriod(period: RecapPeriod, dayMinutes: number[]): Range 
   // One short session mustn't tower
   const most = Math.max(period === 'year' ? 200 : 60, ...slots)
   return {
-    summits: slots.flatMap((min, i) => (min ? [{ x: 0.02 + (0.96 * (i + 0.5)) / slots.length, h: 18 + 82 * (min / most) ** 1.5, r: REACH[period] * (0.55 + 0.45 * (min / most)), z: 0.3 + ((i * 3) % 4) * 0.07 }] : [])),
+    summits: slots.flatMap((min, i) => (min ? [{ x: 0.02 + (0.96 * (i + 0.5)) / slots.length, h: 16 + 76 * (min / most) ** 1.5, r: REACH[period] * (0.55 + 0.45 * (min / most)), z: 0.3 + ((i * 3) % 4) * 0.07 }] : [])),
     base: PERIOD_SCENE - 66,
     ground: 42,
     kind: 'near',
-    top: 100,
+    top: 92,
     rows: 28,
     depth: 130,
     seed: 7,

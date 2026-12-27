@@ -42,8 +42,8 @@ export default function UpdateAppDialog() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent className="max-w-sm">
-        <DialogHeader className="items-center text-center">
-          <span className="mb-1 flex size-12 items-center justify-center rounded-full bg-primary/15 text-primary"><Smartphone size={22} /></span>
+        <DialogHeader className="text-left">
+          <Smartphone size={28} className="mb-1 text-primary" aria-hidden="true" />
           <DialogTitle>A newer app is out</DialogTitle>
           {selfUpdates ? (
             <DialogDescription>
@@ -57,7 +57,7 @@ export default function UpdateAppDialog() {
             </DialogDescription>
           )}
         </DialogHeader>
-        {error && <p className="text-center text-sm text-destructive">Couldn’t update: {error}</p>}
+        {error && <p className="text-sm text-destructive">Couldn’t update: {error}</p>}
         <div className="flex gap-2">
           {selfUpdates ? (
             <>

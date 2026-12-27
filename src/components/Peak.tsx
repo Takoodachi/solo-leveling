@@ -14,7 +14,7 @@ interface Props {
 export default function Peak({ width = 38, height = 24, plan, part = 1, className }: Props) {
   const mid = width / 2
   return (
-    <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} className={cn('block shrink-0 overflow-visible', className)} aria-hidden="true">
+    <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none" className={cn('block shrink-0 overflow-visible', className)} aria-hidden="true">
       {plan ? (
         <path d={`M1 ${height}L${mid} 1L${width - 1} ${height}`} fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinejoin="round" strokeDasharray="3 3" />
       ) : (

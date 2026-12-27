@@ -34,7 +34,7 @@ export default function SpotSetBox({ lift, block, blockIdx, setIdx }: Props) {
   const steps = { weight: stepFor(block.exercise.name, Number(set.weight) || 0, unit === 'lb'), reps: 1, duration: mode === 'stretch' ? 5 : 0.5, distanceKm: 1 }
 
   return (
-    <div data-spot className="my-2 rounded-2xl bg-primary/10 p-3 ring-2 ring-primary">
+    <div data-spot className="picked my-2 rounded-2xl p-3">
       <div className="mb-2 flex items-center justify-between gap-3 text-sm">
         <button
           type="button"

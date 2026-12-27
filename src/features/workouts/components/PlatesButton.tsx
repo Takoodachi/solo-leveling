@@ -41,9 +41,9 @@ export default function PlatesButton({ unit, weight, className }: { unit: Weight
       </button>
       <Sheet open={open} onOpenChange={setOpen}>
         {/* Focus the sheet, not the field: a keyboard coming up would cover the answer */}
-        <SheetContent side="bottom" className="px-5" onOpenAutoFocus={e => { e.preventDefault(); (e.currentTarget as HTMLElement).focus() }}>
+        <SheetContent side="bottom" onOpenAutoFocus={e => { e.preventDefault(); (e.currentTarget as HTMLElement).focus() }}>
           <SheetHeader className="mb-4 text-left">
-            <SheetTitle className="text-lg">Plate calculator</SheetTitle>
+            <SheetTitle>Plate calculator</SheetTitle>
             <SheetDescription>What goes on each side of the bar.</SheetDescription>
           </SheetHeader>
           {/* Mounted afresh each time the sheet opens, so it starts from the set's weight */}
@@ -70,18 +70,18 @@ function Calculator({ unit, initial }: { unit: WeightUnit; initial: string }) {
   }
 
   return (
-    <div className="flex flex-col gap-4 pb-2">
+    <div className="flex flex-col gap-5 pb-2">
       <label className="flex items-center gap-2">
         <span className="sr-only">Weight on the bar</span>
         <Input value={text} onChange={e => setText(e.target.value)} inputMode="decimal" placeholder="Weight" className="text-lg font-semibold" />
         <span className="shrink-0 text-muted-foreground">{unit}</span>
       </label>
       <div className="flex flex-col gap-1.5">
-        <span className="text-sm font-semibold text-muted-foreground">Bar</span>
+        <span className="eyebrow">Bar</span>
         <Segmented size="sm" value={String(bar)} options={BARS[unit].map(b => ({ value: String(b), label: `${b} ${unit}` }))} onChange={chooseBar} />
       </div>
 
-      <div className="flex min-h-40 flex-col justify-center gap-3 rounded-2xl bg-secondary p-4">
+      <div className="flex min-h-40 flex-col justify-center gap-3">
         {total == null ? (
           <p className="text-center text-sm text-muted-foreground">Type the weight you want on the bar.</p>
         ) : !result ? (
@@ -105,7 +105,7 @@ function Calculator({ unit, initial }: { unit: WeightUnit; initial: string }) {
               <div className="h-3 min-w-6 flex-1 rounded-r-full bg-foreground/25" />
             </div>
             <div>
-              <p className="text-lg font-semibold">{result.perSide.join(' + ')} <span className="text-sm font-normal text-muted-foreground">on each side</span></p>
+              <p className="font-heading text-2xl font-bold tracking-tight">{result.perSide.join(' + ')} <span className="font-sans text-sm font-normal tracking-normal text-muted-foreground">on each side</span></p>
               <p className="text-sm text-muted-foreground">
                 {result.loaded === total
                   ? `${num(total)} ${unit} with the ${bar} ${unit} bar`
