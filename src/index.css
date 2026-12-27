@@ -380,6 +380,9 @@
       -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
       mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
     }
+    .tier-veil {
+      background: linear-gradient(90deg, transparent, hsl(var(--background) / 0.74) 45%, transparent);
+    }
   }
   /* A round button in a screen's header, over its sky or photo */
   .on-sky {
