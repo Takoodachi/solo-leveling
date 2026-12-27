@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react'
+import { useCalm } from '@/hooks/useCalm'
 import type { Range } from '@/lib/terrain'
+import { cn } from '@/lib/utils'
 import Logo from './Logo'
 import Vista from './Vista'
 
@@ -13,10 +15,11 @@ const RANGES: Range[] = [
 
 /** The picture for someone who has nothing logged yet: the sign-in screen and the first setup question, under their header (`children`). */
 export default function FirstSummit({ children }: { children?: ReactNode }) {
+  const calm = useCalm()
   return (
     <Vista ranges={RANGES} height={HEIGHT} fade={0.76}>
       {children}
-      <Logo size={48} className="relative z-10 mx-auto -mb-12 mt-3" />
+      <Logo size={48} className={cn('relative z-10 mx-auto', calm ? 'mb-5 mt-9' : '-mb-12 mt-3')} />
     </Vista>
   )
 }

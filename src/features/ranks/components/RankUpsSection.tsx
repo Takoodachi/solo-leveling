@@ -36,10 +36,10 @@ export default function RankUpsSection({ ups, animate = false, onReplay }: Props
                 animate={{ scale: 1, rotate: 0 }}
                 transition={{ type: 'spring', damping: 9, stiffness: 220, delay }}
               >
-                <RankBadge tier={u.to.tier.key} division={u.to.division} size={u.id === 'overall' ? 60 : 46} />
+                <RankBadge tier={u.to.tier.key} division={u.to.division} size={50} />
               </motion.div>
               <div className="min-w-0 flex-1">
-                <p className="truncate font-semibold">{u.id === 'overall' ? 'Overall rank' : u.name}</p>
+                <p className="text-balance font-semibold leading-snug">{u.id === 'overall' ? 'Overall rank' : u.name}</p>
                 <p className="text-sm text-muted-foreground">
                   {u.from ? <>{u.from.label} → </> : 'Ranked '}
                   <span className="font-semibold" style={{ color: ink(u.to.tier.color) }}>{u.to.label}</span>

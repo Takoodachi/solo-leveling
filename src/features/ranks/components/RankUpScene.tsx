@@ -108,7 +108,7 @@ export default function RankUpScene({ up }: { up: RankUp }) {
           {up.from?.label ?? 'Unranked'}
         </motion.p>
         <motion.h2
-          className="font-heading text-4xl font-bold uppercase tracking-wide"
+          className="whitespace-nowrap font-heading text-[min(2.75rem,11.5vw)] font-bold uppercase leading-tight tracking-wide"
           style={{ color, textShadow: `0 0 30px ${tint(color, 60)}` }}
           initial={{ opacity: 0, y: 16, scale: 0.85 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}

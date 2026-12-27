@@ -372,13 +372,12 @@ function figuresBlock(ctx: Ctx, workout: WorkoutWithSets, unit: WeightUnit, c: C
   }
 }
 
-const badgeSize = (u: RankUp) => (u.id === 'overall' ? 60 : 46)
+const BADGE = 50
 
 /** A rank that went up: its emblem, whose it is, and from → to. */
 function rankUpRow(u: RankUp, badge: HTMLImageElement | null, c: Colors): Block {
-  const size = badgeSize(u)
   const textH = BASE.line + SM.line
-  const height = Math.max(size, textH)
+  const height = Math.max(BADGE, textH)
   return {
     height,
     draw(ctx, top) {
@@ -388,12 +387,12 @@ function rankUpRow(u: RankUp, badge: HTMLImageElement | null, c: Colors): Block 
         ctx.save()
         if (glow) {
           ctx.shadowColor = rgbCss(rgbOfHex(glow), c.badgeGlow)
-          ctx.shadowBlur = (size / 9) * ctx.getTransform().a
+          ctx.shadowBlur = (BADGE / 9) * ctx.getTransform().a
         }
-        ctx.drawImage(badge, X0 - size * 0.1, top + (height - size) / 2 - size * 0.1, size * 1.2, size * 1.2)
+        ctx.drawImage(badge, X0 - BADGE * 0.1, top + (height - BADGE) / 2 - BADGE * 0.1, BADGE * 1.2, BADGE * 1.2)
         ctx.restore()
       }
-      const x = X0 + size + 16
+      const x = X0 + BADGE + 16
       const y = top + (height - textH) / 2
       say(ctx, cut(ctx, u.id === 'overall' ? 'Overall rank' : u.name, X0 + INNER - x, BASE, 600), x, y, BASE, rgbCss(c.fg), 'left', 600)
       const lead = u.from ? `${u.from.label} → ` : 'Ranked '
@@ -457,7 +456,7 @@ export async function renderWorkoutCard(share: WorkoutShare, owner: CardOwner): 
   const [photo, badges] = await Promise.all([
     owner.avatar ? loadImage(owner.avatar) : null,
     // Emblems drawn at the size they'll have on the image, so they stay sharp
-    Promise.all(rankUps.map(u => badgeImage(u.to.tier.key, Math.ceil(badgeSize(u) * 1.2 * (OUT_W / W)), u.to.division).catch(() => null))),
+    Promise.all(rankUps.map(u => badgeImage(u.to.tier.key, Math.ceil(BADGE * 1.2 * (OUT_W / W)), u.to.division).catch(() => null))),
   ])
   const groups = groupByExercise(workout.sets).map(g => g.sets)
 

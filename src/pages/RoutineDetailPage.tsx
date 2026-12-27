@@ -66,7 +66,11 @@ export default function RoutineDetailPage() {
         photo={image}
         height={SCENE}
         ranges={range ? [range] : []}
-        over={range && peaks!.length <= PEAK_LABELS && read?.aims.map((aim, i) => aim?.tag?.weight && <OnTop key={i} range={range} at={i}>{parseFloat(aim.tag.weight)}</OnTop>)}
+        over={range && peaks!.length <= PEAK_LABELS && (
+          <div className="text-foreground" style={toneStyle(tone)}>
+            {read?.aims.map((aim, i) => aim?.tag?.weight && <OnTop key={i} range={range} at={i}>{parseFloat(aim.tag.weight)}</OnTop>)}
+          </div>
+        )}
       >
         <div className="text-foreground" style={toneStyle(tone)}>
           <div className="-mx-2 flex items-center gap-1.5 pt-1">

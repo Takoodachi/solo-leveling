@@ -28,7 +28,7 @@ export default function Standings({ rows, after, board, weekStart }: Props) {
               <span className="min-w-0 flex-1">
                 <span className="block truncate font-semibold">{entry.me ? `${entry.name} (you)` : entry.name}</span>
                 <WornTitle flair={entry.snapshot} className="text-sm" />
-                <span className="block truncate text-sm text-muted-foreground">{board.detail(entry.snapshot, weekStart)}</span>
+                <span className="block text-balance text-sm text-muted-foreground">{board.detail(entry.snapshot, weekStart)}</span>
               </span>
               {tier && <RankBadge tier={tier} size={28} />}
               <span className="shrink-0 text-sm font-semibold tabular-nums">{board.value(entry.snapshot, weekStart)}</span>
