@@ -32,7 +32,7 @@ export default function FoodLogRow({ entry, onEdit, onDelete }: Props) {
             <span className="block truncate font-medium">{entry.food.name}</span>
             <span className="block text-sm text-muted-foreground">{servingLabel}</span>
           </span>
-          <span className="shrink-0 font-semibold tabular-nums">{formatKcal(kcal)} cal</span>
+          <span className="shrink-0 font-semibold tabular-nums">{formatKcal(kcal)} kcal</span>
         </button>
         {/* Slides the row open on its red Delete, as a swipe does; Delete is what removes it */}
         <Button

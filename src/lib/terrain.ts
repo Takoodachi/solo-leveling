@@ -132,7 +132,7 @@ function shadeOf(range: Range, { dark, bg, fg, accent }: Paint, small: number): 
       }
       const rock = dark
         ? mixRgb(bg, band.color, (now ? 0.5 : 0.17) + lit * (now ? 0.62 : 0.5))
-        : mixRgb(mixRgb(band.color, NIGHT, 0.38), mixRgb(band.color, WHITE, 0.5), 0.12 + lit)
+        : mixRgb(mixRgb(band.color, NIGHT, 0.46), mixRgb(band.color, WHITE, 0.24), 0.1 + lit)
       return mixRgb(rock, bg, foot)
     }
   }

@@ -39,13 +39,13 @@ export default function Vista({ ranges, height, fade = 0.72, dawn, photo, behind
     <div className={cn('relative', className)} data-morph={morph}>
       {image
         ? <img src={image} alt="" decoding="async" className={cn(BACK, 'vista-photo h-[calc(100%+env(safe-area-inset-top))] max-w-none object-cover')} />
-        : !calm && <div aria-hidden="true" className={cn(BACK, 'sky', dawn && 'dawn')} />}
+        : !calm && height > 0 && <div aria-hidden="true" className={cn(BACK, 'sky', dawn && 'dawn')} />}
       {children}
       {calm ? image && <div className="h-24" /> : (
         // On a wide screen it stays a phone and a half wide, and its ends fade
         <div className="relative left-1/2 w-screen max-w-[44rem] -translate-x-1/2" style={{ height }}>
           {behind}
-          <Terrain ranges={ranges} height={height} fade={fade} className="range-ends absolute inset-0" />
+          {ranges.length > 0 && <Terrain ranges={ranges} height={height} fade={fade} className="range-ends absolute inset-0" />}
           {over}
         </div>
       )}

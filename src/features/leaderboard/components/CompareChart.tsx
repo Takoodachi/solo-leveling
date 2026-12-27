@@ -33,10 +33,10 @@ export default function CompareChart({ them, name, me }: Props) {
     <ChartCard
       title="Progress"
       subtitle="Rating at the end of each week"
-      action={<Segmented size="sm" value={series} options={OPTIONS} onChange={setSeries} className="w-36 shrink-0 bg-secondary" />}
+      action={<Segmented size="sm" value={series} options={OPTIONS} onChange={setSeries} className="w-40 shrink-0" />}
     >
       {values.length === 0 ? (
-        <p className="py-8 text-center text-sm text-muted-foreground">Nothing ranked here yet.</p>
+        <p className="text-muted-foreground">Nothing ranked here yet.</p>
       ) : (
         <>
           <div className="h-48">
@@ -58,10 +58,10 @@ export default function CompareChart({ them, name, me }: Props) {
                   cursor={lineCursor}
                   contentStyle={tooltipStyle}
                   labelFormatter={(l, p) => `Week ending ${dayLabel(l, p)}`}
-                  formatter={(v, key) => [`${rankFor(Number(v)).label}, ${v} pts`, key === 'you' ? 'You' : name]}
+                  formatter={(v, key) => [`${rankFor(Number(v)).label}, ${v}`, key === 'you' ? 'You' : name]}
                 />
-                {me && <Line type="monotone" dataKey="you" stroke={YOU} strokeWidth={2} strokeDasharray="5 4" dot={false} connectNulls isAnimationActive={false} />}
-                <Line type="monotone" dataKey="them" stroke={THEM} strokeWidth={2} dot={{ r: 3.5, fill: THEM, stroke: 'hsl(var(--card))', strokeWidth: 2 }} connectNulls isAnimationActive={false} />
+                {me && <Line type="linear" dataKey="you" stroke={YOU} strokeWidth={2} strokeDasharray="5 4" dot={false} connectNulls isAnimationActive={false} />}
+                <Line type="linear" dataKey="them" stroke={THEM} strokeWidth={2} dot={{ r: 3, fill: THEM, strokeWidth: 0 }} connectNulls isAnimationActive={false} />
               </LineChart>
             </ResponsiveContainer>
           </div>

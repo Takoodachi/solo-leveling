@@ -2,12 +2,13 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Trophy } from 'lucide-react'
 import PageHeader from '@/components/PageHeader'
-import Segmented from '@/components/Segmented'
+import SectionHeader from '@/components/SectionHeader'
+import Tabs from '@/components/Tabs'
 import { useIsNavTab } from '@/hooks/useNavTabs'
 import { usePageTab } from '@/hooks/usePageTab'
 import { useRanks } from '@/features/ranks/useRanks'
 import type { MuscleRegion } from '@/features/ranks/standards'
-import RankHero from '@/features/ranks/components/RankHero'
+import RankMountain from '@/features/ranks/components/RankMountain'
 import RankSetupCard from '@/features/ranks/components/RankSetupCard'
 import Bodygraph from '@/features/ranks/components/Bodygraph'
 import RegionDetail from '@/features/ranks/components/RegionDetail'
@@ -45,49 +46,42 @@ export default function RanksPage() {
   const [tab, setTab] = usePageTab('ranks', TABS.map(t => t.value), SECTION_TAB)
   const ladder = (
     <section id="how-ranks-work" className="flex flex-col gap-3">
-      <h2 className="text-lg font-semibold">How ranks work</h2>
+      <SectionHeader>How ranks work</SectionHeader>
       <RankLadder />
     </section>
   )
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader
-        back={isTab ? undefined : '/home'}
-        title="Ranks"
-        action={
-          <Link to="/leaderboard" className="flex h-11 items-center gap-2 rounded-2xl bg-card px-3.5 text-sm font-semibold">
-            <Trophy size={18} /> Leaderboard
-          </Link>
-        }
-      />
+      <RankMountain ranks={ranks?.status === 'ready' ? ranks : undefined} show={ranks?.status === 'ready' && tab === 'overview'}>
+        <PageHeader
+          back={isTab ? undefined : '/home'}
+          title="Ranks"
+          action={<Link to="/leaderboard" className="press on-sky" aria-label="Leaderboard"><Trophy size={20} /></Link>}
+        />
+        {ranks?.status === 'ready' && <Tabs value={tab} onChange={setTab} options={TABS} />}
+      </RankMountain>
       {ranks && (ranks.status === 'ready' ? (
-        <>
-          <Segmented value={tab} onChange={setTab} options={TABS} className="-mt-2" />
-          <div key={tab} className="flex animate-fade-in flex-col gap-6">
+          <div key={tab} className="flex animate-fade-in flex-col gap-8">
           {tab === 'overview' && (
             <>
-              <RankHero ranks={ranks} />
+              <section id="muscle-rankings" className="relative -mt-8">
+                <SectionHeader actionLabel="Bodygraph" onAction={() => document.getElementById('bodygraph')?.scrollIntoView({ behavior: 'smooth' })}>By muscle</SectionHeader>
+                <MuscleRankings ranks={ranks} selected={selected} onSelect={setSelected} />
+              </section>
               <section id="bodygraph" className="flex flex-col gap-3">
-                <h2 className="text-lg font-semibold">Ranked bodygraph</h2>
+                <SectionHeader>Bodygraph</SectionHeader>
                 <Bodygraph regions={ranks.regions} selected={selected} onSelect={setSelected} />
                 <RegionDetail region={region} best={region && bestBehind(region, ranks, unit)} />
-              </section>
-              <section id="muscle-rankings" className="flex flex-col gap-3">
-                <h2 className="text-lg font-semibold">Muscle rankings</h2>
-                <MuscleRankings groups={ranks.groups} selected={selected} onSelect={setSelected} />
               </section>
             </>
           )}
           {tab === 'lifts' && (
             <>
-              <section id="lifts" className="flex flex-col gap-3">
-                <h2 className="text-lg font-semibold">Lifts</h2>
-                <LiftRankList ranks={ranks} />
-              </section>
+              <section id="lifts"><LiftRankList ranks={ranks} /></section>
               {ranks.sex && (
                 <section id="running-rank" className="flex flex-col gap-3">
-                  <h2 className="text-lg font-semibold">Running rank</h2>
+                  <SectionHeader>Running rank</SectionHeader>
                   <RunningRankCard running={ranks.running} sex={ranks.sex} regions={ranks.regions} />
                 </section>
               )}
@@ -100,7 +94,6 @@ export default function RanksPage() {
             </>
           )}
           </div>
-        </>
       ) : (
         <>
           <RankSetupCard ranks={ranks} />

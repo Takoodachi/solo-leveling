@@ -5,10 +5,13 @@ export const tooltipStyle = {
   background: 'hsl(var(--popover))',
   border: '1px solid hsl(var(--border))',
   borderRadius: 'calc(12px * var(--round))',
-  fontSize: '0.75rem',
+  fontSize: '0.84375rem',
 } as const
 
-export const axisTick = { fontSize: '0.6875rem', fill: 'hsl(var(--muted-foreground))' } as const
+export const axisTick = { fontSize: '0.75rem', fill: 'hsl(var(--muted-foreground))' } as const
+
+/** A line over time, drawn as a ridge: straight from point to point, and filled under it (Recharts' `Area`). */
+export const ridge = { type: 'linear', stroke: 'hsl(var(--primary))', strokeWidth: 2.5, fill: 'hsl(var(--primary))', fillOpacity: 0.16 } as const
 
 /**
  * Every chart's tooltip, so a finger can drag along a chart and read any day (November 2026, at

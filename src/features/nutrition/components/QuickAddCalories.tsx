@@ -19,7 +19,7 @@ export default function QuickAddCalories({ onAdd, onBack }: Props) {
 
   return (
     <form
-      className="flex flex-col gap-4 px-4 pb-4"
+      className="flex flex-col gap-4 px-5 pb-4"
       onSubmit={e => {
         e.preventDefault()
         if (valid) void onAdd(kcal)
@@ -41,7 +41,7 @@ export default function QuickAddCalories({ onAdd, onBack }: Props) {
         />
       </div>
       <div className="flex gap-2">
-        <Button type="button" variant="outline" className="flex-1" onClick={onBack}>Back</Button>
+        <Button type="button" variant="secondary" className="flex-1" onClick={onBack}>Back</Button>
         <Button type="submit" className="flex-1" disabled={!valid}>Add</Button>
       </div>
     </form>

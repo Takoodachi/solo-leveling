@@ -21,8 +21,8 @@ export default function RunningRankCard({ running, sex, regions }: Props) {
   const legs = regions.filter(r => r.topLift === RUNNING_SOURCE && r.rank)
 
   return (
-    <div className="flex flex-col gap-4 rounded-3xl bg-card p-4">
-      <div className="flex items-center gap-3">
+    <div className="flex flex-col gap-4 overflow-hidden rounded-3xl bg-card px-5 py-4">
+      <div className="flex items-center gap-3.5">
         <RankBadge tier={rank?.tier.key ?? 'wood'} division={rank?.division} size={56} locked={!rank} />
         <div className="min-w-0 flex-1">
           <p className="flex items-baseline justify-between gap-2">
@@ -35,7 +35,7 @@ export default function RunningRankCard({ running, sex, regions }: Props) {
                 Best {formatKm(running.best.distanceKm)} in {formatClock(running.best.duration)}, {formatShortDate(running.best.date)}
               </p>
               <p className="text-sm text-muted-foreground tabular-nums">
-                {describeRunScore(running.best.distanceKm, running.best.duration)}, {rank.rating} pts
+                {describeRunScore(running.best.distanceKm, running.best.duration)}, {rank.rating} points
               </p>
               <RankProgress rank={rank} showLabel={false} className="mt-2" />
             </>
@@ -65,11 +65,11 @@ export default function RunningRankCard({ running, sex, regions }: Props) {
       )}
 
       {/* The 5K time where each tier starts */}
-      <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4">
+      <div className="no-scrollbar -mx-5 flex gap-1 overflow-x-auto px-3">
         {TIERS.slice(1).map(t => {
           const reached = !!rank && rank.rating >= t.min
           return (
-            <div key={t.key} className="flex w-16 shrink-0 flex-col items-center gap-0.5 rounded-2xl bg-secondary/60 py-2">
+            <div key={t.key} className="flex w-[4.25rem] shrink-0 flex-col items-center gap-0.5">
               <RankBadge tier={t.key} size={30} locked={!reached} />
               <span className="text-xs font-bold" style={{ color: ink(t.color) }}>{t.name}</span>
               <span className="text-sm tabular-nums">{formatClock(fiveKTimeFor(sex, t.min))}</span>

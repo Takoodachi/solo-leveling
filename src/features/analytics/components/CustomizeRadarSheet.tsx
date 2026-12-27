@@ -18,16 +18,16 @@ export default function CustomizeRadarSheet({ open, onOpenChange, shown, onChang
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side="bottom" className="px-4">
+      <SheetContent side="bottom">
         <SheetHeader className="text-left">
-          <SheetTitle className="text-lg">Customize radar</SheetTitle>
-          <SheetDescription>Choose the muscle groups on the chart. Keep at least {MIN_RADAR_MUSCLES}.</SheetDescription>
+          <SheetTitle>Muscles on the chart</SheetTitle>
+          <SheetDescription>At least {MIN_RADAR_MUSCLES}, so it stays a shape.</SheetDescription>
         </SheetHeader>
-        <ul className="mt-4 flex flex-col gap-2">
+        <ul className="rows -mx-5 mt-3">
           {VOLUME_MUSCLES.map(m => {
             const on = shown.includes(m.key)
             return (
-              <li key={m.key} className="flex min-h-12 items-center gap-3 rounded-2xl bg-secondary/60 py-1.5 pl-4 pr-3">
+              <li key={m.key} className="flex min-h-[3.25rem] items-center gap-3">
                 <span className="min-w-0 flex-1 font-semibold">{m.label}</span>
                 <Switch
                   checked={on}
@@ -39,7 +39,7 @@ export default function CustomizeRadarSheet({ open, onOpenChange, shown, onChang
             )
           })}
         </ul>
-        <Button variant="ghost" className="mt-4 w-full" onClick={() => onChange([...DEFAULT_RADAR])}>Reset to default</Button>
+        <Button variant="ghost" className="mt-3 w-full" onClick={() => onChange([...DEFAULT_RADAR])}>Reset to default</Button>
       </SheetContent>
     </Sheet>
   )

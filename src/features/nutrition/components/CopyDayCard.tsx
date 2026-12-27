@@ -27,10 +27,10 @@ export default function CopyDayCard({ date }: { date: string }) {
 
   return (
     <MealOptionRow
-      className="bg-card"
-      icon={<Copy size={16} className="shrink-0 text-primary" />}
+      className="rounded-3xl bg-card px-5"
+      icon={<Copy size={20} className="shrink-0 text-primary" />}
       title={`Copy ${format(parseISO(prev), 'EEEE')}’s food`}
-      subtitle={`${itemCount(yesterday.logs.length)}, ${formatKcal(yesterday.kcal)} cal, same meals`}
+      subtitle={`${itemCount(yesterday.logs.length)}, ${formatKcal(yesterday.kcal)} kcal, same meals`}
       onAdd={() => void copy()}
     />
   )

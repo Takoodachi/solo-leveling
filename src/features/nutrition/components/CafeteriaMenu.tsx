@@ -45,7 +45,6 @@ export default function CafeteriaMenu({ date, mealType, query, onPick }: Props) 
           value={hall}
           onChange={h => { setHall(h); rememberHall(h) }}
           options={HALLS.map(h => ({ value: h.slug, label: h.short }))}
-          className="bg-secondary"
         />
         <p className="px-1 pt-1.5 text-sm text-muted-foreground">{MEAL_LABEL[meal]} menu</p>
       </div>
@@ -57,7 +56,7 @@ export default function CafeteriaMenu({ date, mealType, query, onPick }: Props) 
       ) : error ? (
         <div className="flex flex-col items-center gap-2 py-6 text-center">
           <p className="text-sm text-muted-foreground">Couldn’t load the cafeteria’s menu.</p>
-          <Button variant="outline" size="sm" onClick={retry}>Try again</Button>
+          <Button variant="secondary" size="sm" onClick={retry}>Try again</Button>
         </div>
       ) : shown.length === 0 ? (
         <p className="py-8 text-center text-sm text-muted-foreground">
@@ -66,23 +65,21 @@ export default function CafeteriaMenu({ date, mealType, query, onPick }: Props) 
       ) : (
         shown.map(station => (
           <section key={station.name}>
-            <h3 className="px-3 pb-1 pt-3 text-xs font-semibold text-muted-foreground">{station.name}</h3>
+            <h3 className="px-3 pb-1 pt-3 text-base font-bold">{station.name}</h3>
             {station.items.map(item => (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => void pick(item)}
-                className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors hover:bg-accent"
+                className="press-row flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left"
               >
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm">{item.name}</span>
+                  <span className="block truncate font-medium">{item.name}</span>
                   <span className="block text-sm text-muted-foreground">
                     P {item.protein}g, C {item.carbs}g, F {item.fat}g, {item.servingSize} {item.servingUnit}
                   </span>
                 </span>
-                <span className="shrink-0 text-sm tabular-nums">
-                  {item.kcal} <span className="text-sm text-muted-foreground">cal</span>
-                </span>
+                <span className="shrink-0 font-semibold tabular-nums">{item.kcal} kcal</span>
               </button>
             ))}
           </section>

@@ -1,10 +1,11 @@
 import { format, parseISO } from 'date-fns'
 import FullScreen from '@/components/FullScreen'
 import PageHeader from '@/components/PageHeader'
+import SectionHeader from '@/components/SectionHeader'
 import { useEntryState } from '@/hooks/useEntryState'
 import { useNow } from '@/hooks/useNow'
 import { toDateStr } from '@/lib/date'
-import { formatKcal } from '@/lib/format'
+import { formatKcal, plural } from '@/lib/format'
 import { useFirstFoodDay, useFoodDays } from '@/features/nutrition/hooks/useFoodDays'
 import FoodDayRow from '@/features/nutrition/components/FoodDayRow'
 import HistoryCalendar from '@/features/workouts/components/HistoryCalendar'
@@ -33,14 +34,14 @@ export default function NutritionHistoryPage() {
   const monthName = format(parseISO(`${month}-01`), 'MMMM')
   const summary = days.length === 0
     ? `No food logged in ${monthName}`
-    : `${days.length} ${days.length === 1 ? 'day' : 'days'} logged, ${formatKcal(days.reduce((sum, d) => sum + d.kcal, 0) / days.length)} kcal a day on average`
+    : `${plural(days.length, 'day')} logged, ${formatKcal(days.reduce((sum, d) => sum + d.kcal, 0) / days.length)} kcal a day on average`
 
   return (
     <FullScreen className="flex flex-col gap-3">
-      <PageHeader back="/nutrition" title="History" />
+      <PageHeader back="/nutrition" title="Food history" />
 
       {first === null ? (
-        <p className="rounded-3xl bg-card p-6 text-center text-sm text-muted-foreground">No food logged yet.</p>
+        <p className="py-6 text-muted-foreground">No food logged yet.</p>
       ) : (
         <>
           <HistoryCalendar
@@ -56,17 +57,16 @@ export default function NutritionHistoryPage() {
           />
 
           {day && (
-            <div className="flex items-center justify-between px-1 pt-1">
-              <h2 className="font-semibold">{format(parseISO(day), 'EEEE d MMMM')}</h2>
-              <button type="button" onClick={() => setView({ ...view, day: null })} className="-my-2 h-10 px-1 text-sm font-semibold text-primary">
-                Whole month
-              </button>
-            </div>
+            <SectionHeader actionLabel="Whole month" onAction={() => setView({ ...view, day: null })}>{format(parseISO(day), 'EEEE d MMMM')}</SectionHeader>
           )}
 
-          {(day ? days.filter(d => d.date === day) : days).map(d => (
-            <FoodDayRow key={d.date} day={d} open={d.date === day} onToggle={() => setView({ ...view, day: d.date === day ? null : d.date })} />
-          ))}
+          {days.length > 0 && (
+            <div className="rows rounded-3xl bg-card">
+              {(day ? days.filter(d => d.date === day) : days).map(d => (
+                <FoodDayRow key={d.date} day={d} open={d.date === day} onToggle={() => setView({ ...view, day: d.date === day ? null : d.date })} />
+              ))}
+            </div>
+          )}
         </>
       )}
     </FullScreen>

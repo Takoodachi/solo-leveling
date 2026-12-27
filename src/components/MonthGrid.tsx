@@ -6,7 +6,7 @@ import { toDateStr } from '@/lib/date'
 
 const WEEKDAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S']
 const MONTHS = Array.from({ length: 12 }, (_, i) => format(new Date(2000, i, 1), 'MMM'))
-const navBtn = 'flex h-10 w-10 items-center justify-center rounded-full text-foreground hover:bg-accent disabled:opacity-30'
+const navBtn = 'press flex h-11 w-11 items-center justify-center rounded-full text-foreground hover:bg-accent disabled:opacity-30'
 
 interface Props {
   /** The month on show, "yyyy-MM". */
@@ -44,7 +44,7 @@ export default function MonthGrid({ month, onMonth, min, max, day }: Props) {
           onClick={() => setYear(year == null ? first.getFullYear() : null)}
           aria-expanded={year != null}
           aria-label={year == null ? `${format(first, 'MMMM yyyy')}: pick another month` : `${year}: back to the days`}
-          className="flex h-10 items-center gap-1 rounded-full px-3 font-semibold hover:bg-accent"
+          className="press flex h-11 items-center gap-1 rounded-full px-3 font-heading text-lg font-bold hover:bg-accent"
         >
           <span aria-live="polite">{year ?? format(first, 'MMMM yyyy')}</span>
           <ChevronDown size={16} className={cn('text-muted-foreground transition-transform duration-200', year != null && 'rotate-180')} />
@@ -55,11 +55,11 @@ export default function MonthGrid({ month, onMonth, min, max, day }: Props) {
       </div>
 
       {/* As tall as six weeks whatever is on show, so nothing under it moves while paging */}
-      <div className="mt-1 min-h-[18rem]">
+      <div className="mt-1 min-h-[19.5rem]">
         {year == null ? (
           <div className="grid grid-cols-7 justify-items-center gap-y-1">
             {WEEKDAYS.map((d, i) => (
-              <span key={i} className="pb-1 text-xs font-semibold text-muted-foreground">{d}</span>
+              <span key={i} className="pb-1 text-sm font-medium text-muted-foreground">{d}</span>
             ))}
             {days.map((date, i) => (
               // The 1st sits under its weekday; the rest follow

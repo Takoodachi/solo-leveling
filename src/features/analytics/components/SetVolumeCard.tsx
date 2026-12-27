@@ -1,11 +1,12 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
 import { addDays, differenceInCalendarWeeks, format, parseISO, startOfWeek, subWeeks } from 'date-fns'
-import { CalendarDays, ChevronLeft, ChevronRight, Info, SlidersHorizontal } from 'lucide-react'
+import { CalendarDays, ChevronLeft, ChevronRight, Info } from 'lucide-react'
+import SectionHeader from '@/components/SectionHeader'
 import Segmented from '@/components/Segmented'
 import DatePicker from '@/components/DatePicker'
 import { useNow } from '@/hooks/useNow'
 import { parseDate, toDateStr } from '@/lib/date'
+import { plural } from '@/lib/format'
 import { useSettings } from '@/features/settings/hooks/useSettings'
 import { useMuscleVolume } from '../hooks/useMuscleVolume'
 import {
@@ -19,7 +20,7 @@ import VolumeGuidelinesSheet from './VolumeGuidelinesSheet'
 import CustomizeRadarSheet from './CustomizeRadarSheet'
 import { ink } from '@/lib/colors'
 
-const navBtn = 'flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-foreground disabled:opacity-30'
+const step = 'press flex h-11 w-9 items-center justify-center disabled:opacity-30'
 
 /** Weekly analysis: sets per muscle on a radar, coloured by where they sit against MEV / MAV / MRV. */
 export default function SetVolumeCard() {
@@ -48,101 +49,70 @@ export default function SetVolumeCard() {
   const focus = axes.find(a => a.key === active)
 
   return (
-    <section id="set-volume" className="rounded-3xl bg-card p-5">
-      <div className="mb-4 flex items-start justify-between gap-3">
+    <section id="set-volume">
+      <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="eyebrow text-primary">Weekly analysis</p>
-          <h2 className="font-heading text-2xl font-bold">Set volume</h2>
+          <h2 className="text-lg font-bold">Set volume</h2>
+          <div className="-ml-2.5 -mt-1 flex items-center text-sm font-medium tabular-nums text-foreground/85">
+            <button type="button" className={step} onClick={() => setWeeksBack(w => w + 1)} aria-label="Previous week"><ChevronLeft size={18} /></button>
+            <DatePicker
+              value={toDateStr(start)}
+              max={toDateStr(now)}
+              onChange={day => setWeeksBack(differenceInCalendarWeeks(now, parseISO(day), { weekStartsOn: 1 }))}
+              aria-label={`Week of ${format(start, 'MMMM d')}: pick another week`}
+              className="press flex h-11 items-center gap-1.5 px-0.5"
+            >
+              {format(start, 'MMM d')} – {format(addDays(start, 6), 'MMM d')} <CalendarDays size={15} />
+            </DatePicker>
+            <button type="button" className={step} disabled={weeksBack === 0} onClick={() => setWeeksBack(w => w - 1)} aria-label="Next week"><ChevronRight size={18} /></button>
+          </div>
         </div>
-        <button type="button" onClick={() => setGuideOpen(true)} className={navBtn} aria-label="Volume guidelines">
-          <Info size={22} className="text-muted-foreground" />
-        </button>
+        <button type="button" onClick={() => setGuideOpen(true)} className="press on-sky -mt-1.5" aria-label="Volume guidelines"><Info size={20} /></button>
       </div>
 
-      {since && sinceLevel ? (
-        <p className="flex min-h-11 items-center justify-between gap-3 rounded-2xl bg-secondary px-4 text-sm">
-          <span>
-            <b>{TRAINING_LEVELS.find(l => l.value === level)?.label}</b>, training since {format(parseDate(since), 'MMM yyyy')}
-          </span>
-          <Link to="/profile#body-goals" className="flex h-11 items-center font-semibold text-primary">Change</Link>
-        </p>
-      ) : (
-        <Segmented
-          size="sm"
-          value={level}
-          options={TRAINING_LEVELS}
-          onChange={v => void updateSettings({ trainingLevel: v })}
-          className="bg-secondary"
-        />
-      )}
-      <p className="mt-2 px-1 text-sm text-muted-foreground">{TRAINING_LEVELS.find(l => l.value === level)?.blurb}</p>
-
-      <div className="mt-4 flex items-center rounded-2xl bg-secondary">
-        <button type="button" className={navBtn} onClick={() => setWeeksBack(w => w + 1)} aria-label="Previous week">
-          <ChevronLeft size={20} />
-        </button>
-        <DatePicker
-          value={toDateStr(start)}
-          max={toDateStr(now)}
-          onChange={day => setWeeksBack(differenceInCalendarWeeks(now, parseISO(day), { weekStartsOn: 1 }))}
-          aria-label={`Week of ${format(start, 'MMMM d')}: pick another week`}
-          className="flex h-11 flex-1 items-center justify-center gap-2 text-sm font-semibold tabular-nums"
-        >
-          <CalendarDays size={16} className="text-muted-foreground" />
-          {format(start, 'MMM d')} – {format(addDays(start, 6), 'MMM d')}
-        </DatePicker>
-        <button type="button" className={navBtn} disabled={weeksBack === 0} onClick={() => setWeeksBack(w => w - 1)} aria-label="Next week">
-          <ChevronRight size={20} />
-        </button>
-      </div>
-
-      <div className="-mx-4 mt-2">
+      <div className="-mx-3">
         <AfterSlide className="aspect-[360/316]">
           <VolumeRadar axes={axes} active={active} onActive={setActive} />
         </AfterSlide>
       </div>
 
-      <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
-        {Object.values(STATUS).map(s => (
-          <li key={s.label} className="flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: s.color }} /> {s.label}
-          </li>
-        ))}
-        {axes.some(a => a.sets > radarMax(axes.map(x => x.t))) && (
-          <li className="flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: OFF_CHART }} /> Past the chart’s edge
-          </li>
-        )}
-      </ul>
-
-      <div className="mt-3 min-h-11 rounded-2xl bg-secondary/60 px-4 py-2.5 text-center text-sm">
+      <div className="flex min-h-11 flex-col justify-center text-center text-sm">
         {focus ? (
           <>
-            <p><b>{focus.name}</b>: {formatSets(focus.sets)} sets, <span style={{ color: ink(STATUS[focus.status].color) }}>{STATUS[focus.status].label}</span></p>
-            <p className="text-sm text-muted-foreground tabular-nums">MEV {focus.t.mev}, MAV {focus.t.mavLow}–{focus.t.mavHigh}, MRV {focus.t.mrv} sets / week</p>
+            <p><b>{focus.name}</b>: {plural(focus.sets, 'set')}, <span className="font-semibold" style={{ color: ink(STATUS[focus.status].color) }}>{STATUS[focus.status].label}</span></p>
+            <p className="text-muted-foreground tabular-nums">MEV {focus.t.mev}, MAV {focus.t.mavLow}–{focus.t.mavHigh}, MRV {focus.t.mrv} sets a week</p>
           </>
         ) : volume && volume.totalSets > 0 ? (
           <p className="text-muted-foreground">
-            {formatSets(volume.totalSets)} working sets in {volume.workouts} {volume.workouts === 1 ? 'workout' : 'workouts'}. Tap a muscle for its targets.
+            {formatSets(volume.totalSets)} working sets in {plural(volume.workouts, 'workout')}. Tap a muscle for its targets.
           </p>
         ) : (
           <p className="text-muted-foreground">No sets logged this week yet.</p>
         )}
       </div>
 
-      <button
-        type="button"
-        onClick={() => setCustomizeOpen(true)}
-        className="mt-3 flex h-14 w-full items-center gap-3 rounded-2xl bg-secondary px-4 text-left"
-      >
-        <SlidersHorizontal size={18} className="text-muted-foreground" />
-        <span className="flex-1 font-medium">Customize radar</span>
-        <span className="rounded-lg bg-primary/15 px-2 py-0.5 text-sm font-semibold text-primary tabular-nums">{shown.length}</span>
-        <ChevronRight size={18} className="text-muted-foreground" />
-      </button>
+      <ul className="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
+        {[...Object.values(STATUS), ...(axes.some(a => a.sets > radarMax(axes.map(x => x.t))) ? [{ label: 'Past the chart’s edge', color: OFF_CHART }] : [])].map(s => (
+          <li key={s.label} className="flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: s.color }} /> {s.label}
+          </li>
+        ))}
+      </ul>
 
-      <h3 className="eyebrow mb-1 mt-5 text-muted-foreground">Muscle group distribution</h3>
+      <div className="mb-3 mt-8">
+        <SectionHeader actionLabel="Choose muscles" onAction={() => setCustomizeOpen(true)}>By muscle</SectionHeader>
+      </div>
       <VolumeBreakdown axes={axes} active={active} onActive={setActive} />
+
+      <div className="mt-8">
+        <SectionHeader actionLabel={since && sinceLevel ? 'Change' : undefined} to="/profile#body-goals">Your level</SectionHeader>
+        {since && sinceLevel ? (
+          <p className="mt-1">{TRAINING_LEVELS.find(l => l.value === level)?.label}, training since {format(parseDate(since), 'MMMM yyyy')}</p>
+        ) : (
+          <Segmented size="sm" value={level} options={TRAINING_LEVELS} onChange={v => void updateSettings({ trainingLevel: v })} className="mt-3" />
+        )}
+        <p className="mt-1 text-sm text-muted-foreground">{TRAINING_LEVELS.find(l => l.value === level)?.blurb}</p>
+      </div>
 
       <VolumeGuidelinesSheet open={guideOpen} onOpenChange={setGuideOpen} />
       <CustomizeRadarSheet

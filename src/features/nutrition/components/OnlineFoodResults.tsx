@@ -18,7 +18,7 @@ function describe(f: ScannedFood): string {
   const per = `${f.amount} ${f.unit}`
   if (f.values.kcal == null) return `Calories missing, per ${per}`
   const macro = (label: string, v: number | null) => (v == null ? null : `${label} ${v}`)
-  return [`${f.values.kcal} cal / ${per}`, macro('P', f.values.protein), macro('C', f.values.carbs), macro('F', f.values.fat)].filter(Boolean).join(', ')
+  return [`${f.values.kcal} kcal per ${per}`, macro('P', f.values.protein), macro('C', f.values.carbs), macro('F', f.values.fat)].filter(Boolean).join(', ')
 }
 
 /**
@@ -33,7 +33,7 @@ export default function OnlineFoodResults({ query, search, online, saved, onSear
         type="button"
         onClick={onSearch}
         disabled={!online}
-        className="mt-1 flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors hover:bg-accent disabled:opacity-60"
+        className="press-row mt-1 flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left disabled:opacity-60"
       >
         {online ? <Globe size={18} className="shrink-0 text-primary" /> : <WifiOff size={18} className="shrink-0 text-muted-foreground" />}
         <span className="min-w-0 flex-1">
@@ -68,7 +68,7 @@ export default function OnlineFoodResults({ query, search, online, saved, onSear
 
   return (
     <div className="mt-1">
-      <p className="px-3 pb-1 pt-2 text-xs font-semibold text-muted-foreground">Online, from Open Food Facts</p>
+      <h3 className="px-3 pb-1 pt-3 text-base font-bold">From Open Food Facts</h3>
       {search.results.length === 0 && (
         <p className="px-3 py-3 text-sm text-muted-foreground">Nothing there for “{query}”. You can create it as a custom food.</p>
       )}
@@ -77,13 +77,13 @@ export default function OnlineFoodResults({ query, search, online, saved, onSear
           key={f.barcode}
           type="button"
           onClick={() => onPick(f)}
-          className="flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-left transition-colors hover:bg-accent"
+          className="press-row flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left"
         >
           <span className="min-w-0 flex-1">
             <span className="flex items-center gap-1.5">
-              <span className="truncate text-sm">{f.name}</span>
+              <span className="truncate font-medium">{f.name}</span>
               {saved.has(f.barcode) && (
-                <span className="shrink-0 rounded bg-primary/15 px-1.5 py-0.5 text-xs font-medium text-primary">Saved</span>
+                <span className="eyebrow shrink-0 text-primary">Saved</span>
               )}
             </span>
             <span className="block truncate text-sm text-muted-foreground">{describe(f)}</span>

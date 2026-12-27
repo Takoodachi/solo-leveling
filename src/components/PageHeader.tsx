@@ -77,7 +77,8 @@ export default function PageHeader({ title, sub, back, action, className, bar = 
           </div>
         </div>
       )}
-      <header className={cn('flex items-center gap-2 pt-2 pb-1', className)}>
+      {/* With a line under it, the buttons keep to the title's */}
+      <header className={cn('flex gap-2 pt-2 pb-1', sub ? 'items-start [&>:is(a,button)]:-mt-1.5' : 'items-center', className)}>
         {backButton}
         <div className="min-w-0 flex-1">
           <h1 ref={titleRef} className="truncate text-2xl font-bold">{title}</h1>

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { AlertTriangle, ArrowLeft, RefreshCw } from 'lucide-react'
+import { AlertTriangle, RefreshCw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -62,10 +62,11 @@ export default function ScannedFoodReview({ scan, onBack, onRecheck, onSave }: P
   }
 
   return (
-    <div className="flex flex-col gap-4 px-4 pb-4">
+    <div className="flex flex-col gap-4 px-5 pb-4">
       <p className="text-sm text-muted-foreground">
-        Barcode <span className="font-mono text-foreground">{scan.barcode}</span> ·{' '}
-        {scan.source === 'saved' ? 'your saved entry' : 'Open Food Facts (crowd-sourced) — compare with the label'}
+        {scan.source === 'saved'
+          ? <>Your saved entry for barcode <span className="tabular-nums text-foreground">{scan.barcode}</span>.</>
+          : <>From Open Food Facts, where anyone can write: compare it with the label. Barcode <span className="tabular-nums text-foreground">{scan.barcode}</span>.</>}
       </p>
 
       <div className="flex flex-col gap-1.5">
@@ -77,12 +78,12 @@ export default function ScannedFoodReview({ scan, onBack, onRecheck, onSave }: P
         <Label htmlFor="scan-amount">Nutrition per</Label>
         <div className="flex gap-2">
           <Input id="scan-amount" inputMode="decimal" value={amount} onChange={e => setAmount(e.target.value)} className="w-28 text-center" />
-          <Segmented size="sm" value={unit} onChange={setUnit} className="flex-1 bg-secondary" options={[{ value: 'g', label: 'grams' }, { value: 'ml', label: 'ml' }]} />
+          <Segmented size="sm" value={unit} onChange={setUnit} className="flex-1" options={[{ value: 'g', label: 'grams' }, { value: 'ml', label: 'ml' }]} />
         </div>
         <p className="text-sm text-muted-foreground">
           {scan.servingLabel
             ? `Package serving: ${scan.servingLabel}`
-            : scan.source === 'database' && scan.amount === 100 ? 'No package serving listed — values are per 100.' : null}
+            : scan.source === 'database' && scan.amount === 100 ? 'No package serving listed: the values are per 100.' : null}
         </p>
       </div>
 
@@ -117,8 +118,8 @@ export default function ScannedFoodReview({ scan, onBack, onRecheck, onSave }: P
       )}
 
       <div className="flex gap-2">
-        <Button type="button" variant="secondary" className="flex-1 gap-1.5" onClick={onBack} disabled={saving}>
-          <ArrowLeft size={16} /> Back
+        <Button type="button" variant="secondary" className="flex-1" onClick={onBack} disabled={saving}>
+          Back
         </Button>
         <Button type="button" className="flex-1" onClick={() => void save()} disabled={!canSave || saving}>
           {saving ? 'Saving…' : 'Save & continue'}

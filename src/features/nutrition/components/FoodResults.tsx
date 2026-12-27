@@ -32,13 +32,13 @@ export default function FoodResults({ rows, meals, searching, added, onSelect, o
   return (
     <>
       {meals.length > 0 && (
-        <div className="flex flex-col gap-1.5 px-2 pb-1 pt-2">
+        <div className="px-3 pt-1">
           {meals.map(m => (
             <MealOptionRow
               key={m.uuid}
-              icon={<Bookmark size={16} className="shrink-0 text-primary" />}
+              icon={<Bookmark size={18} className="shrink-0 text-primary" />}
               title={m.name}
-              subtitle={`${formatKcal(m.kcal)} cal, ${m.names}`}
+              subtitle={`${formatKcal(m.kcal)} kcal, ${m.names}`}
               onAdd={() => onAddMeal(m)}
             />
           ))}
@@ -49,18 +49,18 @@ export default function FoodResults({ rows, meals, searching, added, onSelect, o
         const tag = added.some(a => a.foodIds.includes(food.uuid)) ? 'Added' : searching && servings != null ? 'Recent' : null
         return (
           <Fragment key={food.uuid}>
-            {heading && <h3 className="eyebrow px-3 pb-1 pt-3 text-muted-foreground">{heading}</h3>}
+            {heading && <h3 className="px-3 pb-1 pt-3 text-base font-bold">{heading}</h3>}
             {/* Row, quick add and favorite star are sibling buttons (a button can't contain a button). */}
-            <div className="flex items-center rounded-xl pr-1 transition-colors hover:bg-accent">
-              <button type="button" onClick={() => onSelect(food, servings)} className="min-w-0 flex-1 px-3 py-2 text-left">
+            <div className="flex items-center rounded-xl pr-1">
+              <button type="button" onClick={() => onSelect(food, servings)} className="press-row min-w-0 flex-1 rounded-xl px-3 py-2 text-left">
                 <span className="flex items-center gap-1.5">
                   <span className="truncate text-base font-medium">{food.name}</span>
-                  {tag && <span className="shrink-0 rounded bg-primary/15 px-1.5 py-0.5 text-xs font-medium text-primary">{tag}</span>}
+                  {tag && <span className="eyebrow shrink-0 text-primary">{tag}</span>}
                 </span>
                 <span className="block truncate text-sm text-muted-foreground">
                   {servings != null
-                    ? [amountLabel(food, servings), `${formatKcal(food.kcalPerServing * servings)} cal`, often].filter(Boolean).join(', ')
-                    : `${food.kcalPerServing} cal / ${food.servingSize}${food.servingUnit}`}
+                    ? [amountLabel(food, servings), `${formatKcal(food.kcalPerServing * servings)} kcal`, often].filter(Boolean).join(', ')
+                    : `${food.kcalPerServing} kcal per ${food.servingSize} ${food.servingUnit}`}
                 </span>
               </button>
               {servings != null && (
@@ -79,14 +79,14 @@ export default function FoodResults({ rows, meals, searching, added, onSelect, o
                 className="flex size-11 shrink-0 items-center justify-center rounded-full"
                 aria-label={food.isFavorite ? 'Remove from favorites' : 'Add to favorites'}
               >
-                <Star size={17} className={food.isFavorite ? 'fill-yellow-400 text-yellow-400' : 'text-muted-foreground'} />
+                <Star size={17} className={food.isFavorite ? 'fill-primary text-primary' : 'text-muted-foreground'} />
               </button>
             </div>
           </Fragment>
         )
       })}
       {rows.length > shown && (
-        <button type="button" onClick={() => setShown(n => n + PAGE * 2)} className="press-row w-full rounded-xl py-3 text-sm font-semibold text-primary">
+        <button type="button" onClick={() => setShown(n => n + PAGE * 2)} className="press-row eyebrow w-full rounded-xl py-3 text-primary">
           Show more ({rows.length - shown})
         </button>
       )}
