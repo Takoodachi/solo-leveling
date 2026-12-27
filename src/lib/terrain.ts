@@ -187,12 +187,12 @@ export function drawRange(ctx: CanvasRenderingContext2D, width: number, range: R
   const { base, ground, depth = 130 } = range
   const deep = (depth / 412) * width
   const shade = shadeOf(range, paint, Math.min(1, (range.top ?? 80) / 80))
-  // On the horizon there are only the mountains: level ground there would be a bar across the sky
-  const haze = range.kind === 'far' || range.kind === 'dawn'
+  // Only a near range has ground around it: anywhere else that would be a bar across the sky
+  const bare = range.kind !== 'near'
   ctx.lineWidth = 0.6
   ctx.lineJoin = 'round'
   const face = (a: Point, b: Point, c: Point) => {
-    if (haze && Math.max(a[1], b[1], c[1]) < 3) return
+    if (bare && Math.max(a[1], b[1], c[1]) < 3) return
     const u = [b[0] - a[0], b[1] - a[1], (b[2] - a[2]) * deep]
     const v = [c[0] - a[0], c[1] - a[1], (c[2] - a[2]) * deep]
     const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]

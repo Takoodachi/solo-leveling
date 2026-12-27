@@ -12,7 +12,9 @@ import RankMountain from '@/features/ranks/components/RankMountain'
 import RankSetupCard from '@/features/ranks/components/RankSetupCard'
 import Bodygraph from '@/features/ranks/components/Bodygraph'
 import RegionDetail from '@/features/ranks/components/RegionDetail'
-import { bestBehind } from '@/features/ranks/computeRanks'
+import { MIN_GROUPS_FOR_OVERALL, bestBehind } from '@/features/ranks/computeRanks'
+import { ToNext } from '@/features/ranks/components/RankProgress'
+import { MAX_RATING } from '@/features/ranks/tiers'
 import { useUnits } from '@/features/settings/units'
 import MuscleRankings from '@/features/ranks/components/MuscleRankings'
 import RankHistoryChart from '@/features/ranks/components/RankHistoryChart'
@@ -53,7 +55,20 @@ export default function RanksPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <RankMountain ranks={ranks?.status === 'ready' ? ranks : undefined} show={ranks?.status === 'ready' && tab === 'overview'}>
+      <RankMountain
+        rank={ranks?.overall ?? null}
+        show={ranks?.status === 'ready' && tab === 'overview'}
+        words={ranks && (
+          <>
+            <h2 className="text-[2.125rem] font-bold leading-none">{ranks.overall?.label ?? 'Unranked'}</h2>
+            <div className="mt-2 text-sm tabular-nums text-foreground/75">
+              {ranks.overall
+                ? <>{ranks.overall.rating} of {MAX_RATING.toLocaleString()}<ToNext rank={ranks.overall} className="text-foreground/75" /></>
+                : `Rank lifts in ${MIN_GROUPS_FOR_OVERALL} muscle groups for an overall rank (${ranks.groups.filter(g => g.rank).length} so far).`}
+            </div>
+          </>
+        )}
+      >
         <PageHeader
           back={isTab ? undefined : '/home'}
           title="Ranks"

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
-import { Crown } from 'lucide-react'
 import { MUSCLE_GROUPS, type MuscleGroup } from '@/features/ranks/standards'
 import { rankFor } from '@/features/ranks/tiers'
+import RankBadge from '@/features/ranks/components/RankBadge'
 import { groupRating, profileLink } from '../boards'
 import type { LeaderboardEntry } from '../types'
 import { ink } from '@/lib/colors'
@@ -18,7 +18,7 @@ const ratingOf = (e: LeaderboardEntry, key: Territory) =>
 /** Who holds the highest rank in each muscle group (and running) among friends. */
 export default function MuscleCrowns({ entries }: { entries: LeaderboardEntry[] }) {
   return (
-    <ul className="grid grid-cols-2 gap-2">
+    <ul className="rows rounded-3xl bg-card">
       {TERRITORIES.map(t => {
         const holder = entries.reduce<LeaderboardEntry | null>(
           (best, e) => (ratingOf(e, t.key) > (best ? ratingOf(best, t.key) : 0) ? e : best),
@@ -27,27 +27,16 @@ export default function MuscleCrowns({ entries }: { entries: LeaderboardEntry[] 
         const rank = holder ? rankFor(ratingOf(holder, t.key)) : null
         const body = (
           <>
-            <span className="flex items-center justify-between gap-2">
-              <span className="text-sm font-semibold text-muted-foreground">{t.label}</span>
-              <Crown size={16} style={rank ? { color: ink(rank.tier.color) } : undefined} className={rank ? undefined : 'text-muted-foreground/40'} />
+            <RankBadge tier={rank?.tier.key ?? 'wood'} size={32} locked={!rank} />
+            <span className="min-w-0 flex-1 font-semibold">{t.label}</span>
+            <span className="min-w-0 text-right">
+              <span className="block truncate font-semibold">{holder ? (holder.me ? 'You' : holder.name) : 'Nobody yet'}</span>
+              {rank && <span className="block text-sm font-medium" style={{ color: ink(rank.tier.color) }}>{rank.label}</span>}
             </span>
-            <span className="mt-1 block truncate font-semibold">{holder ? (holder.me ? 'You' : holder.name) : 'Unclaimed'}</span>
-            {rank ? (
-              <span className="block text-sm font-semibold" style={{ color: ink(rank.tier.color) }}>{rank.label}</span>
-            ) : (
-              <span className="block text-sm text-muted-foreground">Nobody ranked yet</span>
-            )}
           </>
         )
-        return (
-          <li key={t.key}>
-            {holder ? (
-              <Link to={profileLink(holder)} className="block h-full rounded-2xl bg-card p-3">{body}</Link>
-            ) : (
-              <div className="h-full rounded-2xl bg-card p-3">{body}</div>
-            )}
-          </li>
-        )
+        const row = 'flex min-h-14 items-center gap-3 py-1.5'
+        return <li key={t.key}>{holder ? <Link to={profileLink(holder)} className={`press ${row}`}>{body}</Link> : <div className={`${row} text-muted-foreground`}>{body}</div>}</li>
       })}
     </ul>
   )

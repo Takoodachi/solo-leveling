@@ -41,21 +41,21 @@ export default function Highlights({ entries, canHighFive }: { entries: Leaderbo
     .filter((h, i) => i < MAX || (h.who.me && fromFriends(h.key).length > 0))
 
   if (items.length === 0) {
-    return <p className="rounded-3xl bg-card p-5 text-sm text-muted-foreground">New bests from the last two weeks show up here.</p>
+    return <p className="text-muted-foreground">New bests from the last two weeks show up here.</p>
   }
 
   return (
-    <ul className="flex flex-col divide-y divide-foreground/5 rounded-3xl bg-card px-4">
+    <ul className="rows rounded-3xl bg-card">
       {items.map((h, i) => {
         const rank = rankFor(h.rating)
         const senders = h.who.me ? fromFriends(h.key) : []
         const given = !!fives?.some(f => f.from === userId && f.to === h.who.userId && f.key === h.key)
         return (
           <li key={`${h.who.userId}-${h.name}-${i}`} className="flex items-center gap-1">
-            <Link to={profileLink(h.who)} className="press-row -ml-2 flex min-w-0 flex-1 items-center gap-3 rounded-2xl py-3 pl-2">
+            <Link to={profileLink(h.who)} className="press flex min-w-0 flex-1 items-center gap-3 py-3">
               <RankBadge tier={rank.tier.key} division={rank.division} size={34} />
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-sm">
+                <span className="block truncate">
                   <b>{h.who.me ? 'You' : h.who.name}</b>, {h.name}
                 </span>
                 <span className="block truncate text-sm text-muted-foreground">
@@ -81,7 +81,7 @@ export default function Highlights({ entries, canHighFive }: { entries: Leaderbo
                 }}
                 className="-mr-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full"
               >
-                <span className={cn('flex h-9 w-9 items-center justify-center rounded-full transition-colors', given ? 'animate-pop bg-primary/15 text-primary' : 'text-muted-foreground hover:bg-accent')}>
+                <span className={cn('flex h-9 w-9 items-center justify-center rounded-full transition-colors', given ? 'picked animate-pop !text-primary' : 'text-muted-foreground hover:bg-accent')}>
                   <Hand size={20} strokeWidth={given ? 2.25 : 2} />
                 </span>
               </button>
