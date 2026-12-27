@@ -127,7 +127,7 @@ export default function SettingsPage() {
               <ClipboardList size={22} className="shrink-0 text-primary" />
               <span className="min-w-0 flex-1">
                 <span className="block font-semibold">Setup questions</span>
-                <span className="block truncate text-sm text-muted-foreground">Answer them again to refit the app</span>
+                <span className="block text-sm text-muted-foreground">Answer them again to refit the app</span>
               </span>
               <ChevronRight size={20} className="shrink-0 text-muted-foreground" />
             </Link>

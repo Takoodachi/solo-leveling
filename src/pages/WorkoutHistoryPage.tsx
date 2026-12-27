@@ -67,7 +67,7 @@ export default function WorkoutHistoryPage() {
       ) : (
         <>
           <div className="relative">
-            <Search size={18} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" />
+            <Search size={18} className="pointer-events-none absolute left-4 top-1/2 z-10 -translate-y-1/2 text-muted-foreground" />
             <Input
               type="search"
               value={query}

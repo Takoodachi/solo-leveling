@@ -37,8 +37,10 @@ export default function GymsCard() {
         {shown.map(g => (
           <button key={g.id} type="button" onClick={() => setOpen({ id: g.id })} className="press-row -mx-2 flex min-h-12 items-center gap-3 rounded-2xl px-2 text-left">
             <MapPin size={18} className="shrink-0 text-primary" />
-            <span className="min-w-0 flex-1 truncate">{g.name}</span>
-            {shown.length > 1 && g.id === ranked && <span className="shrink-0 text-sm text-muted-foreground">Counts for ranks</span>}
+            <span className="min-w-0 flex-1 py-1">
+              <span className="block truncate">{g.name}</span>
+              {shown.length > 1 && g.id === ranked && <span className="block text-sm text-muted-foreground">Counts for ranks</span>}
+            </span>
             <ChevronRight size={16} className="shrink-0 text-muted-foreground" />
           </button>
         ))}

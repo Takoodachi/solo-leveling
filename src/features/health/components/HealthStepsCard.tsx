@@ -109,11 +109,11 @@ export default function HealthStepsCard() {
         <Button variant="secondary" onClick={() => void refresh()}>Try again</Button>
       )}
       {status === 'connected' && (
-        <div className="flex gap-2">
-          <Button variant="secondary" className="flex-1 gap-2" disabled={busy} onClick={() => void importNow()}>
+        <div className="flex flex-wrap gap-2">
+          <Button variant="secondary" className="flex-1 gap-2 px-3" disabled={busy} onClick={() => void importNow()}>
             <RefreshCw size={16} className={busy ? 'animate-spin' : undefined} /> Import now
           </Button>
-          <Button variant="secondary" className="flex-1 gap-2" onClick={openSettings}>
+          <Button variant="secondary" className="flex-1 gap-2 px-3" onClick={openSettings}>
             <Settings2 size={16} /> Health Connect
           </Button>
         </div>

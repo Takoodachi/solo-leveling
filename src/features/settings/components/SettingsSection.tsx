@@ -41,7 +41,7 @@ export default function SettingsSection({ id, title, summary, Icon, children }: 
         <Icon size={22} className="shrink-0 text-primary" />
         <span className="min-w-0 flex-1">
           <span className="block font-semibold">{title}</span>
-          {summary && <span className="block truncate text-sm text-muted-foreground">{summary}</span>}
+          {summary && <span className="line-clamp-2 text-sm text-muted-foreground">{summary}</span>}
         </span>
         <ChevronDown size={20} className={cn('shrink-0 text-muted-foreground transition-transform', open && 'rotate-180')} />
       </button>

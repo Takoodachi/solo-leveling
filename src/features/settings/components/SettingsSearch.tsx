@@ -40,7 +40,7 @@ export default function SettingsSearch({ query, onQuery }: Props) {
         {/* Its fill: as much as the page has gone up under it (useScrollFill sets --fill) */}
         <span aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-background/90 opacity-[var(--fill,0)] backdrop-blur-xl" />
         <div className="relative">
-          <Search size={18} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" />
+          <Search size={18} className="pointer-events-none absolute left-4 top-1/2 z-10 -translate-y-1/2 text-muted-foreground" />
           <Input
             type="search"
             value={query}

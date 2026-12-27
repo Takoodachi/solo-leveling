@@ -37,8 +37,9 @@ const ClassicPicture = () => (
 
 function Row({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
   return (
-    <div className="flex min-h-14 items-center gap-4 py-1.5">
-      <span className="min-w-0 flex-1">
+    <div className="flex min-h-14 flex-wrap items-center gap-x-4 gap-y-2 py-1.5">
+      {/* The choices go under it when there's no room beside it (large text on a narrow phone) */}
+      <span className="min-w-[8.5rem] flex-1">
         <span className="block text-base font-medium leading-tight">{label}</span>
         {hint && <span className="block text-sm text-muted-foreground">{hint}</span>}
       </span>

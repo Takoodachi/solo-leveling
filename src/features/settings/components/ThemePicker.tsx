@@ -34,7 +34,7 @@ export function Swatch({ theme, active, onPick }: { theme: Theme; active: boolea
           <span className="h-1 w-3/5 rounded-full" style={{ background: hsl(v['muted-foreground']) }} />
         </span>
       </span>
-      <span className="-mx-1 truncate text-sm font-medium tracking-tight">{theme.name}</span>
+      <span className="-mx-1 text-balance text-sm font-medium leading-tight tracking-tight">{theme.name}</span>
     </button>
   )
 }
@@ -116,7 +116,7 @@ export default function ThemePicker() {
             <span className="flex h-[4.25rem] items-center justify-center rounded-xl border border-dashed border-foreground/25 text-muted-foreground">
               {own ? <Pencil size={18} /> : <Plus size={20} />}
             </span>
-            <span className="truncate px-0.5 text-sm font-medium">{own ? 'Edit colours' : 'Make your own'}</span>
+            <span className="text-balance text-sm font-medium leading-tight">{own ? 'Edit colours' : 'Make your own'}</span>
           </button>
         </div>
       </div>
