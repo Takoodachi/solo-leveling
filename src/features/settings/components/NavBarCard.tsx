@@ -28,7 +28,7 @@ export default function NavBarCard() {
   }
 
   return (
-    <div className="flex flex-col gap-4 rounded-3xl bg-card p-5">
+    <div className="flex flex-col gap-5">
       <div className="grid grid-cols-5 items-center gap-1 rounded-2xl bg-background px-1 py-3" aria-hidden="true">
         <PreviewTab tab={HOME_TAB} />
         <PreviewTab tab={NAV_CHOICES[slots[0]]} />
@@ -39,7 +39,7 @@ export default function NavBarCard() {
 
       {([0, 1] as const).map(slot => (
         <div key={slot} className="flex flex-col gap-2">
-          <p className="eyebrow text-muted-foreground">{slot === 0 ? 'Left of +' : 'Right of +'}</p>
+          <p className="font-medium">{slot === 0 ? 'Left of +' : 'Right of +'}</p>
           <div className="flex flex-wrap gap-2">
             {NAV_ORDER.map(id => {
               const tab = NAV_CHOICES[id]
@@ -65,9 +65,9 @@ export default function NavBarCard() {
       ))}
       <p className="text-sm text-muted-foreground">Home and Settings stay at the ends. Pages that aren’t in the bar are listed on your Profile.</p>
 
-      <div id="bottom-bar--add" className="flex flex-col gap-2 border-t border-foreground/[0.06] pt-4">
+      <div id="bottom-bar--add" className="mt-2">
         <p className="font-medium">The + button</p>
-        <p className="-mt-1 mb-1 text-sm text-muted-foreground">What it offers. Drag to reorder, switch off what you don’t use.</p>
+        <p className="mb-2 text-sm text-muted-foreground">What it offers. Drag to reorder, switch off what you don’t use.</p>
         <QuickActionsEditor />
       </div>
     </div>

@@ -160,6 +160,7 @@
     ::before,
     ::after {
       animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
@@ -416,6 +417,9 @@
     to {
       clip-path: inset(0);
     }
+  }
+  .risen {
+    animation: fade-in 0.4s 1.8s ease-out backwards;
   }
   /* The + button: a block with a peak for a top */
   .summit {

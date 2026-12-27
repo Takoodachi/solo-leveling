@@ -209,13 +209,13 @@ export interface NewBest {
   previous: number
 }
 
-/** "est. 1RM 87.5 → 92 kg" (in the unit shown), "Longest 4.8 → 5.2 km", "Fastest 5:50 → 5:30 /km". */
+/** "Est. 1RM 87.5 → 92 kg" (in the unit shown), "Longest 4.8 → 5.2 km", "Fastest 5:50 → 5:30 /km". */
 export function describeBest(b: NewBest & { est1RM?: number }, unit: WeightUnit): { label: string; from: string; to: string } {
   const value = b.value ?? b.est1RM ?? 0
   switch (b.kind ?? '1rm') {
     case 'distance': return { label: 'Longest', from: formatKm(b.previous), to: formatKm(value) }
     case 'speed': return { label: 'Fastest', from: formatSpeed(b.exerciseId, b.previous), to: formatSpeed(b.exerciseId, value) }
-    case '1rm': return { label: 'est. 1RM', from: String(shownWeight(b.previous, unit)), to: `${shownWeight(value, unit)} ${unit}` }
+    case '1rm': return { label: 'Est. 1RM', from: String(shownWeight(b.previous, unit)), to: `${shownWeight(value, unit)} ${unit}` }
   }
 }
 

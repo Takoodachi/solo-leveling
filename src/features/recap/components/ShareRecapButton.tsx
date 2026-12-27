@@ -22,7 +22,7 @@ export default function ShareRecapButton({ recap, current }: Props) {
   const line = headline(recap, { shared: true })
   return (
     <>
-      <Button variant="secondary" size="lg" className="gap-2" onClick={() => setOpen(true)}>
+      <Button variant="secondary" onClick={() => setOpen(true)}>
         <Share2 size={18} /> Share as image
       </Button>
       <ShareImageDialog

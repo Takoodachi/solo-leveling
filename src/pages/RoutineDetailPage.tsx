@@ -13,13 +13,10 @@ import { useRoutineOrTemplate, copyTemplate } from '@/features/workouts/hooks/us
 import { useExerciseMap, useRoutineMinutes } from '@/features/workouts/hooks/useExercises'
 import { useActiveWorkout } from '@/features/workouts/hooks/useActiveWorkout'
 import RoutineExercises from '@/features/workouts/components/RoutineExercises'
-import { routinePeaks, SCENE, sceneOfPeaks } from '@/features/workouts/routineRange'
+import { PEAK_LABELS, routinePeaks, SCENE, sceneOfPeaks } from '@/features/workouts/routineRange'
 import { useShareRoutineLink } from '@/features/leaderboard/useShareRoutineLink'
 import { useGoBack } from '@/hooks/useGoBack'
 import { toneStyle, usePhotoTone } from '@/features/workouts/photoTone'
-
-/** More peaks than this and their weights run into each other (they're in the list too). */
-const LABELS = 8
 
 export default function RoutineDetailPage() {
   const { id } = useParams()
@@ -66,7 +63,7 @@ export default function RoutineDetailPage() {
         photo={image}
         height={SCENE}
         ranges={range ? [range] : []}
-        over={range && peaks!.length <= LABELS && read?.aims.map((aim, i) => aim?.tag?.weight && <OnTop key={i} range={range} at={i}>{parseFloat(aim.tag.weight)}</OnTop>)}
+        over={range && peaks!.length <= PEAK_LABELS && read?.aims.map((aim, i) => aim?.tag?.weight && <OnTop key={i} range={range} at={i}>{parseFloat(aim.tag.weight)}</OnTop>)}
       >
         <div className="text-foreground" style={toneStyle(tone)}>
           <div className="-mx-2 flex items-center gap-1.5 pt-1">

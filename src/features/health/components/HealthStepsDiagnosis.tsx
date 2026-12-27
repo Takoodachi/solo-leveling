@@ -30,13 +30,13 @@ export default function HealthStepsDiagnosis({ version }: { version: number }) {
 
   const empty = data.sources.length === 0
   return (
-    <div className="flex flex-col gap-2 rounded-2xl bg-foreground/5 p-3 text-sm">
-      <p className="font-semibold text-muted-foreground">What Health Connect has</p>
-      <div className="flex gap-4">
+    <div className="flex flex-col gap-2 text-sm">
+      <p className="text-base font-medium">What Health Connect has</p>
+      <div className="flex gap-6">
         {data.days.map(d => (
           <div key={d.date} className="flex flex-col">
             <span className="text-muted-foreground">{dayLabel(d.date)}</span>
-            <span className="text-sm font-semibold tabular-nums">{d.steps.toLocaleString()}</span>
+            <span className="font-heading text-lg font-bold tabular-nums">{d.steps.toLocaleString()}</span>
           </div>
         ))}
       </div>

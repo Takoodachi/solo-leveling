@@ -2,7 +2,7 @@ import { db } from '@/db'
 import { allSets, cached, exercisesById, workoutsById } from '@/db/read'
 import { setModeFor } from '@/lib/workoutMath'
 import type { Range } from '@/lib/terrain'
-import type { Exercise, RoutineExercise } from '@/types'
+import type { Exercise, RoutineExercise, WorkoutSetWithExercise } from '@/types'
 import { liftKind, type LiftKind } from './progression'
 
 /**
@@ -43,6 +43,9 @@ export function peaksOf(items: Pick<RoutineExercise, 'exerciseId' | 'sets' | 're
 
 export const routinePeaks = async (items: RoutineExercise[]): Promise<number[]> => peaksOf(items, await exercisesById(), await lastWeights())
 
+/** More peaks than this and their weights run into each other (they're in the list below too). */
+export const PEAK_LABELS = 8
+
 /** How tall the scene on a routine's page is. */
 export const SCENE = 172
 
@@ -62,6 +65,19 @@ export function sceneOfPeaks(items: Pick<RoutineExercise, 'sets'>[], peaks: numb
     seed: 12,
   }
 }
+
+/** The same for a workout that's done, a little taller: the flags of its new bests stand on top. */
+export const DONE_SCENE = SCENE + 20
+
+/** What a finished workout lifted (or ran, or held), exercise by exercise in its order, as its peaks. */
+export function sceneOfWorkout(exercises: WorkoutSetWithExercise[][]): Range {
+  const items = exercises.map(sets => ({ exerciseId: sets[0].exerciseId, sets: sets.length, reps: sets[0].duration ?? 0 }))
+  const weights = new Map(exercises.map(sets => [sets[0].exerciseId, topWeight(sets)]))
+  const scene = sceneOfPeaks(items, peaksOf(items, new Map(exercises.map(([set]) => [set.exerciseId, set.exercise])), weights))
+  return { ...scene, base: scene.base + DONE_SCENE - SCENE }
+}
+
+export const topWeight = (sets: Pick<WorkoutSetWithExercise, 'weight'>[]) => Math.max(0, ...sets.map(s => s.weight ?? 0))
 
 /** How tall the week at the top of the Plan page is. */
 export const WEEK_SCENE = 142

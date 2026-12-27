@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { ChevronDown } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import SectionHeader from '@/components/SectionHeader'
+import { Button } from '@/components/ui/button'
 import { useSettings } from '@/features/settings/hooks/useSettings'
 import { ACHIEVEMENT_CATEGORIES } from '../achievements'
 import { achievementGoalsFrom, toggleAchievementGoal } from '../goals'
@@ -47,44 +47,37 @@ export default function AchievementsSection() {
   )
 
   return (
-    <section id="achievements" className="flex flex-col gap-3">
-      <div className="flex items-baseline justify-between">
-        <h2 className="text-lg font-semibold">Achievements</h2>
-        <span className="text-sm text-muted-foreground">{unlocked.length} / {allAchievements.length}</span>
-      </div>
+    <section id="achievements" className="flex flex-col gap-5">
+      <SectionHeader action={<span className="text-sm tabular-nums text-muted-foreground">{unlocked.length} of {allAchievements.length}</span>}>Achievements</SectionHeader>
 
-      {goals.map(key => {
-        const a = byKey.get(key)
-        return a && <GoalCard key={key} achievement={a} value={progress?.[key]} onOpen={() => open(a)} />
-      })}
+      {goals.length > 0 && (
+        <div className="rows rounded-3xl bg-card">
+          {goals.map(key => {
+            const a = byKey.get(key)
+            return a && <GoalCard key={key} achievement={a} value={progress?.[key]} onOpen={() => open(a)} />
+          })}
+        </div>
+      )}
 
       {!expanded && (unlocked.length > 0
-        ? <div className="grid grid-cols-3 gap-2.5">{unlocked.slice(0, LATEST).map(tile)}</div>
-        : <p className="rounded-3xl bg-card p-5 text-sm text-muted-foreground">Nothing unlocked yet. Your first workout, meal or weigh-in earns one.</p>)}
+        ? <div className="grid grid-cols-3 gap-3">{unlocked.slice(0, LATEST).map(tile)}</div>
+        : <p className="text-muted-foreground">Nothing unlocked yet. Your first workout, meal or weigh-in earns one.</p>)}
 
       {expanded && ACHIEVEMENT_CATEGORIES.map(category => {
         const inCategory = allAchievements.filter(a => a.category === category.key)
         const earned = inCategory.filter(a => a.unlocked)
         return (
-          <div key={category.key} className="flex flex-col gap-2">
-            <p className="eyebrow flex justify-between px-1 text-muted-foreground">
-              <span>{category.label}</span>
-              <span>{earned.length} / {inCategory.length}</span>
-            </p>
-            <div className="grid grid-cols-3 gap-2.5">{[...earned, ...inCategory.filter(a => !a.unlocked)].map(tile)}</div>
+          <div key={category.key} className="flex flex-col gap-3">
+            <h3 className="flex items-baseline justify-between font-semibold">
+              {category.label}
+              <span className="text-sm font-normal tabular-nums text-muted-foreground">{earned.length} of {inCategory.length}</span>
+            </h3>
+            <div className="grid grid-cols-3 gap-x-3 gap-y-5">{[...earned, ...inCategory.filter(a => !a.unlocked)].map(tile)}</div>
           </div>
         )
       })}
 
-      <button
-        type="button"
-        onClick={() => setExpanded(!expanded)}
-        aria-expanded={expanded}
-        className="flex h-11 items-center justify-center gap-1.5 rounded-full bg-secondary text-sm font-semibold hover:bg-accent"
-      >
-        {expanded ? 'Show less' : `Show all ${allAchievements.length}`}
-        <ChevronDown size={16} className={cn('transition-transform', expanded && 'rotate-180')} />
-      </button>
+      <Button variant="secondary" onClick={() => setExpanded(!expanded)} aria-expanded={expanded}>{expanded ? 'Show less' : `Show all ${allAchievements.length}`}</Button>
 
       <AchievementSheet
         open={sheetOpen}

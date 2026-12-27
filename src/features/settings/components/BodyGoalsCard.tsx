@@ -4,7 +4,6 @@ import { Button } from '@/components/ui/button'
 import DatePicker from '@/components/DatePicker'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { Badge } from '@/components/ui/badge'
 import NumberStepper from '@/components/NumberStepper'
 import Segmented from '@/components/Segmented'
 import { useBodyMetrics } from '@/features/bodyMetrics/useBodyMetrics'
@@ -13,7 +12,6 @@ import { useExpenditure } from '@/features/nutrition/expenditure'
 import { useTargets } from '@/features/nutrition/hooks/useTargets'
 import { useNow } from '@/hooks/useNow'
 import { toDateStr } from '@/lib/date'
-import { cn } from '@/lib/utils'
 import { countsSteps } from '@/lib/stepCalories'
 import { useSettings } from '../hooks/useSettings'
 import { bodyKg, bodyWeight, cmFrom, feetInches, useUnits } from '../units'
@@ -101,17 +99,17 @@ export default function BodyGoalsCard() {
   }
 
   return (
-    <div className="flex flex-col gap-5 rounded-3xl bg-card p-5">
+    <>
       <HeightField cm={heightCm} onChange={cm => void updateSettings({ heightCm: cm })} />
       <div className="flex flex-col gap-1.5">
         <Label>Biological sex</Label>
-        <Segmented size="sm" value={sex ?? ('' as Sex)} options={[{ value: 'male', label: 'Male' }, { value: 'female', label: 'Female' }]} onChange={v => void updateSettings({ sex: v })} className="bg-secondary" />
+        <Segmented size="sm" value={sex ?? ('' as Sex)} options={[{ value: 'male', label: 'Male' }, { value: 'female', label: 'Female' }]} onChange={v => void updateSettings({ sex: v })} />
       </div>
       {bmi && cat && (
-        <div className="flex items-center justify-between rounded-2xl bg-secondary px-4 py-3">
-          <span className="text-sm text-muted-foreground">BMI</span>
-          <span className="flex items-center gap-2 font-semibold">{bmi}<Badge variant="outline" className={cn('text-sm', cat.color)}>{cat.label}</Badge></span>
-        </div>
+        <p className="flex items-baseline justify-between text-sm">
+          <span className="font-medium">BMI</span>
+          <span className="font-semibold tabular-nums">{bmi}, <span className={cat.color}>{cat.label.toLowerCase()}</span></span>
+        </p>
       )}
       <div className="flex flex-col gap-1.5">
         <Label htmlFor="training-since">Training since</Label>
@@ -130,17 +128,17 @@ export default function BodyGoalsCard() {
       </div>
       <div className="flex flex-col gap-1.5">
         <Label>Goal</Label>
-        <Segmented size="sm" value={goalType ?? ('' as GoalType)} options={GOALS} onChange={v => void updateSettings({ goalType: v })} className="bg-secondary" />
+        <Segmented size="sm" value={goalType ?? ('' as GoalType)} options={GOALS} onChange={v => void updateSettings({ goalType: v })} />
       </div>
       {goalType === 'cut' && (
         <div className="flex flex-col gap-1.5">
           <Label>Pace (of your weight, a week)</Label>
-          <Segmented size="sm" value={String(settings?.goalPace ?? 0.5)} options={CUT_PACES.map(p => ({ value: String(p), label: `${p}%` }))} onChange={v => void updateSettings({ goalPace: Number(v) })} className="bg-secondary" />
+          <Segmented size="sm" value={String(settings?.goalPace ?? 0.5)} options={CUT_PACES.map(p => ({ value: String(p), label: `${p}%` }))} onChange={v => void updateSettings({ goalPace: Number(v) })} />
           <p className="text-sm text-muted-foreground">Slower keeps more muscle. The weekly check-in on Home aims for it.</p>
         </div>
       )}
       {goalType === 'bulk' && (
-        <p className="-mt-3 text-sm text-muted-foreground">Gaining 0.25% of your weight a week, or 0.5% in your first year of lifting, when it builds the most muscle.</p>
+        <p className="-mt-5 text-sm text-muted-foreground">Gaining 0.25% of your weight a week, or 0.5% in your first year of lifting, when it builds the most muscle.</p>
       )}
       {/* Mounted once settings are read, so the field starts from the saved goal */}
       {settings && <GoalWeightField kg={settings.goalWeightKg} onChange={kg => void updateSettings({ goalWeightKg: kg })} />}
@@ -155,6 +153,6 @@ export default function BodyGoalsCard() {
           {!weight ? 'Log your weight (Analytics → Body weight) to get target suggestions.' : 'Fill in height, sex and goal to get target suggestions.'}
         </p>
       )}
-    </div>
+    </>
   )
 }

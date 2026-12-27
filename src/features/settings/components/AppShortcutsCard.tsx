@@ -23,7 +23,7 @@ export default function AppShortcutsCard() {
   }
 
   return (
-    <div className="flex flex-col gap-3 rounded-3xl bg-card p-5">
+    <div className="flex flex-col gap-3">
       <p className="text-sm text-muted-foreground">
         Press and hold the app’s icon on your phone to jump straight in. Pick up to {MAX_APP_SHORTCUTS}; they’re listed in the order you tap them.
       </p>

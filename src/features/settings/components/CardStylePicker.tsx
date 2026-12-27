@@ -1,5 +1,4 @@
 import type { CSSProperties } from 'react'
-import { Check } from 'lucide-react'
 import type { CardStyle } from '@/types'
 import { cn } from '@/lib/utils'
 import { CARD_STYLES, applyCardStyle, cardStyleOf } from '../cardStyle'
@@ -28,9 +27,9 @@ export default function CardStylePicker() {
   }
 
   return (
-    <div className="flex flex-col gap-2 rounded-3xl bg-card p-4">
-      <p className="eyebrow px-1 text-muted-foreground">Card style</p>
-      <div className="grid grid-cols-3 gap-1.5">
+    <div className="flex flex-col gap-2">
+      <p className="font-medium">Card style</p>
+      <div className="-mx-1.5 grid grid-cols-3">
         {CARD_STYLES.map(s => (
           <button
             key={s.id}
@@ -38,24 +37,21 @@ export default function CardStylePicker() {
             onClick={() => pick(s.id)}
             aria-pressed={s.id === active}
             aria-label={`${s.name} cards`}
-            className={cn('flex min-w-0 flex-col gap-1.5 rounded-2xl p-1.5 text-left ring-2 transition-colors', s.id === active ? 'ring-primary' : 'ring-transparent hover:ring-border')}
+            className={cn('press flex min-w-0 flex-col gap-1 rounded-2xl p-1.5', s.id === active && 'picked')}
           >
             <span className="flex h-16 items-center justify-center rounded-xl border border-border bg-background" style={s.id === 'glass' ? { backgroundImage: GLOW } : undefined}>
               <span className="flex h-9 w-4/5 flex-col justify-center gap-1 rounded-lg px-2" style={PREVIEW[s.id]}>
                 <span className="block h-1.5 w-3/5 rounded-full bg-foreground" />
-                <span className="block h-1.5 w-full rounded-full bg-foreground/20">
-                  <span className="block h-full w-2/3 rounded-full bg-primary" />
+                <span className="slope block h-1.5 w-full">
+                  <span className="block h-full w-2/3 bg-primary" />
                 </span>
               </span>
             </span>
-            <span className="flex items-center justify-between gap-1 px-0.5 text-sm font-medium">
-              <span className="truncate">{s.name}</span>
-              {s.id === active && <Check size={14} className="shrink-0 text-primary" />}
-            </span>
+            <span className="truncate px-0.5 text-sm font-medium">{s.name}</span>
           </button>
         ))}
       </div>
-      <p className="px-1 text-sm text-muted-foreground">{CARD_STYLES.find(s => s.id === active)?.blurb}</p>
+      <p className="text-sm text-muted-foreground">{CARD_STYLES.find(s => s.id === active)?.blurb}</p>
     </div>
   )
 }

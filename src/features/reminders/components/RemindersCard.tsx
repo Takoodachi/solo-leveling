@@ -1,4 +1,3 @@
-import { Bell } from 'lucide-react'
 import { format, parseISO } from 'date-fns'
 import { Link } from 'react-router-dom'
 import { toast } from 'sonner'
@@ -49,9 +48,8 @@ export default function RemindersCard() {
   }
 
   return (
-    <div className="flex flex-col rounded-3xl bg-card p-5">
-      <div className="flex items-center gap-3">
-        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-primary/15 text-primary"><Bell size={20} /></span>
+    <div className="flex flex-col gap-5">
+      <div className="flex items-center gap-4">
         <div className="min-w-0 flex-1">
           <p className="font-medium">Notifications</p>
           <p className="text-sm text-muted-foreground">{STATUS[device.state]}</p>
@@ -66,21 +64,19 @@ export default function RemindersCard() {
         )}
       </div>
       {anyOn && device.state === 'off' && (
-        <p className="mt-3 rounded-2xl bg-secondary px-3 py-2 text-sm text-muted-foreground">
+        <p className="-mt-2 text-sm">
           Reminders are set, but this {here} won’t show them until notifications are switched on above.
         </p>
       )}
       {pausedTill && (prefs.workout.on || prefs.stretch.on) && (
-        <p className="mt-3 rounded-2xl bg-secondary px-3 py-2 text-sm text-muted-foreground">
+        <p className="-mt-2 text-sm">
           Training is <Link to="/workouts/plan#pause" className="underline underline-offset-2">paused</Link> until {format(parseISO(pausedTill), 'EEE, MMM d')}, so workout and stretching reminders wait until then.
         </p>
       )}
-      <div className="mt-2 flex flex-col">
-        {REMINDERS.map(def => (
-          <ReminderRow key={def.kind} def={def} pref={prefs[def.kind]} onChange={next => change(def.kind, next)} />
-        ))}
-      </div>
-      <p className="mt-3 text-sm text-muted-foreground">
+      {REMINDERS.map(def => (
+        <ReminderRow key={def.kind} def={def} pref={prefs[def.kind]} onChange={next => change(def.kind, next)} />
+      ))}
+      <p className="text-sm text-muted-foreground">
         A reminder is skipped once you’ve logged that thing for the day. What you choose here follows your account; the switch at the top is per device.
       </p>
     </div>

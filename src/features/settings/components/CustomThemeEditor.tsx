@@ -52,7 +52,7 @@ export default function CustomThemeEditor({ initial, onSave, onCancel }: Props) 
 
   return (
     <div className="flex flex-col gap-3">
-      <Segmented value={draft.mode} options={MODES} onChange={mode => setDraft(d => withMode(d, mode))} size="sm" className="bg-secondary" />
+      <Segmented value={draft.mode} options={MODES} onChange={mode => setDraft(d => withMode(d, mode))} size="sm" />
       <div className="flex flex-col">
         {PARTS.map(part => {
           const value = parseHsl(colour[part.key]) as Hsl
@@ -78,7 +78,7 @@ export default function CustomThemeEditor({ initial, onSave, onCancel }: Props) 
                     onChange={next => change({ [part.key]: hsl(next) })}
                   />
                   {part.key === 'gradient' && draft.gradient && (
-                    <button type="button" onClick={() => setDraft(d => ({ mode: d.mode, accent: d.accent, background: d.background }))} className="mb-2 h-9 rounded-full bg-secondary px-3 text-sm font-semibold hover:bg-accent">
+                    <button type="button" onClick={() => setDraft(d => ({ mode: d.mode, accent: d.accent, background: d.background }))} className="mb-2 h-11 rounded-full bg-secondary px-4 text-sm font-semibold hover:bg-accent">
                       Follow the accent
                     </button>
                   )}

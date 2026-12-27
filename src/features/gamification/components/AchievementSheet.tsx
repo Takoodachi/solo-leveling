@@ -1,5 +1,6 @@
 import { format } from 'date-fns'
 import { Target } from 'lucide-react'
+import Slope from '@/components/Slope'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import { useUnits } from '@/features/settings/units'
@@ -23,12 +24,12 @@ export default function AchievementSheet({ open, achievement: a, value, isGoal, 
   const unit = useUnits(s => s.weight)
   return (
     <Sheet open={open && !!a} onOpenChange={next => { if (!next) onClose() }}>
-      <SheetContent side="bottom" className="px-4">
+      <SheetContent side="bottom">
         {a && (
           <>
             <SheetHeader className="items-center text-center">
               <span className={a.unlocked ? 'text-4xl' : 'text-4xl opacity-60 grayscale'} aria-hidden="true">{a.icon}</span>
-              <SheetTitle className="text-lg">{a.title}</SheetTitle>
+              <SheetTitle>{a.title}</SheetTitle>
               <SheetDescription>{describeAchievement(a, unit)}</SheetDescription>
               <p className="text-sm font-semibold text-primary">+{achievementXp(a)} XP</p>
             </SheetHeader>
@@ -39,9 +40,7 @@ export default function AchievementSheet({ open, achievement: a, value, isGoal, 
             ) : (
               <div className="flex flex-col gap-4 py-5">
                 <div>
-                  <div className="h-2 overflow-hidden rounded-full bg-secondary" aria-hidden="true">
-                    <div className="h-full rounded-full bg-primary transition-[width] duration-700" style={{ width: `${pct * 100}%` }} />
-                  </div>
+                  <Slope at={pct} rise="achievement" />
                   <p className="mt-1.5 text-center text-sm tabular-nums text-muted-foreground">{value === undefined ? ' ' : progressLabel(a, value, unit)}</p>
                 </div>
                 <Button variant={isGoal ? 'secondary' : 'default'} size="lg" className="gap-2" onClick={onToggleGoal}>

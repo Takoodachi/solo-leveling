@@ -69,8 +69,8 @@ export default function SharedRoutines({ routines, name, self, initialOpen = nul
               </span>
               <ChevronDown size={18} className={cn('shrink-0 text-muted-foreground transition-transform duration-200', isOpen && 'rotate-180')} />
             </button>
-            <Collapse open={isOpen} className="pb-4">
-              <ul className="flex flex-col text-sm">
+            <Collapse open={isOpen}>
+              <ul className="flex flex-col pb-4 text-sm">
                 {r.items.map((item, i) => {
                   const known = exerciseMap.get(item.id)
                   const cardio = (known?.type ?? item.ex?.type) === 'cardio'
@@ -83,9 +83,9 @@ export default function SharedRoutines({ routines, name, self, initialOpen = nul
                 })}
               </ul>
               {!self && (copies[r.id] ? (
-                <Button variant="secondary" className="mt-3 w-full" onClick={() => navigate(`/workouts/routine/${copies[r.id]}`)}>Added, open yours</Button>
+                <Button variant="secondary" className="mb-4 w-full" onClick={() => navigate(`/workouts/routine/${copies[r.id]}`)}>Added, open yours</Button>
               ) : (
-                <Button className="mt-3 w-full" onClick={() => void add(r)}>Add to my routines</Button>
+                <Button className="mb-4 w-full" onClick={() => void add(r)}>Add to my routines</Button>
               ))}
             </Collapse>
           </div>

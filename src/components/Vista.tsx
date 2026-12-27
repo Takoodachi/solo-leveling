@@ -17,6 +17,8 @@ interface Props {
   behind?: ReactNode
   /** What stands in the range (labels, flags), placed by shares of its width. */
   over?: ReactNode
+  /** The range comes up out of the ground, and what stands on it once it has. */
+  rise?: boolean
   /** What a card grows into (lib/morph.ts). */
   morph?: string
   /** The screen's own header, in front of the sky. */
@@ -31,7 +33,7 @@ const BACK = 'pointer-events-none absolute bottom-0 left-1/2 top-[calc(-1*env(sa
  * The top of a screen: its header against the sky and, under it, a range drawn from the user's own
  * numbers. With the mountains switched off there is just the header (over the photo, if it has one).
  */
-export default function Vista({ ranges, height, fade = 0.72, dawn, photo, behind, over, morph, children, className }: Props) {
+export default function Vista({ ranges, height, fade = 0.72, dawn, photo, behind, over, rise, morph, children, className }: Props) {
   const calm = useCalm()
   // Only a picture of the device's own making (a data URL) is drawn
   const image = photo?.startsWith('data:image/') ? photo : undefined
@@ -45,8 +47,8 @@ export default function Vista({ ranges, height, fade = 0.72, dawn, photo, behind
         // On a wide screen it stays a phone and a half wide, and its ends fade
         <div className="relative left-1/2 w-screen max-w-[44rem] -translate-x-1/2" style={{ height }}>
           {behind}
-          {ranges.length > 0 && <Terrain ranges={ranges} height={height} fade={fade} className="range-ends absolute inset-0" />}
-          {over}
+          {ranges.length > 0 && <Terrain ranges={ranges} height={height} fade={fade} className={cn('range-ends absolute inset-0', rise && 'peak-rise')} />}
+          {rise ? <div className="risen">{over}</div> : over}
         </div>
       )}
     </div>

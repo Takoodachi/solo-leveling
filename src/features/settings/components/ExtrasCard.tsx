@@ -8,10 +8,10 @@ export default function ExtrasCard() {
   const { settings, updateSettings } = useSettings()
   const signedIn = useAuthStore(s => !!s.userId)
   return (
-    <div className="flex flex-col rounded-3xl bg-card px-4">
+    <div className="flex flex-col gap-5">
       {extrasHere(signedIn).map(x => (
         // The id is what the search links to (opens the section and lands here)
-        <div key={x.key} id={`extras--${x.key}`} className="flex items-center gap-3 border-b border-foreground/5 py-3.5 last:border-0">
+        <div key={x.key} id={`extras--${x.key}`} className="flex items-center gap-4">
           <div className="min-w-0 flex-1">
             <p className="font-medium">{x.label}</p>
             <p className="text-sm text-muted-foreground">{x.description}</p>

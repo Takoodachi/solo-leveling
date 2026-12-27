@@ -29,7 +29,7 @@ export default function AccountCard() {
   // connection once the hour a session lasts is up. The app works meanwhile; nothing syncs.
   if (!session && userId) {
     return (
-      <div className="flex flex-col gap-2 rounded-3xl bg-card p-5">
+      <div className="flex flex-col gap-2">
         <p className="flex items-center gap-2 font-semibold"><CloudOff size={18} className="text-muted-foreground" /> Waiting for a connection</p>
         <p className="text-sm text-muted-foreground">Your sign-in is checked again as soon as you’re online. What you log meanwhile is kept on this device and syncs then.</p>
       </div>
@@ -38,7 +38,7 @@ export default function AccountCard() {
 
   if (!session) {
     return (
-      <div className="flex flex-col gap-3 rounded-3xl bg-card p-5">
+      <div className="flex flex-col gap-3">
         <p className="flex items-center gap-2 font-semibold"><CloudOff size={18} className="text-muted-foreground" /> Not syncing</p>
         <p className="text-sm text-muted-foreground">Sign in to back up your data and use it on another device. What you’ve logged here comes with you.</p>
         <Button className="gap-2" onClick={() => navigate('/login')}><LogIn size={16} /> Sign in</Button>
@@ -73,7 +73,7 @@ export default function AccountCard() {
   }
 
   return (
-    <div className="flex flex-col gap-4 rounded-3xl bg-card p-5">
+    <div className="flex flex-col gap-4">
       <div className="flex items-start gap-3">
         <Cloud size={20} className={status.state === 'error' ? 'mt-0.5 text-destructive' : 'mt-0.5 text-primary'} />
         <div className="min-w-0 flex-1">
@@ -83,15 +83,15 @@ export default function AccountCard() {
               ? 'Syncing…'
               : status.state === 'error'
                 ? /fetch|network|load failed|timeout|timed out/i.test(status.error ?? '')
-                  ? 'Can’t reach the server — will retry automatically'
-                  : 'Last sync had a problem — will retry'
+                  ? 'Can’t reach the server. It tries again by itself.'
+                  : 'The last sync had a problem. It tries again by itself.'
                 : synced}
           </p>
         </div>
         <button
           type="button"
           onClick={() => userId && void syncService.sync(userId)}
-          className="flex h-10 w-10 items-center justify-center rounded-full bg-secondary"
+          className="press -my-1 flex size-11 items-center justify-center rounded-full bg-secondary"
           aria-label="Sync now"
         >
           <RefreshCw size={16} className={status.state === 'syncing' ? 'animate-spin' : ''} />

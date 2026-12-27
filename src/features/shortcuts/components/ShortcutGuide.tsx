@@ -6,7 +6,7 @@ import { APP_KEY, SHORTCUT_URL, copy } from '../shortcutKey'
 
 function CopyChip({ text, label }: { text: string | null; label: string }) {
   return (
-    <button type="button" onClick={() => copy(text, label)} className="mx-0.5 inline-flex h-9 items-center gap-1.5 rounded-full bg-background/60 px-3 align-middle text-sm font-semibold text-foreground">
+    <button type="button" onClick={() => copy(text, label)} className="mx-0.5 inline-flex h-9 items-center gap-1.5 rounded-full bg-secondary px-3 align-middle text-sm font-semibold text-foreground">
       <Copy size={13} /> {label}
     </button>
   )
@@ -17,13 +17,13 @@ const B = ({ children }: { children: ReactNode }) => <b className="font-semibold
 
 function Part({ title, open, onToggle, children }: { title: string; open: boolean; onToggle: () => void; children: ReactNode }) {
   return (
-    <div className="rounded-2xl bg-secondary">
-      <button type="button" onClick={onToggle} aria-expanded={open} className="press-row flex min-h-12 w-full items-center gap-2 rounded-2xl px-4 text-left text-sm font-semibold">
+    <div>
+      <button type="button" onClick={onToggle} aria-expanded={open} className="press-row -mx-5 flex min-h-12 w-[calc(100%+2.5rem)] items-center gap-2 px-5 text-left font-medium">
         <span className="flex-1">{title}</span>
         <ChevronDown size={18} className={cn('shrink-0 text-muted-foreground transition-transform', open && 'rotate-180')} />
       </button>
       <Collapse open={open}>
-        <ol className="flex list-decimal flex-col gap-2 pb-4 pl-9 pr-4 text-sm leading-relaxed text-muted-foreground">{children}</ol>
+        <ol className="flex list-decimal flex-col gap-2 pb-4 pl-5 text-sm leading-relaxed text-muted-foreground">{children}</ol>
       </Collapse>
     </div>
   )
@@ -39,7 +39,7 @@ export default function ShortcutGuide({ myKey }: { myKey: string | null }) {
   )
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="rows -mx-5">
       {part(0, <>
         <li>Open <B>Shortcuts</B>, tap <B>+</B>, then tap the name at the top and call it <B>Solo water</B>.</li>
         <li>Add the action <B>Format Date</B> (it starts on Current Date). Tap the arrow beside it, set <B>Date Format</B> to <B>Custom</B> and type <B>yyyy-MM-dd</B> as the <B>Format String</B>.</li>

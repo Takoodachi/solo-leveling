@@ -1,6 +1,6 @@
 import {
   ALargeSmall, Award, Bell, ClipboardList, BicepsFlexed, CalendarCheck, CalendarDays, ChartColumn, CirclePause, ChartLine, ChartPie, Cloud, Dumbbell, Eye, Flag,
-  Footprints, GlassWater, Goal, HeartPulse, History, House, LayoutGrid, Lightbulb, ListChecks, ListPlus, MapPin, Medal, Music2, PanelBottom, Palette, PersonStanding,
+  Footprints, GlassWater, Goal, HeartPulse, History, House, LayoutGrid, Lightbulb, ListChecks, ListPlus, MapPin, Medal, MountainSnow, Music2, PanelBottom, Palette, PersonStanding,
   Play, Radar, Ruler, Scale, Settings, Smartphone, SunMoon, Target, Timer, ToggleRight, TrendingUp, Trophy, UserRound, UtensilsCrossed, Zap,
   type LucideIcon,
 } from 'lucide-react'
@@ -54,6 +54,7 @@ export const SETTING_ENTRIES: Entry[] = [
   { id: 'workout-screen', title: 'Workout screen', subtitle: 'Settings › Workouts', keywords: 'classic old new look layout design style ui logger training customize hide show big bigger large numbers buttons plus minus last time previous rank notes rest timer music controls position top bottom move place', Icon: Dumbbell, to: '/settings#workouts--screen' },
   { id: 'theme', title: 'Theme', subtitle: 'Settings › Theme', keywords: `dark light mode colour colours color colors palette appearance look accent bright night custom own ${THEMES.map(t => t.name).join(' ')}`, Icon: Palette, to: '/settings#theme' },
   { id: 'day-night', title: 'Day and night themes', subtitle: 'Settings › Theme', keywords: 'auto automatic automatically follow system phone dark light mode switch change evening morning two themes', Icon: SunMoon, to: '/settings#theme--auto' },
+  { id: 'mountains', title: 'Mountains', subtitle: 'Settings › Theme', keywords: 'mountain range peaks sky picture pictures art drawing calm calmer plain plainer simple simpler clean minimal hide remove new look 2027', Icon: MountainSnow, to: '/settings#theme--mountains' },
   { id: 'corners', title: 'Corners', subtitle: 'Settings › Theme', keywords: 'round rounded rounder soft sharp square edges shape radius', Icon: Palette, to: '/settings#theme--shape' },
   { id: 'text-size', title: 'Text size', subtitle: 'Settings › Theme', keywords: 'font fonts letters words writing big bigger large larger small smaller tiny zoom read hard to see', Icon: ALargeSmall, to: '/settings#theme--shape' },
   { id: 'card-style', title: 'Card style', subtitle: 'Settings › Theme', keywords: 'cards boxes glass outline glow raised aura solid border transparent look', Icon: Palette, to: '/settings#theme' },
@@ -61,7 +62,7 @@ export const SETTING_ENTRIES: Entry[] = [
   { id: 'bottom-bar', title: 'Bottom bar', subtitle: 'Settings', keywords: 'navigation nav bar tabs menu buttons', Icon: PanelBottom, to: '/settings#bottom-bar' },
   { id: 'add-button', title: 'The + button', subtitle: 'Settings › Bottom bar', keywords: 'plus add quick log button menu shortcuts order arrange reorder customize scan barcode creatine magnesium', Icon: ListPlus, to: '/settings#bottom-bar--add' },
   { id: 'home-screen', title: 'Home screen layout', subtitle: 'Settings › Home screen', keywords: 'widgets cards customize home order arrange daily quest steps calories water creatine magnesium glycinate supplement macros streak', Icon: LayoutGrid, to: '/settings#home-screen' },
-  { id: 'home-search', title: 'Search bar on Home', subtitle: 'Settings › Home screen', keywords: 'search bar home find', Icon: LayoutGrid, to: '/settings#home-screen' },
+  { id: 'home-search', title: 'Search on Home', subtitle: 'Settings › Home screen', keywords: 'search bar button icon home find', Icon: LayoutGrid, to: '/settings#home-screen' },
   ...EXTRAS.filter(x => x.only !== 'android' || isAndroidApp()).map((x): Entry => ({
     id: `extra-${x.key}`, title: x.label, subtitle: 'Settings › Extras', keywords: `${x.keywords} ${x.description}`, Icon: ToggleRight,
     to: `/settings#extras--${x.key}`, only: x.only === 'signedIn' ? 'signedIn' : undefined,

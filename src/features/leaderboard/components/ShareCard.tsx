@@ -12,8 +12,8 @@ export default function ShareCard() {
 
   const sharing = isSharing(settings)
   return (
-    <div className="flex flex-col divide-y divide-foreground/5 rounded-3xl bg-card">
-      <div className="flex items-center gap-3 p-4">
+    <>
+      <div className="flex items-center gap-4">
         <div className="min-w-0 flex-1">
           <p className="font-medium">Share on the leaderboard</p>
           <p className="text-sm text-muted-foreground">
@@ -23,7 +23,7 @@ export default function ShareCard() {
         </div>
         <Switch checked={sharing} onCheckedChange={v => void updateSettings({ shareOnLeaderboard: v })} aria-label="Share on the leaderboard" />
       </div>
-      <div className="flex items-center gap-3 p-4">
+      <div className="flex items-center gap-4">
         <div className="min-w-0 flex-1">
           <p className="font-medium">Show my routines</p>
           <p className="text-sm text-muted-foreground">
@@ -32,6 +32,6 @@ export default function ShareCard() {
         </div>
         <Switch checked={sharing && showsRoutines(settings)} disabled={!sharing} onCheckedChange={v => void updateSettings({ shareRoutines: v })} aria-label="Show my routines" />
       </div>
-    </div>
+    </>
   )
 }

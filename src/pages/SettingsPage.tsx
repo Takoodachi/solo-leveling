@@ -62,86 +62,93 @@ export default function SettingsPage() {
   const extrasOff = extrasHere(signedIn).filter(x => !extraOn(x.key, settings?.extras)).length
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-5">
       <PageHeader title="Settings" bar={false} />
       <SettingsSearch query={query} onQuery={setQuery} />
       {/* While searching, the results stand in for the sections */}
       {!query.trim() && (
         <>
-          {isSupabaseConfigured && (
-            <SettingsSection id="account" title="Account & sync" summary={email ?? (signedIn ? 'Waiting for a connection' : 'Not signed in')} Icon={Cloud}>
-              <AccountCard />
+          {/* Who you are to the app, how it looks, how it works */}
+          <div className="rows rounded-3xl bg-card empty:hidden">
+            {isSupabaseConfigured && (
+              <SettingsSection id="account" title="Account & sync" summary={email ?? (signedIn ? 'Waiting for a connection' : 'Not signed in')} Icon={Cloud}>
+                <AccountCard />
+              </SettingsSection>
+            )}
+            {signedIn && (
+              <SettingsSection id="sharing" title="Leaderboard" summary={isSharing(settings) ? 'Sharing with friends' : 'Not sharing'} Icon={Trophy}>
+                <ShareCard />
+              </SettingsSection>
+            )}
+            {signedIn && isApple() && (
+              <SettingsSection id="apple-health" title="Apple Health" summary="Steps, water and supplements from Shortcuts" Icon={HeartPulse}>
+                <AppleHealthCard />
+              </SettingsSection>
+            )}
+            {isAndroidApp() && (
+              <SettingsSection id="steps" title="Steps" summary="From Samsung Health" Icon={Footprints}>
+                <HealthStepsCard />
+              </SettingsSection>
+            )}
+          </div>
+          <div className="rows rounded-3xl bg-card">
+            <SettingsSection id="theme" title="Theme" summary={`${[...new Set(dayAndNight(settings).map(t => t.name))].join(' / ')}, ${CARD_STYLES.find(s => s.id === cardStyleOf(settings?.cardStyle))?.name} cards`} Icon={Palette}>
+              <ThemePicker />
+              <CardStylePicker />
+              <ShapeCard />
+              <WallpaperCard />
             </SettingsSection>
-          )}
-          {signedIn && (
-            <SettingsSection id="sharing" title="Leaderboard" summary={isSharing(settings) ? 'Sharing with friends' : 'Not sharing'} Icon={Trophy}>
-              <ShareCard />
+            <SettingsSection id="home-screen" title="Home screen" summary={`${homeWidgetsFrom(settings).length} of ${HOME_WIDGETS.length} cards shown`} Icon={LayoutGrid}>
+              <HomeLayoutCard />
             </SettingsSection>
-          )}
-          {signedIn && isApple() && (
-            <SettingsSection id="apple-health" title="Apple Health" summary="Steps, water and supplements from Shortcuts" Icon={HeartPulse}>
-              <AppleHealthCard />
+            <SettingsSection id="bottom-bar" title="Bottom bar" summary={`${NAV_CHOICES[left].label}, ${NAV_CHOICES[right].label}`} Icon={PanelBottom}>
+              <NavBarCard />
             </SettingsSection>
-          )}
-          {isAndroidApp() && (
-            <SettingsSection id="steps" title="Steps" summary="From Samsung Health" Icon={Footprints}>
-              <HealthStepsCard />
+            {isAndroidApp() && (
+              <SettingsSection id="app-icon" title="App icon" summary={shortcuts.map(id => APP_SHORTCUTS[id].label).join(', ') || 'No shortcuts'} Icon={Smartphone}>
+                <AppShortcutsCard />
+              </SettingsSection>
+            )}
+          </div>
+          <div className="rows rounded-3xl bg-card">
+            <SettingsSection id="workouts" title="Workouts" summary={[settings?.look?.workout === 'classic' && 'Classic screen', settings?.workoutTips === false ? 'Tips off' : 'Tips on', gymsOf(settings).length > 1 && `${gymsOf(settings).length} gyms`, music?.name].filter(Boolean).join(', ')} Icon={Dumbbell}>
+              <WorkoutPrefsCard />
             </SettingsSection>
-          )}
-          <SettingsSection id="reminders" title="Reminders" summary={remindersOn ? `${remindersOn} on` : 'None on'} Icon={Bell}>
-            <RemindersCard />
-          </SettingsSection>
-          <SettingsSection id="units" title="Units" summary={`${unitsOf(settings).weight}, ${unitsOf(settings).height === 'cm' ? 'cm' : 'ft, in'}`} Icon={Scale}>
-            <UnitsCard />
-          </SettingsSection>
-          <SettingsSection id="workouts" title="Workouts" summary={[settings?.look?.workout === 'classic' && 'Classic screen', settings?.workoutTips === false ? 'Tips off' : 'Tips on', gymsOf(settings).length > 1 && `${gymsOf(settings).length} gyms`, music?.name].filter(Boolean).join(', ')} Icon={Dumbbell}>
-            <WorkoutPrefsCard />
-          </SettingsSection>
-          <SettingsSection id="theme" title="Theme" summary={`${[...new Set(dayAndNight(settings).map(t => t.name))].join(' / ')}, ${CARD_STYLES.find(s => s.id === cardStyleOf(settings?.cardStyle))?.name} cards`} Icon={Palette}>
-            <ThemePicker />
-            <CardStylePicker />
-            <ShapeCard />
-            <WallpaperCard />
-          </SettingsSection>
-          <SettingsSection id="bottom-bar" title="Bottom bar" summary={`${NAV_CHOICES[left].label}, ${NAV_CHOICES[right].label}`} Icon={PanelBottom}>
-            <NavBarCard />
-          </SettingsSection>
-          <SettingsSection id="home-screen" title="Home screen" summary={`${homeWidgetsFrom(settings).length} of ${HOME_WIDGETS.length} cards shown`} Icon={LayoutGrid}>
-            <HomeLayoutCard />
-          </SettingsSection>
-          <SettingsSection id="extras" title="Extras" summary={extrasOff ? `${extrasOff} off` : 'All on'} Icon={ToggleRight}>
-            <ExtrasCard />
-          </SettingsSection>
-          <Link id="setup" to="/setup" className="flex items-center gap-3 rounded-3xl bg-card p-4 text-left">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-secondary"><ClipboardList size={18} /></span>
-            <span className="min-w-0 flex-1">
-              <span className="block font-semibold">Setup questions</span>
-              <span className="block truncate text-sm text-muted-foreground">Answer them again to fit Home, targets and your plan</span>
-            </span>
-            <ChevronRight size={20} className="shrink-0 text-muted-foreground" />
-          </Link>
-          {isAndroidApp() && (
-            <SettingsSection id="app-icon" title="App icon" summary={shortcuts.map(id => APP_SHORTCUTS[id].label).join(', ') || 'No shortcuts'} Icon={Smartphone}>
-              <AppShortcutsCard />
+            <SettingsSection id="reminders" title="Reminders" summary={remindersOn ? `${remindersOn} on` : 'None on'} Icon={Bell}>
+              <RemindersCard />
             </SettingsSection>
-          )}
-          {taps >= BACKUP_TAPS && (
-            <SettingsSection id="backup" title="Backup" summary="Weekly copies, export and import" Icon={DatabaseBackup}>
-              <div className="flex flex-col gap-3 rounded-3xl bg-card p-5">
-                <p className="text-sm text-muted-foreground">A JSON copy of your data, independent of cloud sync.</p>
-                <div className="flex gap-2">
-                  <ExportButton />
-                  <ImportButton />
+            <SettingsSection id="units" title="Units" summary={`${unitsOf(settings).weight}, ${unitsOf(settings).height === 'cm' ? 'cm' : 'ft, in'}`} Icon={Scale}>
+              <UnitsCard />
+            </SettingsSection>
+            <SettingsSection id="extras" title="Extras" summary={extrasOff ? `${extrasOff} off` : 'All on'} Icon={ToggleRight}>
+              <ExtrasCard />
+            </SettingsSection>
+            <Link id="setup" to="/setup" className="press-row flex min-h-16 items-center gap-4 py-2.5">
+              <ClipboardList size={22} className="shrink-0 text-primary" />
+              <span className="min-w-0 flex-1">
+                <span className="block font-semibold">Setup questions</span>
+                <span className="block truncate text-sm text-muted-foreground">Answer them again to refit the app</span>
+              </span>
+              <ChevronRight size={20} className="shrink-0 text-muted-foreground" />
+            </Link>
+            {taps >= BACKUP_TAPS && (
+              <SettingsSection id="backup" title="Backup" summary="Weekly copies, export and import" Icon={DatabaseBackup}>
+                <div className="flex flex-col gap-3">
+                  <p className="text-sm text-muted-foreground">A JSON copy of your data, independent of cloud sync.</p>
+                  <div className="flex gap-2">
+                    <ExportButton />
+                    <ImportButton />
+                  </div>
+                  <p className="mt-2 text-sm text-muted-foreground">Once a week a copy is also kept on this device, the last four of them. Signing out removes them.</p>
+                  <SavedCopies onDone={() => toast.success('Your copy is back')} />
                 </div>
-                <p className="mt-2 text-sm text-muted-foreground">Once a week a copy is also kept on this device, the last four of them. Signing out removes them.</p>
-                <SavedCopies onDone={() => toast.success('Your copy is back')} />
-              </div>
-            </SettingsSection>
-          )}
+              </SettingsSection>
+            )}
+          </div>
           <button
             type="button"
             onClick={() => setTaps(n => n + 1)}
-            className="mx-auto mt-3 flex items-center justify-center gap-2 text-sm text-muted-foreground"
+            className="mx-auto flex items-center justify-center gap-2 text-sm text-muted-foreground"
           >
             <Logo size={16} /> Solo Leveling v{APP_VERSION}
           </button>
