@@ -49,11 +49,14 @@ export const PEAK_LABELS = 8
 /** How tall the scene on a routine's page is. */
 export const SCENE = 172
 
+/** The widest foot a peak gets, as a share of the picture: one or two exercises across all of it would be mounds. */
+const WIDEST = 0.36
+
 /** The peaks at the top of its page, big enough to carry their weights. */
 export function sceneOfPeaks(items: Pick<RoutineExercise, 'sets'>[], peaks: number[]): Range {
   const step = 1 / peaks.length
   return {
-    summits: peaks.map((p, i) => ({ x: step * (i + 0.5), h: 24 + p * 84, r: step * (0.66 + Math.min(6, items[i].sets) * 0.06), z: 0.34 + (i % 2) * 0.05 })),
+    summits: peaks.map((p, i) => ({ x: step * (i + 0.5), h: 24 + p * 84, r: Math.min(WIDEST, step * (0.66 + Math.min(6, items[i].sets) * 0.06)), z: 0.34 + (i % 2) * 0.05 })),
     base: SCENE - 50,
     ground: 50,
     kind: 'near',
@@ -102,7 +105,7 @@ export function sceneOfWeek(minutes: number[]): Range {
 export function rowOfPeaks(items: Pick<RoutineExercise, 'sets'>[], peaks: number[], height: number): Range {
   const step = 1 / peaks.length
   return {
-    summits: peaks.map((p, i) => ({ x: step * (i + 0.5), h: height * (0.24 + p * 0.56), r: step * (0.52 + Math.min(6, items[i].sets) * 0.05), z: 0.4 })),
+    summits: peaks.map((p, i) => ({ x: step * (i + 0.5), h: height * (0.24 + p * 0.56), r: Math.min(WIDEST, step * (0.52 + Math.min(6, items[i].sets) * 0.05)), z: 0.4 })),
     base: height - 14,
     ground: 16,
     kind: 'near',

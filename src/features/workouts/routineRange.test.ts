@@ -30,5 +30,7 @@ describe('a routine as the ground it covers', () => {
     const { summits } = sceneOfWorkout([[set('curl', 12), set('curl', 14)], [set('squat', 100)]])
     expect(summits.map(s => s.x)).toEqual([0.25, 0.75])
     expect(summits[0].h).toBeLessThan(summits[1].h)
+    // One alone is still a peak, not a mound as wide as the picture
+    expect(sceneOfWorkout([[set('squat', 100)]]).summits[0].r).toBeLessThan(0.4)
   })
 })
