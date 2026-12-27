@@ -15,9 +15,9 @@ export const YEAR_HEIGHT = 150
 /** Until a week has more, this many minutes is a full peak: one short first week mustn't tower. */
 const TALL_MIN = 200
 
-/** Which week of its year a day is in (0 = January 1's). */
+/** Which week of its year a day is in (0 = January 1's). A leap year from a Sunday (2040) has a day over: it joins the last. */
 export function weekOf(date: Date): number {
-  return Math.floor(differenceInCalendarDays(date, startOfWeek(new Date(date.getFullYear(), 0, 1), { weekStartsOn: 1 })) / 7)
+  return Math.min(WEEKS - 1, Math.floor(differenceInCalendarDays(date, startOfWeek(new Date(date.getFullYear(), 0, 1), { weekStartsOn: 1 })) / 7))
 }
 
 /** Minutes trained in each week of a year. */

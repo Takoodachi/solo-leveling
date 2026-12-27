@@ -57,7 +57,7 @@ export default function SavedCopies({ onDone }: { onDone: () => void }) {
   const section = (title: string, lines: CopyLine[], note?: string) => lines.length > 0 && (
     <section>
       <h3 className="font-semibold">{title}</h3>
-      <div className="rows -mx-6">{lines.map(line => {
+      <div className="rows -mx-5">{lines.map(line => {
         const on = ticked.includes(line)
         return (
           <button key={line.label} type="button" role="checkbox" aria-checked={on} onClick={() => toggle(line)} className="press-row flex min-h-14 w-full items-center gap-3 py-2.5 text-left">

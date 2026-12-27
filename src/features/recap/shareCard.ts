@@ -49,11 +49,11 @@ export async function renderRecapCard(recap: Recap, owner: CardOwner, current: b
   }
 
   // New bests, as many as fit above the footer
-  if (recap.bests.length && y + 112 < FOOTER_Y - 40) {
+  if (recap.bests.length && y + 112 < FOOTER_Y - 56) {
     drawHeading(ctx, y, 'New bests', recap.bests.length, accent)
     y += 56
     for (const b of recap.bests) {
-      if (y + 52 > FOOTER_Y - 40) break
+      if (y + 52 > FOOTER_Y - 56) break
       const unit = useUnits.getState().weight
       const value = b.kind === '1rm' ? `${fromKg(b.from, unit)} → ${fromKg(b.to, unit)} ${unit}` : `${b.from} → ${b.to} km`
       font(ctx, 600, 30)

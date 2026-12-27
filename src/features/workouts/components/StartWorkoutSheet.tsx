@@ -30,15 +30,15 @@ export default function StartWorkoutSheet({ open, onOpenChange, routines, today 
         <Button size="lg" className="w-full gap-2" onClick={() => { onOpenChange(false); startEmpty() }}>
           <Plus size={20} /> Empty workout
         </Button>
-        <div className="-mb-2 mt-2 flex flex-col divide-y divide-foreground/[0.07]">
+        <div className="rows -mx-5 -mb-2 mt-2">
           {ordered.map(r => (
             <button
               key={r.uuid}
               type="button"
               onClick={() => { onOpenChange(false); void startFromRoutine(r) }}
-              className="press-row relative -mx-6 flex min-h-[4.25rem] items-center px-6 py-2.5 text-left"
+              className="press-row relative flex min-h-[4.25rem] w-full items-center py-2.5 text-left"
             >
-              <RoutineRange exercises={r.exercises} height={48} className="absolute bottom-0 right-6 w-[38%] opacity-90 [mask-image:linear-gradient(90deg,transparent,#000_28%)]" />
+              <RoutineRange exercises={r.exercises} height={48} className="absolute bottom-0 right-5 w-[38%] opacity-90 [mask-image:linear-gradient(90deg,transparent,#000_28%)]" />
               <span className="relative block w-[66%]">
                 <span className="block text-balance font-semibold">{r.name}</span>
                 <span className="block text-sm text-muted-foreground">

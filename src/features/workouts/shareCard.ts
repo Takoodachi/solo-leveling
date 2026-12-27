@@ -432,8 +432,10 @@ function exerciseRow(ctx: Ctx, sets: WorkoutSetWithExercise[], unitOf: WorkoutSh
   setType(ctx, SM)
   const lines: string[] = []
   for (const part of sets.map(s => describeSet(s, s.exercise, unitOf(s.exerciseId), true))) {
-    const longer = `${lines[lines.length - 1]}, ${part}`
-    if (lines.length > 0 && ctx.measureText(longer).width <= INNER) lines[lines.length - 1] = longer
+    const last = lines.length - 1
+    if (last >= 0) lines[last] += ','
+    const longer = `${lines[last]} ${part}`
+    if (last >= 0 && ctx.measureText(`${longer},`).width <= INNER) lines[last] = longer
     else lines.push(fit(ctx, part, INNER))
   }
   return {
