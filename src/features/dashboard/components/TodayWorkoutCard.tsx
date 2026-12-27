@@ -87,7 +87,7 @@ export default function TodayWorkoutCard({ date, isToday, isFuture, plan, stretc
   const canStart = isToday && !hasDraft
   return (
     <div className="flex flex-col gap-2">
-      {/* Skipped: the plan steps aside for the day (no dot on the week strip, no reminder) until undone */}
+      {/* Skipped: the plan steps aside for the day (no peak on the week strip, no reminder) until undone */}
       {skipped ? (
         <RestCard title={`${routine.name} skipped`} note={isToday ? 'Rest up, or train anyway.' : 'A rest day instead.'}>
           <Button size="sm" variant="secondary" onClick={() => void toggleCheckin('skip', date)}>Undo</Button>
