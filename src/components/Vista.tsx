@@ -42,11 +42,12 @@ export default function Vista({ ranges, height, fade = 0.72, dawn, photo, behind
       {image
         ? <img src={image} alt="" decoding="async" className={cn(BACK, 'vista-photo h-[calc(100%+env(safe-area-inset-top))] max-w-none object-cover')} />
         : !calm && height > 0 && <div aria-hidden="true" className={cn(BACK, 'sky', dawn && 'dawn')} />}
+      {/* Beside the sky and not inside the range, which lies over the header: its light falls behind the words */}
+      {!calm && behind && <div className={cn(BACK, 'top-auto max-w-[44rem]')} style={{ height }}>{behind}</div>}
       {children}
       {calm ? image && <div className="h-24" /> : (
         // On a wide screen it stays a phone and a half wide, and its ends fade
         <div className="relative left-1/2 w-screen max-w-[44rem] -translate-x-1/2" style={{ height }}>
-          {behind}
           {ranges.length > 0 && <Terrain ranges={ranges} height={height} fade={fade} className={cn('range-ends absolute inset-0', rise && 'peak-rise')} />}
           {rise ? <div className="risen">{over}</div> : over}
         </div>
