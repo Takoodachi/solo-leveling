@@ -62,7 +62,7 @@ function Figure({ label, shapes, center, tierOf, gradient, selected, onSelect }:
           <path key={i} d={s.d} fill="transparent" stroke="transparent" strokeWidth={3} className="cursor-pointer" onClick={() => onSelect(s.region!)} />
         )))}
       </svg>
-      <figcaption className="eyebrow text-muted-foreground">{label}</figcaption>
+      <figcaption className="text-sm font-medium text-muted-foreground">{label}</figcaption>
     </figure>
   )
 }
@@ -86,12 +86,12 @@ export default function Bodygraph(props: Props) {
           ))}
         </defs>
       </svg>
-      <div className="grid grid-cols-2 gap-2 rounded-3xl bg-[radial-gradient(closest-side,hsl(var(--primary)/0.14),transparent)] py-2">
+      <div className="grid grid-cols-2 gap-2 py-2">
         <Figure {...props} label="Front" shapes={FRONT} center={CENTER_FRONT} tierOf={tierOf} gradient={gradient} />
         <Figure {...props} label="Back" shapes={BACK} center={CENTER_BACK} tierOf={tierOf} gradient={gradient} />
       </div>
       {/* Tier colour key */}
-      <div className="flex items-center gap-2 text-[0.6875rem] text-muted-foreground">
+      <div className="flex items-center gap-2 text-xs text-muted-foreground">
         <span className="flex items-center gap-1">
           <span className="h-2.5 w-2.5 rounded-full border" style={{ borderColor: MUSCLE_LINE, backgroundColor: MUSCLE_FILL }} /> Unranked
         </span>

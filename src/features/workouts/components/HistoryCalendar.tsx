@@ -1,5 +1,7 @@
 import { format } from 'date-fns'
 import MonthGrid from '@/components/MonthGrid'
+import Peak from '@/components/Peak'
+import { plural } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
 interface Props {
@@ -14,20 +16,18 @@ interface Props {
   firstMonth: string
   /** One line under the grid: what the month added up to. */
   summary: string
-  /** What a filled-in day stands for, read out after its date ("2 workouts" unless given). */
+  /** What a day's peak stands for, read out after its date ("2 workouts" unless given). */
   label?: (count: number) => string
   onMonth: (month: string) => void
   onSelect: (day: string | null) => void
 }
 
-const workouts = (count: number) => `${count} ${count === 1 ? 'workout' : 'workouts'}`
-
 /**
- * A month at a glance, Monday first: the days with a workout are filled in, and tapping one
- * narrows the list to it. Days without one are just days (nothing marks a miss). The food
- * history is the same calendar, with the days food was logged on.
+ * A month at a glance, Monday first: a peak stands on each day with a workout (one for each), and
+ * tapping such a day narrows the list to it. Days without one are just days (nothing marks a miss).
+ * The food history is the same calendar, with the days food was logged on.
  */
-export default function HistoryCalendar({ month, trained, selected, today, firstMonth, summary, label = workouts, onMonth, onSelect }: Props) {
+export default function HistoryCalendar({ month, trained, selected, today, firstMonth, summary, label = n => plural(n, 'workout'), onMonth, onSelect }: Props) {
   return (
     <section className="rounded-3xl bg-card p-3">
       <MonthGrid
@@ -46,23 +46,23 @@ export default function HistoryCalendar({ month, trained, selected, today, first
               aria-pressed={count > 0 ? isSelected : undefined}
               aria-label={`${format(date, 'EEEE d MMMM')}${count ? `, ${label(count)}` : ''}`}
               className={cn(
-                'relative flex h-10 w-10 items-center justify-center rounded-full text-sm tabular-nums transition-colors',
-                count > 0 ? 'bg-foreground font-bold text-background' : 'text-muted-foreground',
-                day === today && count === 0 && 'font-bold text-foreground ring-1 ring-foreground/30',
-                isSelected && 'bg-primary text-primary-foreground',
+                'press flex h-11 w-11 flex-col items-center justify-end rounded-xl pb-0.5 text-sm tabular-nums',
+                count > 0 ? 'font-bold' : 'text-muted-foreground',
+                day === today && 'font-bold text-foreground underline decoration-primary decoration-2 underline-offset-4',
+                isSelected && 'picked',
               )}
             >
-              {format(date, 'd')}
-              {count > 1 && (
-                <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[0.625rem] font-bold text-primary-foreground ring-2 ring-card">
-                  {count}
+              {count > 0 && (
+                <span className="mb-px flex justify-center text-primary">
+                  {Array.from({ length: Math.min(3, count) }, (_, i) => <Peak key={i} width={26} height={15} className={cn(i > 0 && '-ml-3.5')} />)}
                 </span>
               )}
+              {format(date, 'd')}
             </button>
           )
         }}
       />
-      <p className="mt-3 text-center text-xs text-muted-foreground">{summary}</p>
+      <p className="mt-2 text-center text-sm text-muted-foreground">{summary}</p>
     </section>
   )
 }

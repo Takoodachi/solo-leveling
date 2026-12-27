@@ -42,6 +42,8 @@ export interface Recap {
   empty: boolean
   /** The days with a workout, in order. */
   trainedDays: string[]
+  /** Minutes trained on each of `dates`. */
+  dayMinutes: number[]
   training: PeriodTraining
   previous: PeriodTraining & { steps: number }
   /** The weekly workout goal, scaled to the period's days that weren't paused (0 for a paused week). */
@@ -112,7 +114,7 @@ export async function bestsOf(first: string, last: string): Promise<RecapBest[]>
     .sort((a, b) => b.to / b.from - a.to / a.from)
     .map(({ exerciseId, gym, cardio, from, to }) => ({
       exerciseId,
-      name: `${exerciseOf.get(exerciseId)?.name ?? 'Exercise'}${gym && gyms.length > 1 ? ` · ${gymName(gyms, gym)}` : ''}`,
+      name: `${exerciseOf.get(exerciseId)?.name ?? 'Exercise'}${gym && gyms.length > 1 ? `, ${gymName(gyms, gym)}` : ''}`,
       from: Math.round(from * 10) / 10,
       to: Math.round(to * 10) / 10,
       kind: cardio ? 'distance' : '1rm',
@@ -184,6 +186,7 @@ export async function buildRecap(period: RecapPeriod, start: string): Promise<Re
     since: logged.length ? logged.reduce((a, d) => (d < a ? d : a)) : first,
     empty: current.length === 0 && logs.length === 0 && periodSteps.every(d => d.steps === 0) && during.length === 0 && checkins.every(c => !c.done || notLogged(c)),
     trainedDays: [...new Set(current.map(w => w.date))].sort(),
+    dayMinutes: dates.map(date => current.reduce((min, w) => min + (w.date === date ? w.durationMin : 0), 0)),
     training,
     previous: { ...trainingOf(earlier, setsOf(earlier), cardio, stretches), steps: previousSteps },
     workoutGoal: Math.round(((settings?.weeklyWorkoutGoal ?? Math.max(3, trainingDays(routines).size)) * (dates.length - paused)) / 7),

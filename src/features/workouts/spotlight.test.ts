@@ -54,16 +54,16 @@ describe('what a set needs before the big button logs it', () => {
 
 describe('a folded exercise’s line', () => {
   it('says what’s planned', () => {
-    expect(blockLine(block('Row', [set('27', '10'), set('27', '10'), set('27', '10')]))).toBe('3 × 10 · 27 kg')
-    expect(blockLine(block('Row', [set('60', '8'), set('62.5', '6')], { unit: 'lb' }))).toBe('2 sets · 60–62.5 lb')
+    expect(blockLine(block('Row', [set('27', '10'), set('27', '10'), set('27', '10')]))).toBe('3 × 10, 27 kg')
+    expect(blockLine(block('Row', [set('60', '8'), set('62.5', '6')], { unit: 'lb' }))).toBe('2 sets, 60–62.5 lb')
     expect(blockLine(block('Dip', [set('', '12')]))).toBe('1 × 12')
     expect(blockLine({ ...block('Calf Stretch', [set('', '', false, { duration: '30' })]), exercise: ex('Calf Stretch', { type: 'flexibility', defaultUnit: 'min' }) })).toBe('1 × 30 s')
   })
 
   it('says what was done, without the drop set that carried it on', () => {
-    expect(blockLine(block('Row', [set('64', '8', true), set('64', '7', true), set('51', '9', true, { kind: 'drop' })]))).toBe('64 kg × 8 · 7')
-    expect(blockLine(block('Row', [set('64', '8', true), set('59', '9', true)]))).toBe('64×8 · 59×9')
-    expect(blockLine(block('Dip', [set('', '12', true), set('', '10', true)]))).toBe('12 · 10 reps')
+    expect(blockLine(block('Row', [set('64', '8', true), set('64', '7', true), set('51', '9', true, { kind: 'drop' })]))).toBe('64 kg × 8, 7')
+    expect(blockLine(block('Row', [set('64', '8', true), set('59', '9', true)]))).toBe('64×8, 59×9')
+    expect(blockLine(block('Dip', [set('', '12', true), set('', '10', true)]))).toBe('12, 10 reps')
   })
 })
 

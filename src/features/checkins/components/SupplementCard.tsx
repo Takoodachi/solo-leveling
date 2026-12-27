@@ -4,7 +4,7 @@ import { tap } from '@/lib/haptics'
 import { homeWidgetDef } from '@/features/dashboard/homeWidgets'
 import { toggleCheckin, useCheckin, useCheckinStreak, type Supplement } from '../useCheckins'
 
-/** Home tile: one tap ticks off the selected day's creatine or magnesium. */
+/** Home: one tap ticks off the selected day's creatine or magnesium. */
 export default function SupplementCard({ kind, date, today }: { kind: Supplement; date: string; today: string }) {
   const done = useCheckin(kind, date)
   const streak = useCheckinStreak(kind, today)
@@ -14,6 +14,7 @@ export default function SupplementCard({ kind, date, today }: { kind: Supplement
 
   let status = isToday ? 'Tap when taken' : 'Not logged'
   if (done) status = isToday ? 'Taken today' : 'Taken'
+  if (done && isToday && streak >= 2) status = `${streak} days in a row`
   if (future) status = 'Upcoming'
 
   async function handleTap() {
@@ -30,26 +31,20 @@ export default function SupplementCard({ kind, date, today }: { kind: Supplement
       onClick={() => void handleTap()}
       disabled={future}
       aria-pressed={done}
-      className="flex min-h-[150px] flex-col justify-between rounded-3xl bg-card p-4 text-left disabled:opacity-60"
+      className="press flex min-h-11 min-w-0 items-center gap-3 self-center text-left disabled:opacity-60"
     >
-      <span className="flex w-full items-start justify-between">
-        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-secondary"><def.icon size={20} /></span>
-        <span
-          key={String(done)}
-          className={cn(
-            'flex h-11 w-11 items-center justify-center rounded-full border-2 transition-colors',
-            done ? 'animate-pop border-primary bg-primary text-primary-foreground' : 'border-foreground/20 text-transparent',
-          )}
-        >
-          <Check size={22} strokeWidth={3} />
-        </span>
+      <span
+        key={String(done)}
+        className={cn(
+          'flex size-10 shrink-0 items-center justify-center rounded-full border-2 transition-colors',
+          done ? 'animate-pop border-primary bg-primary text-primary-foreground' : 'border-foreground/25 text-transparent',
+        )}
+      >
+        <Check size={20} strokeWidth={3} />
       </span>
-      <span className="block">
-        <span className="block font-semibold">{def.label}</span>
-        <span className="block text-sm text-muted-foreground">
-          {status}
-          {isToday && streak >= 2 && <> · {streak}-day streak</>}
-        </span>
+      <span className="block min-w-0">
+        <span className="block truncate font-semibold">{def.label}</span>
+        <span className="block text-sm text-muted-foreground">{status}</span>
       </span>
     </button>
   )

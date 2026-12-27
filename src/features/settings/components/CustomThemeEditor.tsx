@@ -52,7 +52,7 @@ export default function CustomThemeEditor({ initial, onSave, onCancel }: Props) 
 
   return (
     <div className="flex flex-col gap-3">
-      <Segmented value={draft.mode} options={MODES} onChange={mode => setDraft(d => withMode(d, mode))} size="sm" className="bg-secondary" />
+      <Segmented value={draft.mode} options={MODES} onChange={mode => setDraft(d => withMode(d, mode))} size="sm" />
       <div className="flex flex-col">
         {PARTS.map(part => {
           const value = parseHsl(colour[part.key]) as Hsl
@@ -63,8 +63,8 @@ export default function CustomThemeEditor({ initial, onSave, onCancel }: Props) 
               <button type="button" onClick={() => setOpen(expanded ? null : part.key)} aria-expanded={expanded} className="flex min-h-14 w-full items-center gap-3 text-left">
                 <span className="size-8 shrink-0 rounded-full border border-foreground/20" style={{ background: swatch }} />
                 <span className="min-w-0 flex-1">
-                  <span className="block text-sm font-medium">{part.label}</span>
-                  <span className="block truncate text-xs text-muted-foreground">
+                  <span className="block font-medium">{part.label}</span>
+                  <span className="block truncate text-sm text-muted-foreground">
                     {part.key === 'gradient' && !draft.gradient ? 'Follows the accent' : part.hint}
                   </span>
                 </span>
@@ -78,7 +78,7 @@ export default function CustomThemeEditor({ initial, onSave, onCancel }: Props) 
                     onChange={next => change({ [part.key]: hsl(next) })}
                   />
                   {part.key === 'gradient' && draft.gradient && (
-                    <button type="button" onClick={() => setDraft(d => ({ mode: d.mode, accent: d.accent, background: d.background }))} className="mb-2 h-9 rounded-full bg-secondary px-3 text-xs font-semibold hover:bg-accent">
+                    <button type="button" onClick={() => setDraft(d => ({ mode: d.mode, accent: d.accent, background: d.background }))} className="mb-2 h-11 rounded-full bg-secondary px-4 text-sm font-semibold hover:bg-accent">
                       Follow the accent
                     </button>
                   )}

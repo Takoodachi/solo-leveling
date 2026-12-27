@@ -4,6 +4,7 @@ import PageHeader from '@/components/PageHeader'
 import { useIsNavTab } from '@/hooks/useNavTabs'
 import { usePageTab } from '@/hooks/usePageTab'
 import Segmented from '@/components/Segmented'
+import Tabs from '@/components/Tabs'
 import { useMacroAdherence } from '@/features/analytics/hooks/useAnalyticsData'
 import MacroAdherenceChart from '@/features/analytics/components/MacroAdherenceChart'
 import ChartCard from '@/features/analytics/components/ChartCard'
@@ -38,21 +39,21 @@ function MacroAdherenceCard() {
     <ChartCard
       id="macro-adherence"
       title="Macro adherence"
-      subtitle={`Stacked kcal eaten vs. your target (${macro.targetKcal} kcal)`}
+      subtitle={`What you ate against your ${macro.targetKcal.toLocaleString()} kcal`}
       action={
         <Segmented
           size="sm"
           value={view}
           onChange={setView}
           options={[{ value: 'week', label: 'Week' }, { value: 'month', label: 'Month' }]}
-          className="w-36 shrink-0 bg-secondary"
+          className="w-36 shrink-0"
         />
       }
     >
       {macro.hasData ? (
         <MacroAdherenceChart data={macro.rows} targetKcal={macro.targetKcal} />
       ) : (
-        <p className="py-8 text-center text-sm text-muted-foreground">
+        <p className="text-muted-foreground">
           No food logs in the last {view === 'week' ? '7' : '30'} days.
         </p>
       )}
@@ -67,11 +68,11 @@ export default function AnalyticsPage() {
   const [tab, setTab] = usePageTab('analytics', TABS.map(t => t.value), SECTION_TAB, params.has('lift') ? 'strength' : undefined)
 
   return (
-    <div className="flex flex-col gap-4">
+    <div>
       <PageHeader back={isTab ? undefined : '/home'} title="Analytics" />
-      <Segmented value={tab} onChange={setTab} options={TABS} />
+      <Tabs value={tab} onChange={setTab} options={TABS} />
 
-      <div key={tab} className="flex animate-fade-in flex-col gap-4">
+      <div key={tab} className="mt-5 flex animate-fade-in flex-col gap-11">
         {tab === 'muscles' && <SetVolumeCard />}
         {tab === 'strength' && (
           <>

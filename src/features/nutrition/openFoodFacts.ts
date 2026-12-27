@@ -256,7 +256,7 @@ export function nutritionWarnings(values: Record<NutrientKey, number | null>, am
   const warnings: string[] = []
   const labels: Record<NutrientKey, string> = { kcal: 'Calories', protein: 'Protein', carbs: 'Carbs', fat: 'Fat' }
   const missing = (Object.keys(labels) as NutrientKey[]).filter(k => values[k] == null)
-  if (missing.length) warnings.push(`${missing.map(k => labels[k]).join(', ')} missing from the database — copy from the label.`)
+  if (missing.length) warnings.push(`${missing.map(k => labels[k]).join(', ')} missing from the database. Copy them from the label.`)
 
   const { kcal, protein, carbs, fat } = values
   if (kcal != null && protein != null && carbs != null && fat != null) {
@@ -267,7 +267,7 @@ export function nutritionWarnings(values: Record<NutrientKey, number | null>, am
       warnings.push(`Calories don't match the macros (macros suggest ~${Math.round(fromMacros)} kcal). Check the label.`)
     }
     if (amount > 0 && protein + carbs + fat > amount * 1.02) {
-      warnings.push(`Protein + carbs + fat add up to more than ${amount} g — a value is probably wrong.`)
+      warnings.push(`Protein + carbs + fat add up to more than ${amount} g, so a value is probably wrong.`)
     }
   }
   return warnings

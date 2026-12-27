@@ -63,7 +63,7 @@ export default function BarcodeScanner({ onResult, onCancel }: Props) {
               onResultRef.current(code)
             }
           } else if (err && !(err instanceof NotFoundException)) {
-            setError('Camera error — check permissions')
+            setError('The camera stopped. Check its permission.')
           }
         },
       )
@@ -72,7 +72,7 @@ export default function BarcodeScanner({ onResult, onCancel }: Props) {
         if (stopped) c.stop()
         else setReady(true)
       })
-      .catch(() => setError('Could not access the camera — check permissions, or type the number below.'))
+      .catch(() => setError('Couldn’t open the camera. Check its permission, or type the number below.'))
 
     return () => {
       stopped = true
@@ -84,16 +84,16 @@ export default function BarcodeScanner({ onResult, onCancel }: Props) {
     e.preventDefault()
     const code = normalizeBarcode(manual)
     if (!code) {
-      setManualError('That isn’t a valid barcode — check the digits under the bars.')
+      setManualError('That isn’t a barcode’s number. Check the digits under the bars.')
       return
     }
     onResultRef.current(code)
   }
 
   return (
-    <div className="flex flex-col gap-3 p-4">
+    <div className="flex flex-col gap-3 px-5 pb-4">
       {!online && (
-        <p role="status" className="flex items-start gap-2 rounded-2xl bg-amber-500/15 px-3 py-2.5 text-xs text-amber-700 dark:text-amber-400">
+        <p role="status" className="flex items-start gap-2 rounded-2xl bg-amber-500/15 px-3 py-2.5 text-sm text-amber-700 dark:text-amber-400">
           <WifiOff size={16} className="mt-px shrink-0" />
           <span>
             <span className="font-semibold">You’re offline.</span> Products you’ve scanned and saved before still work. A new one can’t be looked up until you’re back online.
@@ -114,7 +114,7 @@ export default function BarcodeScanner({ onResult, onCancel }: Props) {
         )}
       </div>
 
-      <p className={error ? 'text-center text-sm text-destructive' : 'text-center text-xs text-muted-foreground'}>
+      <p className={error ? 'text-center text-sm text-destructive' : 'text-center text-sm text-muted-foreground'}>
         {error ?? 'Hold the barcode inside the frame, about a hand’s length away.'}
       </p>
 
@@ -128,7 +128,7 @@ export default function BarcodeScanner({ onResult, onCancel }: Props) {
         />
         <Button type="submit" variant="secondary" disabled={manual.replace(/\D/g, '').length < 8}>Look up</Button>
       </form>
-      {manualError && <p className="text-xs text-destructive">{manualError}</p>}
+      {manualError && <p className="text-sm text-destructive">{manualError}</p>}
 
       <Button variant="ghost" onClick={onCancel}>Cancel</Button>
     </div>

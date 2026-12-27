@@ -33,7 +33,7 @@ export default function HoldTimer({ endAt, total, big }: Props) {
     <div role="timer" aria-label={`${left} seconds left`} className={cn('relative flex items-center justify-center overflow-hidden bg-secondary', big ? 'h-[68px] min-w-0 flex-1 rounded-2xl' : 'h-11 rounded-xl')}>
       {/* Scaled, not resized, so a tick doesn't lay the page out again */}
       <span className="absolute inset-0 origin-left bg-primary/25 transition-transform duration-300 ease-linear" style={{ transform: `scaleX(${done})` }} />
-      <span className={cn('relative tabular-nums text-primary', big ? 'font-heading text-[2.5rem] font-bold leading-none' : 'text-base font-semibold')}>{left}{big ? '' : 's'}</span>
+      <span className={cn('relative tabular-nums text-primary', big ? 'font-heading text-4xl font-bold leading-none' : 'text-base font-semibold')}>{left}{big ? '' : 's'}</span>
     </div>
   )
 }

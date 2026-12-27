@@ -9,11 +9,7 @@ interface Props {
   today: string
 }
 
-/**
- * Two-series weekly chart in the style of the design's "Heart Rate & Sleep"
- * card. A web app can't read heart rate or sleep, so this compares training
- * volume with calories — each normalized to its own weekly peak.
- */
+/** The week's training volume beside its calories, each measured against its own best day. */
 export default function WeeklyOverviewCard({ days, today }: Props) {
   const maxVol = Math.max(1, ...days.map(d => d.volume))
   const unit = useUnits(s => s.weight)
@@ -28,17 +24,11 @@ export default function WeeklyOverviewCard({ days, today }: Props) {
   }))
 
   return (
-    <div className="rounded-3xl bg-card p-5">
-      <div className="mb-4 flex items-start justify-between gap-3">
-        <div>
-          <p className="font-semibold">Training & Nutrition</p>
-          <p className="text-sm text-muted-foreground">Weekly overview</p>
-        </div>
-        <div className="flex flex-col gap-1 text-xs">
-          <span className="flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-primary" />Volume</span>
-          <span className="flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-muted-foreground" />Calories</span>
-        </div>
-      </div>
+    <div>
+      <p className="mb-2 flex gap-4 text-sm font-medium">
+        <span className="flex items-center gap-1.5"><span className="h-0.5 w-4 bg-primary" />Volume lifted</span>
+        <span className="flex items-center gap-1.5"><span className="h-0.5 w-4 bg-muted-foreground" />Calories</span>
+      </p>
       <div className="h-48">
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart data={data} margin={{ top: 10, right: 0, bottom: 0, left: 0 }}>
@@ -66,9 +56,9 @@ export default function WeeklyOverviewCard({ days, today }: Props) {
                   : [`${Math.round(raw.kcal).toLocaleString()} kcal`, 'Calories']
               }}
             />
-            <Area type="monotone" dataKey="kcal" stroke="hsl(var(--muted-foreground))" strokeWidth={2} fill="url(#wkKcal)" dot={false} />
+            <Area type="linear" dataKey="kcal" stroke="hsl(var(--muted-foreground))" strokeWidth={2} fill="url(#wkKcal)" dot={false} />
             <Area
-              type="monotone"
+              type="linear"
               dataKey="volume"
               stroke="hsl(var(--primary))"
               strokeWidth={2.5}

@@ -50,16 +50,16 @@ export default function MealsSheet({ open, onOpenChange, mealType, date, entries
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side="bottom" className="px-4">
-        <SheetHeader className="mb-4 text-left">
-          <SheetTitle className="text-xl">{MEAL_LABELS[mealType]} meals</SheetTitle>
+      <SheetContent side="bottom">
+        <SheetHeader className="mb-4 space-y-1 text-left">
+          <SheetTitle>{MEAL_LABELS[mealType]} meals</SheetTitle>
           <SheetDescription>Add a whole meal in one tap.</SheetDescription>
         </SheetHeader>
 
         <div className="flex flex-col gap-6">
           {entries.length > 0 && (
             <form onSubmit={e => void save(e)} className="flex flex-col gap-2">
-              <p className="eyebrow text-muted-foreground">Save this {label} · {itemCount(entries.length)}</p>
+              <p className="eyebrow">Save this {label}, {itemCount(entries.length)}</p>
               <div className="flex gap-2">
                 <Input value={name} onChange={e => setName(e.target.value)} placeholder={`e.g. Usual ${label}`} enterKeyHint="done" maxLength={40} />
                 <Button type="submit" disabled={!name.trim()}>Save</Button>
@@ -67,38 +67,38 @@ export default function MealsSheet({ open, onOpenChange, mealType, date, entries
             </form>
           )}
 
-          <section className="flex flex-col gap-2">
-            <p className="eyebrow text-muted-foreground">Saved meals</p>
+          <section>
+            <p className="eyebrow">Saved meals</p>
             {ordered.length === 0 ? (
-              <p className="text-sm text-muted-foreground">Nothing saved yet. Log a meal, then save it here to add it again in one tap.</p>
+              <p className="mt-1 text-sm text-muted-foreground">Nothing saved yet. Log a meal, then save it here to add it again in one tap.</p>
             ) : (
-              ordered.map(m => (
+              <div className="rows -mx-5">{ordered.map(m => (
                 <MealOptionRow
                   key={m.uuid}
                   title={m.name}
-                  subtitle={`${formatKcal(m.kcal)} cal · ${m.names}`}
+                  subtitle={`${formatKcal(m.kcal)} kcal, ${m.names}`}
                   onAdd={() => void add(m.items, `“${m.name}”`)}
                   action={
-                    <button type="button" onClick={() => void remove(m)} aria-label={`Delete ${m.name}`} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:text-destructive">
-                      <Trash2 size={16} />
+                    <button type="button" onClick={() => void remove(m)} aria-label={`Delete ${m.name}`} className="-mr-3 ml-3 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:text-destructive">
+                      <Trash2 size={18} />
                     </button>
                   }
                 />
-              ))
+              ))}</div>
             )}
           </section>
 
           {recent.length > 0 && (
-            <section className="flex flex-col gap-2">
-              <p className="eyebrow text-muted-foreground">Recent {label}</p>
-              {recent.map(r => (
+            <section>
+              <p className="eyebrow">Recent {label}</p>
+              <div className="rows -mx-5">{recent.map(r => (
                 <MealOptionRow
                   key={r.date}
                   title={capitalize(pastDayLabel(r.date, date))}
-                  subtitle={`${formatKcal(r.kcal)} cal · ${r.names}`}
+                  subtitle={`${formatKcal(r.kcal)} kcal, ${r.names}`}
                   onAdd={() => void add(r.items, itemCount(r.items.length))}
                 />
-              ))}
+              ))}</div>
             </section>
           )}
         </div>

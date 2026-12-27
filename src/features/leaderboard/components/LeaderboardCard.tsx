@@ -25,18 +25,16 @@ export default function LeaderboardCard() {
   let body: string
   if (!signedIn) body = 'Sign in to compare ranks with friends'
   else if (friends === 0) body = 'See how you stack up once friends join'
-  else body = [strength && `#${strength} of ${count} in strength`, week && `#${week} this week`].filter(Boolean).join(' · ') || `${friends} friends sharing`
+  else body = [strength && `#${strength} of ${count} in strength`, week && `#${week} this week`].filter(Boolean).join(', ') || `${friends} friends sharing`
 
   return (
-    <Link to="/leaderboard" className="grid grid-cols-[auto_1fr_auto] items-center gap-4 rounded-3xl bg-card p-4">
-      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/15">
-        <Trophy size={22} className="text-primary" />
+    <Link to="/leaderboard" className="press-row -mx-2 flex min-h-14 items-center gap-3 rounded-xl px-2 py-1.5">
+      <Trophy size={22} className="shrink-0 text-primary" />
+      <span className="min-w-0 flex-1">
+        <span className="block font-semibold">Leaderboard</span>
+        <span className="block text-balance text-sm text-muted-foreground">{body}</span>
       </span>
-      <span className="min-w-0">
-        <span className="eyebrow block text-muted-foreground">Leaderboard</span>
-        <span className="block truncate font-semibold">{body}</span>
-      </span>
-      <ChevronRight size={18} className="text-muted-foreground" />
+      <ChevronRight size={18} className="shrink-0 text-muted-foreground" />
     </Link>
   )
 }

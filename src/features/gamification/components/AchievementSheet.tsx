@@ -1,5 +1,6 @@
 import { format } from 'date-fns'
 import { Target } from 'lucide-react'
+import Slope from '@/components/Slope'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import { useUnits } from '@/features/settings/units'
@@ -23,14 +24,14 @@ export default function AchievementSheet({ open, achievement: a, value, isGoal, 
   const unit = useUnits(s => s.weight)
   return (
     <Sheet open={open && !!a} onOpenChange={next => { if (!next) onClose() }}>
-      <SheetContent side="bottom" className="px-4">
+      <SheetContent side="bottom">
         {a && (
           <>
             <SheetHeader className="items-center text-center">
-              <span className={a.unlocked ? 'text-6xl' : 'text-6xl opacity-60 grayscale'} aria-hidden="true">{a.icon}</span>
-              <SheetTitle className="text-xl">{a.title}</SheetTitle>
+              <span className={a.unlocked ? 'text-4xl' : 'text-4xl opacity-60 grayscale'} aria-hidden="true">{a.icon}</span>
+              <SheetTitle>{a.title}</SheetTitle>
               <SheetDescription>{describeAchievement(a, unit)}</SheetDescription>
-              <p className="text-xs font-semibold text-primary">+{achievementXp(a)} XP</p>
+              <p className="text-sm font-semibold text-primary">+{achievementXp(a)} XP</p>
             </SheetHeader>
             {a.unlocked ? (
               <p className="py-5 text-center text-sm font-medium">
@@ -39,15 +40,13 @@ export default function AchievementSheet({ open, achievement: a, value, isGoal, 
             ) : (
               <div className="flex flex-col gap-4 py-5">
                 <div>
-                  <div className="h-2 overflow-hidden rounded-full bg-secondary" aria-hidden="true">
-                    <div className="h-full rounded-full bg-primary transition-[width] duration-700" style={{ width: `${pct * 100}%` }} />
-                  </div>
+                  <Slope at={pct} rise="achievement" />
                   <p className="mt-1.5 text-center text-sm tabular-nums text-muted-foreground">{value === undefined ? ' ' : progressLabel(a, value, unit)}</p>
                 </div>
                 <Button variant={isGoal ? 'secondary' : 'default'} size="lg" className="gap-2" onClick={onToggleGoal}>
                   <Target size={18} /> {isGoal ? 'Remove goal' : 'Set as goal'}
                 </Button>
-                <p className="text-center text-xs text-muted-foreground">
+                <p className="text-center text-sm text-muted-foreground">
                   Goals stay at the top of your achievements with their progress. Up to {MAX_ACHIEVEMENT_GOALS} at a time.
                 </p>
               </div>

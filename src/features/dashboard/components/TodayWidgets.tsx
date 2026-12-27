@@ -28,7 +28,7 @@ interface Props {
   onCustomize: () => void
 }
 
-/** "Today's Plan": the cards the user picked, in their order (tiles pair up two per row). */
+/** The day on show: what the user picked for Home, in their order (the small figures pair up two per row). */
 export default function TodayWidgets({ selected, today, steps, budget, plan, stretchRoutine, completed, onCustomize }: Props) {
   const { settings } = useSettings()
   const { totals } = useDailyLog(selected)
@@ -45,7 +45,7 @@ export default function TodayWidgets({ selected, today, steps, budget, plan, str
       case 'steps':
         return <StepsCard date={selected} steps={steps} goal={settings?.dailyStepGoal ?? DEFAULT_STEP_GOAL} />
       case 'calories':
-        return <CaloriesCard eaten={totals.kcal} burned={budget.burn?.kcal ?? 0} target={budget.targets.kcal} macros={totals} macroTargets={budget.targets} />
+        return <CaloriesCard eaten={totals.kcal} burned={budget.burn?.kcal ?? 0} target={budget.targets.kcal} />
       case 'water':
         return <WaterCard date={selected} today={today} />
       case 'creatine':
@@ -66,20 +66,27 @@ export default function TodayWidgets({ selected, today, steps, budget, plan, str
 
   if (ids.length === 0) {
     return (
-      <button type="button" onClick={onCustomize} className="flex items-center gap-3 rounded-3xl border border-dashed border-foreground/10 p-5 text-left text-muted-foreground">
-        <SlidersHorizontal size={20} /> Your Home is empty. Tap to choose what to show.
+      <button type="button" onClick={onCustomize} className="press flex min-h-14 items-center gap-3 text-left">
+        <SlidersHorizontal size={22} className="shrink-0 text-primary" /> Your Home is empty. Tap to choose what to show.
       </button>
     )
   }
 
-  return homeRows(ids).map(row =>
-    row.length === 2 ? (
-      <div key={row.join('+')} className="grid grid-cols-2 gap-3">
-        {render(row[0])}
-        {render(row[1])}
-      </div>
-    ) : (
-      <Fragment key={row[0]}>{render(row[0])}</Fragment>
-    ),
+  return (
+    <>
+      {homeRows(ids).map(row =>
+        row.length === 2 ? (
+          <div key={row.join('+')} className="grid grid-cols-2 gap-x-6">
+            {render(row[0])}
+            {render(row[1])}
+          </div>
+        ) : (
+          <Fragment key={row[0]}>{render(row[0])}</Fragment>
+        ),
+      )}
+      <button type="button" onClick={onCustomize} className="press -my-1 flex h-11 items-center gap-2 self-start font-semibold text-primary">
+        <SlidersHorizontal size={18} /> Customize Home
+      </button>
+    </>
   )
 }

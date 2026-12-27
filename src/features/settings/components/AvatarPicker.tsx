@@ -41,7 +41,7 @@ export default function AvatarPicker({ name, src, size = 72, frame, onPick }: Pr
     <div className="relative shrink-0">
       <button type="button" onClick={() => input.current?.click()} disabled={busy} aria-label={src ? 'Change photo' : 'Add a photo'} className="block rounded-full">
         <Avatar name={name} src={src} size={size} frame={frame} className={busy ? 'opacity-60' : undefined} />
-        <span className="absolute -bottom-0.5 -right-0.5 flex h-7 w-7 items-center justify-center rounded-full border-2 border-card bg-foreground text-background">
+        <span className="absolute -bottom-0.5 -right-0.5 flex h-7 w-7 items-center justify-center rounded-full bg-foreground text-background ring-2 ring-background">
           <Camera size={14} />
         </span>
       </button>

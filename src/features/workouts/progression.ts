@@ -180,7 +180,7 @@ const loadable = (n: number, from: number, lb: boolean) => {
   const snapped = lb ? Math.round(n / 2.5) * 2.5 : round(n)
   return snapped === from ? round(n) : snapped
 }
-const list = (reps: number[]) => reps.join(' · ')
+const list = (reps: number[]) => reps.join(', ')
 const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0)
 const weeksSince = (days: number) => `${Math.round(days / 7)} weeks`
 

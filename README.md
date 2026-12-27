@@ -13,6 +13,13 @@ npm run dev
 
 `npm run typecheck`, `npm run lint` and `npm run build` should all pass before deploying.
 
+## How it looks
+
+Since v0.7.0 ("Ascent") the app draws your own numbers as mountains: the year, a routine, a day of eating,
+your rank. They are drawn on the device (`src/lib/terrain.ts`), in the colours of the theme, so there are no
+picture files. *Settings → Theme → Mountains* switches them off for a plainer app. The rules of the look
+(type sizes, what each colour means, the shared pieces) are in `CLAUDE.md`, under *The look*.
+
 ## Backend: Supabase (free tier)
 
 1. **Schema**: open Supabase → SQL Editor, paste `supabase/migrations/20260921000000_sync_v2.sql`, and run it.

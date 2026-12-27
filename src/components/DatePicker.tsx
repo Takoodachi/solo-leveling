@@ -62,8 +62,8 @@ export default function DatePicker({ value, onChange, min, max, onClear, classNa
       </button>
       <Dialog open={open} onOpenChange={show}>
         <DialogContent className="max-w-xs gap-2 p-4" aria-describedby={undefined}>
-          <DialogHeader className="h-7 justify-center text-left">
-            <DialogTitle className="text-base">Pick a date</DialogTitle>
+          <DialogHeader className="h-8 justify-center pl-1 text-left">
+            <DialogTitle>Pick a date</DialogTitle>
           </DialogHeader>
           <MonthGrid
             month={month ?? (value ?? today).slice(0, 7)}
@@ -80,7 +80,7 @@ export default function DatePicker({ value, onChange, min, max, onClear, classNa
                 className={cn(
                   'flex h-10 w-10 items-center justify-center rounded-full text-sm tabular-nums transition-colors disabled:opacity-30',
                   day === today && 'font-bold ring-1 ring-foreground/30',
-                  day === value ? 'bg-primary font-bold text-primary-foreground' : 'hover:bg-accent',
+                  day === value ? 'picked font-bold' : 'hover:bg-accent',
                 )}
               >
                 {format(date, 'd')}

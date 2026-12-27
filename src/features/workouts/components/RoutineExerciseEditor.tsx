@@ -44,7 +44,7 @@ export default function RoutineExerciseEditor({ item, exercise, isFirst, isLast,
         onClick={() => exercise && onShowInfo(exercise)}
         className="flex min-h-9 min-w-0 flex-1 select-none items-center gap-1.5 text-left font-semibold [-webkit-touch-callout:none]"
       >
-        <span className="truncate">{exercise?.name ?? 'Unknown exercise'}</span>
+        <span className="text-balance leading-snug">{exercise?.name ?? 'Unknown exercise'}</span>
         {exercise && <Info size={14} className="shrink-0 text-muted-foreground" />}
       </button>
       <button type="button" className={iconBtn} disabled={isFirst} onClick={() => onMove(-1)} aria-label="Move up"><ArrowUp size={16} /></button>
@@ -64,7 +64,7 @@ export default function RoutineExerciseEditor({ item, exercise, isFirst, isLast,
       {mode === 'cardio' ? (
         // Cardio is one continuous entry: a target duration, no sets or rest.
         <div>
-          <p className="mb-1 text-xs text-muted-foreground">Duration (minutes)</p>
+          <p className="mb-1 text-sm text-muted-foreground">Duration (minutes)</p>
           <NumberStepper
             value={String(item.sets * item.reps)}
             onChange={v => onChange({ ...item, sets: 1, reps: toInt(v), restSec: 0 })}
@@ -78,17 +78,17 @@ export default function RoutineExerciseEditor({ item, exercise, isFirst, isLast,
         <>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <p className="mb-1 text-xs text-muted-foreground">Sets</p>
+              <p className="mb-1 text-sm text-muted-foreground">Sets</p>
               <NumberStepper value={String(item.sets)} onChange={v => onChange({ ...item, sets: toInt(v) })} min={1} max={20} inputMode="numeric" />
             </div>
             <div>
-              <p className="mb-1 text-xs text-muted-foreground">{mode === 'time' ? 'Minutes' : mode === 'stretch' ? 'Hold (seconds)' : 'Reps'}</p>
+              <p className="mb-1 text-sm text-muted-foreground">{mode === 'time' ? 'Minutes' : mode === 'stretch' ? 'Hold (seconds)' : 'Reps'}</p>
               {mode === 'stretch'
                 ? <NumberStepper value={String(item.reps)} onChange={v => onChange({ ...item, reps: toInt(v) })} step={5} min={5} max={300} inputMode="numeric" />
                 : <NumberStepper value={String(item.reps)} onChange={v => onChange({ ...item, reps: toInt(v) })} min={1} max={200} inputMode="numeric" />}
             </div>
           </div>
-          <p className="mb-1.5 mt-3 text-xs text-muted-foreground">Rest between sets</p>
+          <p className="mb-1.5 mt-3 text-sm text-muted-foreground">Rest between sets</p>
           {autoRested ? (
             <p className="text-sm text-muted-foreground">
               Auto: picked for each set from the movement and how hard it was.{' '}
@@ -103,7 +103,7 @@ export default function RoutineExerciseEditor({ item, exercise, isFirst, isLast,
                 onClick={() => onChange({ ...item, restSec: s })}
                 className={cn(
                   'h-9 shrink-0 rounded-full px-3 text-sm font-medium',
-                  item.restSec === s ? 'bg-foreground text-background' : 'bg-secondary text-foreground/80',
+                  item.restSec === s ? 'picked' : 'bg-secondary text-foreground/80',
                 )}
               >
                 {s === 0 ? 'None' : s < 60 ? `${s}s` : `${s / 60}m`}

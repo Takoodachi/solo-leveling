@@ -57,10 +57,10 @@ export default function ImportButton() {
       }
       const count = await mergeBackup(result.data)
       requestSync()
-      toast.success(`Backup merged — ${count} records`)
+      toast.success(`Backup merged: ${count} records`)
     } catch (err) {
       console.error('Import failed:', err)
-      toast.error('Import failed — check file format')
+      toast.error('Couldn’t read that file. It has to be a backup exported from here.')
     } finally {
       setImporting(false)
       if (fileRef.current) fileRef.current.value = ''

@@ -63,9 +63,9 @@ function GoalField({ draft, setup, lifts, onChange, onRemove }: FieldProps) {
   }
 
   return (
-    <li className="border-b border-foreground/[0.06] pb-4 pt-2">
+    <li className="pb-4 pt-2">
       <div className="flex items-center gap-3">
-        <Icon size={18} className="shrink-0 text-primary" />
+        <Icon size={20} className="shrink-0 text-primary" />
         <p className="min-w-0 flex-1 truncate font-semibold">{name}</p>
         <button type="button" onClick={onRemove} className="-mr-3 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-accent" aria-label={`Remove ${name}`}>
           <X size={18} />
@@ -93,7 +93,7 @@ function GoalField({ draft, setup, lifts, onChange, onRemove }: FieldProps) {
         />
         <span className="shrink-0 text-sm text-muted-foreground">{unit}</span>
       </div>
-      <p className="mt-1.5 text-xs text-muted-foreground">{hint}</p>
+      <p className="mt-1.5 text-sm text-muted-foreground">{hint}</p>
     </li>
   )
 }
@@ -124,7 +124,7 @@ function GoalsForm({ setup }: { setup: GoalSetup }) {
 
   return (
     <form onSubmit={e => { e.preventDefault(); void save() }}>
-      <ul>
+      <ul className="rows -mx-5">
         {drafts.map((draft, i) => (
           <GoalField
             key={draft.key}
@@ -158,7 +158,7 @@ export default function GoalsSheet({ open, onOpenChange, today }: { open: boolea
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
         side="bottom"
-        className="px-5 outline-none"
+        className="outline-none"
         onOpenAutoFocus={e => { e.preventDefault(); (e.currentTarget as HTMLElement).focus() }}
         style={aboveKeyboard}
       >
@@ -173,7 +173,7 @@ function GoalsContent({ today }: { today: string }) {
   return (
     <>
       <SheetHeader className="text-left">
-        <SheetTitle className="text-xl">Goals{setup && ` for ${setup.year}`}</SheetTitle>
+        <SheetTitle>Goals{setup && ` for ${setup.year}`}</SheetTitle>
         <SheetDescription className="text-balance">Up to three goals for the year. They sit on Home, with your pace.</SheetDescription>
       </SheetHeader>
       {setup ? <GoalsForm setup={setup} /> : <div className="h-72" />}

@@ -17,7 +17,7 @@ interface Props {
 /** Sections left open stay open while the app runs, so coming back to Settings looks the same. */
 const opened = new Set<string>()
 
-/** One row of the Settings page: tap it to show what's inside, tap again to put it away. */
+/** One row of a list of settings (`.rows`): tap it to show what's inside, tap again to put it away. */
 export default function SettingsSection({ id, title, summary, Icon, children }: Props) {
   const { hash } = useLocation()
   const linked = (h: string) => h === `#${id}` || h.startsWith(`#${id}--`)
@@ -36,17 +36,18 @@ export default function SettingsSection({ id, title, summary, Icon, children }: 
   }
 
   return (
-    <section id={id} className="rounded-3xl bg-card">
-      <button type="button" onClick={toggle} aria-expanded={open} aria-controls={`${id}-panel`} className="press-row flex w-full items-center gap-3 rounded-3xl p-4 text-left">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-secondary"><Icon size={18} /></span>
+    <section id={id}>
+      <button type="button" onClick={toggle} aria-expanded={open} aria-controls={`${id}-panel`} className="press-row -mx-5 flex min-h-16 w-[calc(100%+2.5rem)] items-center gap-4 px-5 py-2.5 text-left">
+        <Icon size={22} className="shrink-0 text-primary" />
         <span className="min-w-0 flex-1">
           <span className="block font-semibold">{title}</span>
-          {summary && <span className="block truncate text-xs text-muted-foreground">{summary}</span>}
+          {summary && <span className="line-clamp-2 text-sm text-muted-foreground">{summary}</span>}
         </span>
         <ChevronDown size={20} className={cn('shrink-0 text-muted-foreground transition-transform', open && 'rotate-180')} />
       </button>
-      {/* The cards inside keep their own padding; on this card's surface they read as one */}
-      <Collapse open={open} id={`${id}-panel`} className="-mt-2 flex flex-col">{children}</Collapse>
+      <Collapse open={open} id={`${id}-panel`}>
+        <div className="flex flex-col gap-7 pb-6 pt-2">{children}</div>
+      </Collapse>
     </section>
   )
 }

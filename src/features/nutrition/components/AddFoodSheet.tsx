@@ -11,6 +11,7 @@ import { useCloseOnBack } from '@/hooks/useAndroidBack'
 import { useOnline } from '@/hooks/useOnline'
 import { aboveKeyboard } from '@/hooks/useVisibleViewport'
 import { toDateStr } from '@/lib/date'
+import { cn } from '@/lib/utils'
 import { useFoods, saveScannedFood, barcodeFoodId } from '../hooks/useFoods'
 import { useBarcodeLookup } from '../hooks/useBarcodeLookup'
 import { useOnlineFoodSearch, onlineKey, MIN_ONLINE_QUERY } from '../hooks/useOnlineFoodSearch'
@@ -57,7 +58,7 @@ export default function AddFoodSheet({ open, onClose, ...rest }: Props) {
       <SheetContent
         side="bottom"
         // As tall for every step as for the list, so going from one to the other doesn't jump
-        className="flex h-[92dvh] flex-col gap-0 px-0 pb-[calc(env(safe-area-inset-bottom)+0.75rem)] pt-4 outline-none"
+        className="flex h-[92dvh] flex-col gap-0 px-0 pb-[calc(env(safe-area-inset-bottom)+0.75rem)] outline-none"
         style={aboveKeyboard}
         aria-describedby={undefined}
         onOpenAutoFocus={e => {
@@ -75,8 +76,8 @@ export default function AddFoodSheet({ open, onClose, ...rest }: Props) {
 
 function Title({ children }: { children: ReactNode }) {
   return (
-    <SheetHeader className="shrink-0 px-12 pb-3">
-      <SheetTitle className="text-center font-heading font-bold">{children}</SheetTitle>
+    <SheetHeader className="shrink-0 px-5 pb-3 pr-14 text-left">
+      <SheetTitle>{children}</SheetTitle>
     </SheetHeader>
   )
 }
@@ -203,7 +204,7 @@ function AddFood({ date, mealType, initialQuery = '', scanning = false, onDone }
 
   if (step === 'quick') {
     return (
-      <Step title={`Quick add — ${meal}`}>
+      <Step title={`Just calories for ${meal}`}>
         <QuickAddCalories onBack={back} onAdd={kcal => { back(); void log(QUICK_ADD_FOOD, kcal) }} />
       </Step>
     )
@@ -211,8 +212,8 @@ function AddFood({ date, mealType, initialQuery = '', scanning = false, onDone }
 
   if (step === 'custom') {
     return (
-      <Step title="Create food">
-        <div className="px-4 pb-4">
+      <Step title="New food">
+        <div className="px-5 pb-4">
           {/* Straight to its amount: it was made to be logged */}
           <CustomFoodForm initialName={typed} onSuccess={food => { setStep('list'); pick(food) }} onCancel={back} />
         </div>
@@ -223,8 +224,8 @@ function AddFood({ date, mealType, initialQuery = '', scanning = false, onDone }
   return (
     <>
       <Title>Add food</Title>
-      <div className="shrink-0 px-4 pb-3">
-        <Segmented size="sm" value={meal} options={MEAL_OPTIONS} onChange={setMeal} className="bg-secondary" />
+      <div className="shrink-0 px-5 pb-3">
+        <Segmented size="sm" value={meal} options={MEAL_OPTIONS} onChange={setMeal} />
       </div>
 
       {picked ? (
@@ -237,7 +238,7 @@ function AddFood({ date, mealType, initialQuery = '', scanning = false, onDone }
         />
       ) : (
         <>
-          <div className="flex shrink-0 gap-2 px-4 pb-2">
+          <div className="flex shrink-0 gap-2 px-5 pb-2">
             <div className="relative flex-1">
               <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" />
               <Input
@@ -250,13 +251,13 @@ function AddFood({ date, mealType, initialQuery = '', scanning = false, onDone }
             </div>
             <Button
               type="button"
-              variant="outline"
+              variant="secondary"
               size="icon"
               onClick={() => setStep('scan')}
               aria-label={online ? 'Scan barcode' : 'Scan barcode (offline: saved products only)'}
               className="relative size-12"
             >
-              <ScanLine size={18} />
+              <ScanLine className="!size-5" />
               {!online && (
                 <span className="absolute -right-1 -top-1 flex size-4 items-center justify-center rounded-full bg-amber-500 text-amber-950">
                   <WifiOff className="!size-2.5" strokeWidth={3} />
@@ -266,14 +267,14 @@ function AddFood({ date, mealType, initialQuery = '', scanning = false, onDone }
             {cafeteriaAvailable() && (
               <Button
                 type="button"
-                variant={showCafe ? 'default' : 'outline'}
+                variant="secondary"
                 size="icon"
-                className="size-12"
+                className={cn('size-12', showCafe && 'picked')}
                 onClick={() => setShowCafe(v => !v)}
                 aria-label="Cafeteria menu"
                 aria-pressed={showCafe}
               >
-                <UtensilsCrossed size={18} />
+                <UtensilsCrossed className="!size-5" />
               </Button>
             )}
           </div>
@@ -308,13 +309,9 @@ function AddFood({ date, mealType, initialQuery = '', scanning = false, onDone }
             )}
           </div>
           {added.length > 0 && <AddedBar added={added} onUndo={() => void undoLast()} onDone={onDone} />}
-          <div className="flex shrink-0 gap-1 px-4 pt-2">
-            <Button variant="ghost" size="sm" className="flex-1 px-2 text-muted-foreground" onClick={() => setStep('quick')}>
-              + Just calories
-            </Button>
-            <Button variant="ghost" size="sm" className="flex-1 px-2 text-muted-foreground" onClick={() => setStep('custom')}>
-              + Create custom food
-            </Button>
+          <div className="flex shrink-0 gap-2 px-5 pt-2">
+            <Button variant="secondary" className="flex-1 px-2 text-sm" onClick={() => setStep('quick')}>Just calories</Button>
+            <Button variant="secondary" className="flex-1 px-2 text-sm" onClick={() => setStep('custom')}>New food</Button>
           </div>
         </>
       )}

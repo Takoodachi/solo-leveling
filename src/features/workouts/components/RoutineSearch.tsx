@@ -17,11 +17,11 @@ export default function RoutineSearch({ query, onQuery }: Props) {
   const strip = useRef<HTMLDivElement>(null)
   useScrollFill(strip)
   return (
-    <div ref={strip} className="sticky top-[calc(env(safe-area-inset-top)+2.75rem)] z-20 -mx-4 -my-2 px-4 py-2">
+    <div ref={strip} className="sticky top-[calc(env(safe-area-inset-top)+2.75rem)] z-20 -mx-5 -my-2 px-5 py-2">
       {/* Its fill: as much as the page has gone up under it (useScrollFill sets --fill) */}
       <span aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-background/90 opacity-[var(--fill,0)] backdrop-blur-xl" />
       <div className="relative">
-        <Search size={18} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" />
+        <Search size={18} className="pointer-events-none absolute left-4 top-1/2 z-10 -translate-y-1/2 text-muted-foreground" />
         <Input
           type="search"
           value={query}

@@ -1,8 +1,11 @@
-import { Plus, ChevronRight } from 'lucide-react'
+import { Plus } from 'lucide-react'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet'
+import { Button } from '@/components/ui/button'
+import { plural } from '@/lib/format'
 import type { Routine } from '@/types'
-import { CATEGORY_META } from '../categories'
 import { useActiveWorkout } from '../hooks/useActiveWorkout'
+import { useRoutineMinutes } from '../hooks/useExercises'
+import RoutineRange from './RoutineRange'
 
 interface Props {
   open: boolean
@@ -14,44 +17,36 @@ interface Props {
 
 export default function StartWorkoutSheet({ open, onOpenChange, routines, today }: Props) {
   const { startEmpty, startFromRoutine } = useActiveWorkout()
+  const minutesFor = useRoutineMinutes()
   const ordered = [...today, ...routines.filter(r => !today.includes(r))]
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side="bottom" className="max-h-[85dvh] overflow-y-auto px-4">
-        <SheetHeader className="mb-2 text-left">
-          <SheetTitle className="text-xl">Start a workout</SheetTitle>
+      <SheetContent side="bottom" className="max-h-[85dvh] overflow-y-auto">
+        <SheetHeader className="mb-4 text-left">
+          <SheetTitle>Start a workout</SheetTitle>
           <SheetDescription>Pick a routine or start from scratch.</SheetDescription>
         </SheetHeader>
-        <div className="flex flex-col gap-2">
-          <button
-            type="button"
-            onClick={() => { onOpenChange(false); startEmpty() }}
-            className="press flex items-center gap-4 rounded-2xl bg-foreground px-4 py-3.5 text-left text-background"
-          >
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-background/10"><Plus size={22} /></span>
-            <span className="flex-1 font-semibold">Empty workout</span>
-          </button>
-          {ordered.map(r => {
-            const { Icon, label } = CATEGORY_META[r.category]
-            return (
-              <button
-                key={r.uuid}
-                type="button"
-                onClick={() => { onOpenChange(false); void startFromRoutine(r) }}
-                className="press flex items-center gap-4 rounded-2xl bg-secondary px-4 py-3.5 text-left hover:bg-accent"
-              >
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/15 text-primary"><Icon size={20} /></span>
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate font-semibold">{r.name}</span>
-                  <span className="block text-xs text-muted-foreground">
-                    {today.includes(r) ? 'Scheduled today · ' : ''}{label} · {r.exercises.length} exercises
-                  </span>
+        <Button size="lg" className="w-full gap-2" onClick={() => { onOpenChange(false); startEmpty() }}>
+          <Plus size={20} /> Empty workout
+        </Button>
+        <div className="rows -mx-5 -mb-2 mt-2">
+          {ordered.map(r => (
+            <button
+              key={r.uuid}
+              type="button"
+              onClick={() => { onOpenChange(false); void startFromRoutine(r) }}
+              className="press-row relative flex min-h-[4.25rem] w-full items-center py-2.5 text-left"
+            >
+              <RoutineRange exercises={r.exercises} height={48} className="absolute bottom-0 right-5 w-[38%] opacity-90 [mask-image:linear-gradient(90deg,transparent,#000_28%)]" />
+              <span className="relative block w-[66%]">
+                <span className="block text-balance font-semibold">{r.name}</span>
+                <span className="block text-sm text-muted-foreground">
+                  {today.includes(r) && <span className="font-semibold text-primary">Today, </span>}{plural(r.exercises.length, 'exercise')}, {minutesFor(r)} min
                 </span>
-                <ChevronRight size={18} className="text-muted-foreground" />
-              </button>
-            )
-          })}
+              </span>
+            </button>
+          ))}
         </div>
       </SheetContent>
     </Sheet>

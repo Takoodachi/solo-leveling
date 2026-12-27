@@ -9,26 +9,26 @@ import { useUnits } from '@/features/settings/units'
 export default function LiftRankList({ ranks }: { ranks: RanksSnapshot }) {
   const unit = useUnits(s => s.weight)
   if (ranks.lifts.length === 0) {
-    return <p className="rounded-3xl bg-card p-5 text-sm text-muted-foreground">No ranked lifts yet. Finish a workout with a ranked exercise and it shows up here.</p>
+    return <p className="text-muted-foreground">No ranked lifts yet. Finish a workout with a ranked exercise and it shows up here.</p>
   }
 
   return (
-    <ul className="flex flex-col divide-y divide-foreground/5 rounded-3xl bg-card px-4">
+    <ul className="rows rounded-3xl bg-card">
       {ranks.lifts.map(l => {
         const target = ranks.sex && ranks.bodyKg ? nextRankTarget(l.exerciseId, l.rank, ranks.sex, ranks.bodyKg, unit) : null
         return (
-          <li key={l.exerciseId} className="flex items-center gap-3 py-3.5">
+          <li key={l.exerciseId} className="flex items-center gap-3.5 py-3.5">
             <RankBadge tier={l.rank.tier.key} division={l.rank.division} size={44} />
             <div className="min-w-0 flex-1">
               <div className="flex items-baseline justify-between gap-2">
-                <p className="truncate font-semibold">{l.name}</p>
+                <p className="text-balance font-semibold leading-snug">{l.name}</p>
                 <p className="shrink-0 text-sm font-semibold tabular-nums" style={{ color: ink(l.rank.tier.color) }}>{l.rank.label}</p>
               </div>
-              <p className="text-xs text-muted-foreground">
-                Best {describeBest(l.best, unit)} · {formatShortDate(l.best.date)} · {l.rank.rating} pts
+              <p className="text-sm text-muted-foreground">
+                {describeBest(l.best, unit)} on {formatShortDate(l.best.date)}, {l.rank.rating}&nbsp;points
               </p>
-              <RankProgress rank={l.rank} showLabel={false} className="mt-2" />
-              {target && <p className="mt-1.5 text-xs text-muted-foreground">Next: <span className="text-foreground">{l.rank.nextLabel}</span> at ≈ {target}</p>}
+              <RankProgress rank={l.rank} showLabel={false} className="mt-1.5" />
+              {target && <p className="mt-1.5 text-sm text-muted-foreground"><span className="text-foreground">{l.rank.nextLabel}</span> at about <span className="whitespace-nowrap">{target}</span></p>}
             </div>
           </li>
         )

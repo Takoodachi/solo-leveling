@@ -26,30 +26,30 @@ export default function FriendRoutinesSheet({ open, onClose, routines, name, sel
 
   return (
     <Sheet open={open} onOpenChange={o => !o && onClose()}>
-      <SheetContent side="bottom" className="max-h-[85dvh] overflow-y-auto px-4">
-        <SheetHeader className="mb-2 text-left">
-          <SheetTitle className="text-xl">{self ? 'Your routines' : `${name}’s routines`}</SheetTitle>
+      <SheetContent side="bottom" className="max-h-[85dvh] overflow-y-auto">
+        <SheetHeader className="mb-4 text-left">
+          <SheetTitle>{self ? 'Your routines' : `${name}’s routines`}</SheetTitle>
           <SheetDescription>{self ? 'What friends see on your profile.' : 'Open one to see what’s in it and add it to yours.'}</SheetDescription>
         </SheetHeader>
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-6">
           {linked && !routines.some(r => r.id === linked) && (
-            <p className="rounded-2xl bg-secondary p-4 text-sm text-muted-foreground">
+            <p className="text-sm text-muted-foreground">
               The routine in that link isn’t on {self ? 'your' : `${name}’s`} profile right now.
             </p>
           )}
           {week.some(w => w.day.length > 0) && (
             <section className="flex flex-col gap-2">
-              <h3 className="eyebrow text-muted-foreground">{self ? 'Your week' : 'Their week'}</h3>
-              <div className="overflow-hidden rounded-2xl bg-secondary">
+              <h3 className="font-semibold">{self ? 'Your week' : 'Their week'}</h3>
+              <div className="rows -mx-5">
                 {week.map(({ d, day }) => (
-                  <div key={d} className="flex gap-3 border-b border-foreground/5 px-4 py-2.5 text-sm last:border-0">
-                    <span className="w-10 font-semibold text-muted-foreground">{WEEKDAY_SHORT[d]}</span>
+                  <div key={d} className="flex gap-3 py-2.5">
+                    <span className="w-10 text-muted-foreground">{WEEKDAY_SHORT[d]}</span>
                     <div className="flex min-w-0 flex-1 flex-col gap-1.5">
                       {day.length === 0 && <span className="flex items-center gap-3 text-muted-foreground"><Moon size={16} /> Rest</span>}
                       {day.map(r => {
                         const { Icon } = CATEGORY_META[r.category]
                         return (
-                          <span key={r.id} className="flex items-center gap-3 font-medium">
+                          <span key={r.id} className="flex items-center gap-3 font-semibold">
                             <Icon size={16} className="shrink-0 text-primary" />
                             <span className="truncate">{r.name}</span>
                           </span>

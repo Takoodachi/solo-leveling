@@ -51,7 +51,7 @@ export default function AchievementCelebration() {
       onClick={endCelebration}
     >
       {!still && <RisingChevrons color={COLOR} />}
-      <motion.p className="relative text-[0.8125rem] font-semibold uppercase tracking-[0.32em]" style={{ color: COLOR }} {...rise(0.05)}>
+      <motion.p className="relative text-sm font-semibold uppercase tracking-[0.32em]" style={{ color: COLOR }} {...rise(0.05)}>
         {goal ? 'Goal reached' : 'Achievement unlocked'}
       </motion.p>
 
@@ -74,15 +74,15 @@ export default function AchievementCelebration() {
         </motion.div>
       </div>
 
-      <motion.h2 id="achievement-title" className="relative font-heading text-3xl font-bold text-zinc-50" {...rise(0.45)}>
+      <motion.h2 id="achievement-title" className="relative font-heading text-2xl font-bold text-zinc-50" {...rise(0.45)}>
         {def.title}
       </motion.h2>
       <motion.p id="achievement-about" className="relative mt-2 max-w-xs text-balance text-base text-zinc-300" {...rise(0.6)}>
         {describeAchievement(def, unit)}
       </motion.p>
       {category && (
-        <motion.p className="relative mt-3 text-xs font-semibold uppercase tracking-widest text-zinc-500" {...rise(0.7)}>
-          {category} · +{achievementXp(def)} XP
+        <motion.p className="relative mt-3 text-sm font-semibold uppercase tracking-widest text-zinc-500" {...rise(0.7)}>
+          {category}, +{achievementXp(def)} XP
         </motion.p>
       )}
       <motion.button

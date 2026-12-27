@@ -80,15 +80,15 @@ export function useSearch(query: string, enabled: boolean): ResultGroup[] {
 
   if (data) {
     for (const r of data.routines) {
-      add({ id: r.uuid, group: 'routines', title: r.name, subtitle: `My routine · ${r.exercises.length} exercises`, keywords: CATEGORY_META[r.category]?.label, Icon: ListChecks, to: `/workouts/routine/${r.uuid}` }, 5)
+      add({ id: r.uuid, group: 'routines', title: r.name, subtitle: `My routine, ${r.exercises.length} exercises`, keywords: CATEGORY_META[r.category]?.label, Icon: ListChecks, to: `/workouts/routine/${r.uuid}` }, 5)
     }
     for (const t of ROUTINE_TEMPLATES) {
-      add({ id: t.uuid, group: 'routines', title: t.name, subtitle: `Template · ${CATEGORY_META[t.category].label}`, keywords: 'template', Icon: ListChecks, to: `/workouts/routine/${t.uuid}` })
+      add({ id: t.uuid, group: 'routines', title: t.name, subtitle: `Template, ${CATEGORY_META[t.category].label}`, keywords: 'template', Icon: ListChecks, to: `/workouts/routine/${t.uuid}` })
     }
     for (const w of data.workouts) {
       const date = parseISO(w.date)
       add({
-        id: w.uuid, group: 'workouts', title: w.name || 'Workout', subtitle: `${format(date, 'EEE d MMM yyyy')} · ${w.durationMin} min`,
+        id: w.uuid, group: 'workouts', title: w.name || 'Workout', subtitle: `${format(date, 'EEE d MMM yyyy')}, ${w.durationMin} min`,
         keywords: `workout session ${format(date, 'EEEE d MMMM')}`, Icon: History, to: `/workouts/summary/${w.uuid}`,
       })
     }
@@ -97,7 +97,7 @@ export function useSearch(query: string, enabled: boolean): ResultGroup[] {
         const lifted = data.lifted.has(e.uuid)
         add({
           id: e.uuid, group: 'exercises', title: e.name,
-          subtitle: lifted ? `Strength progress · ${e.category}` : `Exercise · ${e.category}`,
+          subtitle: lifted ? `Strength progress, ${e.category}` : `Exercise, ${e.category}`,
           keywords: `${e.category} ${e.muscles?.join(' ') ?? ''}`, Icon: Dumbbell,
           // Logged lifts open their chart; the rest show how to do them.
           ...(lifted ? { to: `/analytics?lift=${encodeURIComponent(e.uuid)}#strength-progress` } : { exercise: e }),
@@ -105,14 +105,14 @@ export function useSearch(query: string, enabled: boolean): ResultGroup[] {
       }
       for (const f of data.foods) {
         add({
-          id: f.uuid, group: 'foods', title: f.name, subtitle: `Log food · ${Math.round(f.kcalPerServing)} kcal per ${f.servingSize} ${f.servingUnit}`,
+          id: f.uuid, group: 'foods', title: f.name, subtitle: `Log food, ${Math.round(f.kcalPerServing)} kcal per ${f.servingSize} ${f.servingUnit}`,
           Icon: UtensilsCrossed, to: `/nutrition?add=1&q=${encodeURIComponent(f.name)}`,
         }, f.isFavorite ? 10 : 0)
       }
     }
   }
   for (const e of userId ? friends ?? [] : []) {
-    add({ id: e.userId, group: 'friends', title: e.name, subtitle: 'Friend · leaderboard profile', keywords: 'friend', Icon: UserRound, to: `/leaderboard/${e.userId === userId ? 'me' : e.userId}` })
+    add({ id: e.userId, group: 'friends', title: e.name, subtitle: 'Friend, leaderboard profile', keywords: 'friend', Icon: UserRound, to: `/leaderboard/${e.userId === userId ? 'me' : e.userId}` })
   }
 
   return GROUPS

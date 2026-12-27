@@ -5,18 +5,21 @@ import { CalendarDays, ChevronLeft, ChevronRight } from 'lucide-react'
 import DatePicker from '@/components/DatePicker'
 import FullScreen from '@/components/FullScreen'
 import PageHeader from '@/components/PageHeader'
-import Segmented from '@/components/Segmented'
+import Tabs from '@/components/Tabs'
+import Vista from '@/components/Vista'
 import { useNow } from '@/hooks/useNow'
 import { toDateStr } from '@/lib/date'
+import { cn } from '@/lib/utils'
 import { buildRecap } from '@/features/recap/recap'
 import { headline } from '@/features/recap/headline'
-import { defaultStart, isRecapPeriod, periodLabel, periodStart, PERIODS, shiftPeriod, type RecapPeriod } from '@/features/recap/period'
+import { marksOf, PERIOD_SCENE, sceneOfPeriod } from '@/features/recap/periodRange'
+import { defaultStart, isRecapPeriod, periodDates, periodLabel, periodStart, PERIODS, shiftPeriod, type RecapPeriod } from '@/features/recap/period'
 import RecapStats from '@/features/recap/components/RecapStats'
 import RecapHighlights from '@/features/recap/components/RecapHighlights'
 import ShareRecapButton from '@/features/recap/components/ShareRecapButton'
 import TrainedDays from '@/features/recap/components/TrainedDays'
 
-const arrow = 'flex h-10 w-10 items-center justify-center rounded-full hover:bg-accent disabled:opacity-30'
+const arrow = 'press flex h-11 w-9 items-center justify-center disabled:opacity-30'
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/
 
 /**
@@ -36,37 +39,43 @@ export default function RecapPage() {
   const current = start === periodStart(period, now)
   // Days so far, counted from the first one with anything logged
   const elapsedDays = recap ? recap.dates.filter(d => d >= recap.since && d <= today).length : 0
-  const title = PERIODS.find(p => p.value === period)?.title ?? 'Recap'
+  const line = recap && headline(recap)
   const show = (p: RecapPeriod, s: string) => setParams({ period: p, start: s }, { replace: true })
 
   return (
-    <FullScreen className="flex flex-col gap-5">
-      <PageHeader
-        back="/home"
-        title={title}
-        eyebrow={periodLabel(period, start)}
-        action={
-          <div className="flex">
-            {/* Any day: the week, month or year it falls in */}
-            <DatePicker value={start} max={today} onChange={day => show(period, periodStart(period, parseISO(day)))} aria-label="Pick a date" className={arrow}>
-              <CalendarDays size={20} />
-            </DatePicker>
-            <button type="button" className={arrow} onClick={() => show(period, shiftPeriod(period, start, -1))} aria-label={`${period} before`}><ChevronLeft size={20} /></button>
-            <button type="button" className={arrow} onClick={() => show(period, shiftPeriod(period, start, 1))} disabled={current} aria-label={`${period} after`}><ChevronRight size={20} /></button>
-          </div>
-        }
-      />
-      <Segmented value={period} options={PERIODS} onChange={p => show(p, defaultStart(p, now))} />
+    <FullScreen className="flex flex-col gap-9">
+      <Vista
+        height={PERIOD_SCENE}
+        ranges={recap ? [sceneOfPeriod(period, recap.dayMinutes)] : []}
+        over={marksOf(period, periodDates(period, start)).map(m => (
+          <span key={m.x} aria-hidden="true" className={cn('absolute bottom-1 -translate-x-1/2 font-semibold', period === 'week' ? 'text-sm' : 'text-xs')} style={{ left: `${m.x * 100}%` }}>{m.label}</span>
+        ))}
+      >
+        <PageHeader
+          back="/home"
+          title="Recap"
+          sub={
+            <div className="-ml-2.5 -mt-1 flex items-center text-foreground/85">
+              <button type="button" className={arrow} onClick={() => show(period, shiftPeriod(period, start, -1))} aria-label={`The ${period} before`}><ChevronLeft size={18} /></button>
+              {/* Any day: the week, month or year it falls in */}
+              <DatePicker value={start} max={today} onChange={day => show(period, periodStart(period, parseISO(day)))} aria-label={`${periodLabel(period, start)}: pick another ${period}`} className="press flex h-11 items-center gap-1.5 px-0.5">
+                {periodLabel(period, start)} <CalendarDays size={15} />
+              </DatePicker>
+              <button type="button" className={arrow} onClick={() => show(period, shiftPeriod(period, start, 1))} disabled={current} aria-label={`The ${period} after`}><ChevronRight size={18} /></button>
+            </div>
+          }
+        />
+        <Tabs value={period} options={PERIODS} onChange={p => show(p, defaultStart(p, now))} />
+      </Vista>
       {recap && (
         <>
-          <div className="rounded-3xl bg-brand-gradient p-5 text-primary-foreground">
-            <p className="eyebrow opacity-80">{current ? `This ${period} so far` : `Your ${period}`}</p>
-            <p className="mt-1 text-xl font-semibold leading-snug">{headline(recap)}</p>
+          <div className="-mt-3 flex flex-col items-start gap-4">
+            <p className="text-balance font-heading text-2xl font-bold tracking-tight">{current && !recap.empty ? `So far: ${line}` : line}</p>
+            {!recap.empty && <ShareRecapButton recap={recap} current={current} />}
           </div>
           {!recap.empty && (
             <>
               {period === 'year' && <TrainedDays recap={recap} today={today} />}
-              <ShareRecapButton recap={recap} current={current} />
               <RecapHighlights recap={recap} />
               <RecapStats recap={recap} elapsedDays={elapsedDays} finished={!current} />
             </>

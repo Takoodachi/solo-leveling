@@ -33,10 +33,10 @@ export default function WallpaperCard() {
   const { image, look } = wallpaper
 
   return (
-    <div className="flex flex-col gap-3 rounded-3xl bg-card p-4">
-      <div className="px-1">
-        <p className="eyebrow text-muted-foreground">Background photo</p>
-        <p className="mt-1 text-xs text-muted-foreground">A picture of your own behind the app. It’s kept with your account, so a reinstall brings it back; phones and computers each keep their own.</p>
+    <div className="flex flex-col gap-3">
+      <div>
+        <p className="font-medium">Background photo</p>
+        <p className="text-sm text-muted-foreground">A picture of your own behind the app. It’s kept with your account, so a reinstall brings it back; phones and computers each keep their own.</p>
       </div>
 
       <div className="flex items-center gap-3">
@@ -63,7 +63,7 @@ export default function WallpaperCard() {
       </div>
 
       {image && SLIDERS.map(s => (
-        <label key={s.key} className="flex items-center gap-3 px-1">
+        <label key={s.key} className="flex items-center gap-3">
           <span className="w-10 shrink-0 text-sm font-medium">{s.name}</span>
           <input
             type="range"
@@ -75,7 +75,7 @@ export default function WallpaperCard() {
             onChange={e => void saveWallpaperLook({ ...look, [s.key]: Number(e.target.value) })}
             aria-label={`${s.name}: ${s.hint.toLowerCase()}`}
           />
-          <span className="w-9 shrink-0 text-right text-xs tabular-nums text-muted-foreground">{s.shown(look[s.key])}</span>
+          <span className="w-9 shrink-0 text-right text-sm tabular-nums text-muted-foreground">{s.shown(look[s.key])}</span>
         </label>
       ))}
     </div>

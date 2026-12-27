@@ -10,7 +10,7 @@ export default function FullScreen({ children, className, enter = true }: { chil
   const entrance = useEnterAnimation()
   return (
     <div className="min-h-dvh overflow-x-clip bg-page pt-safe pl-safe pr-safe">
-      <div className={cn('relative mx-auto w-full max-w-md px-4 pb-[calc(env(safe-area-inset-bottom)+2rem)]', enter && entrance, className)}>
+      <div className={cn('relative isolate mx-auto w-full max-w-md px-5 pb-[calc(env(safe-area-inset-bottom)+2rem)]', enter && entrance, className)}>
         {children}
       </div>
     </div>

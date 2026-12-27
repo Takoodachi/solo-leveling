@@ -55,23 +55,23 @@ export default function SavedCopies({ onDone }: { onDone: () => void }) {
   const toggle = (line: CopyLine) => setTicked(ticked.includes(line) ? ticked.filter(l => l !== line) : [...ticked, line])
 
   const section = (title: string, lines: CopyLine[], note?: string) => lines.length > 0 && (
-    <section className="flex flex-col gap-2">
-      <h3 className="text-sm font-semibold">{title}</h3>
-      {lines.map(line => {
+    <section>
+      <h3 className="font-semibold">{title}</h3>
+      <div className="rows -mx-5">{lines.map(line => {
         const on = ticked.includes(line)
         return (
-          <button key={line.label} type="button" role="checkbox" aria-checked={on} onClick={() => toggle(line)} className="press-row flex min-h-14 items-center gap-3 rounded-2xl bg-secondary px-4 py-2.5 text-left">
+          <button key={line.label} type="button" role="checkbox" aria-checked={on} onClick={() => toggle(line)} className="press-row flex min-h-14 w-full items-center gap-3 py-2.5 text-left">
             <span className="min-w-0 flex-1">
               <span className="block font-medium">{line.label}</span>
-              {line.names && <span className="block text-xs text-muted-foreground">{line.names}</span>}
+              {line.names && <span className="block text-sm text-muted-foreground">{line.names}</span>}
             </span>
             <span className={cn('flex size-6 shrink-0 items-center justify-center rounded-full border-2', on ? 'border-primary bg-primary text-primary-foreground' : 'border-foreground/25 text-transparent')}>
               <Check size={14} strokeWidth={3} />
             </span>
           </button>
         )
-      })}
-      {note && <p className="text-xs text-muted-foreground">{note}</p>}
+      })}</div>
+      {note && <p className="text-sm text-muted-foreground">{note}</p>}
     </section>
   )
 
@@ -80,15 +80,15 @@ export default function SavedCopies({ onDone }: { onDone: () => void }) {
   if (copies.length === 0) return <p className="text-sm text-muted-foreground">There’s no copy on this device yet.</p>
   return (
     <>
-      <ul className="flex flex-col gap-2">
+      <ul className="rows -mx-5">
         {copies.map(({ key, at }) => {
           const days = differenceInCalendarDays(now, at)
           return (
             <li key={key}>
-              <button type="button" disabled={busy} onClick={() => void open(key)} className="press-row flex min-h-14 w-full items-center gap-3 rounded-2xl bg-secondary px-4 py-2.5 text-left">
+              <button type="button" disabled={busy} onClick={() => void open(key)} className="press-row -mx-5 flex min-h-14 w-[calc(100%+2.5rem)] items-center gap-3 px-5 py-2.5 text-left">
                 <span className="min-w-0 flex-1">
                   <span className="block font-medium">{titleOf(key)}</span>
-                  <span className="block text-xs text-muted-foreground">{key === 'before' ? format(at, 'EEE, MMM d, HH:mm') : days > 0 ? `${plural(days, 'day')} ago` : 'Today'}</span>
+                  <span className="block text-sm text-muted-foreground">{key === 'before' ? format(at, 'EEE, MMM d, HH:mm') : days > 0 ? `${plural(days, 'day')} ago` : 'Today'}</span>
                 </span>
                 <ChevronRight size={18} className="shrink-0 text-muted-foreground" />
               </button>

@@ -8,6 +8,7 @@ import { useIsNavTab } from '@/hooks/useNavTabs'
 import { useDailyLog } from '@/features/nutrition/hooks/useDailyLog'
 import { useCalorieBudget } from '@/features/dashboard/hooks/useCalorieBudget'
 import CalorieSummary from '@/features/nutrition/components/CalorieSummary'
+import DayRange from '@/features/nutrition/components/DayRange'
 import FavoriteFoods from '@/features/nutrition/components/FavoriteFoods'
 import CopyDayCard from '@/features/nutrition/components/CopyDayCard'
 import MealSection from '@/features/nutrition/components/MealSection'
@@ -49,35 +50,24 @@ export default function NutritionPage() {
   }
 
   return (
-    <div className="flex flex-col gap-4">
-      <PageHeader
-        // Opened on a day from the history: Back goes there, even where Nutrition is a tab
-        back={asked ? '/nutrition/history' : isTab ? undefined : '/home'}
-        title="Nutrition"
-        action={
-          <Link to="/nutrition/history" className="flex h-11 items-center gap-2 rounded-2xl bg-card px-3.5 text-sm font-semibold" aria-label="Food history">
-            <History size={18} /> History
-          </Link>
-        }
-      />
-
-      <div className="flex items-center justify-between rounded-full bg-card p-1">
-        <button type="button" onClick={() => shift(-1)} className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-accent" aria-label="Previous day">
-          <ChevronLeft size={20} />
-        </button>
-        <DatePicker
-          value={selectedDate}
-          onChange={setDate}
-          aria-label={`${formatDisplayDate(selectedDate)}: pick another day`}
-          className="flex h-10 items-center gap-2 rounded-full px-3 font-semibold hover:bg-accent"
-        >
-          <CalendarDays size={18} className="text-muted-foreground" />
-          {formatDisplayDate(selectedDate)}
-        </DatePicker>
-        <button type="button" onClick={() => shift(1)} className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-accent" aria-label="Next day">
-          <ChevronRight size={20} />
-        </button>
-      </div>
+    <div className="flex flex-col gap-5">
+      <DayRange byMeal={byMeal} date={selectedDate} now={selectedDate === todayStr ? now.getHours() + now.getMinutes() / 60 : undefined}>
+        <PageHeader
+          // Opened on a day from the history: Back goes there, even where Nutrition is a tab
+          back={asked ? '/nutrition/history' : isTab ? undefined : '/home'}
+          title="Nutrition"
+          sub={
+            <div className="-ml-2.5 -mt-1 flex items-center text-foreground/85">
+              <button type="button" onClick={() => shift(-1)} className="press flex h-11 w-9 items-center justify-center" aria-label="Previous day"><ChevronLeft size={18} /></button>
+              <DatePicker value={selectedDate} onChange={setDate} aria-label={`${formatDisplayDate(selectedDate)}: pick another day`} className="press flex h-11 items-center gap-1.5 px-0.5">
+                {formatDisplayDate(selectedDate)} <CalendarDays size={15} />
+              </DatePicker>
+              <button type="button" onClick={() => shift(1)} className="press flex h-11 w-9 items-center justify-center" aria-label="Next day"><ChevronRight size={18} /></button>
+            </div>
+          }
+          action={<Link to="/nutrition/history" className="press on-sky" aria-label="Food history"><History size={20} /></Link>}
+        />
+      </DayRange>
 
       <CalorieSummary totals={totals} budget={budget} />
 
@@ -85,9 +75,9 @@ export default function NutritionPage() {
 
       <FavoriteFoods date={selectedDate} mealType={mealForNow(now.getHours())} />
 
-      {MEAL_ORDER.map(meal => (
-        <MealSection key={meal} mealType={meal} entries={byMeal[meal] ?? []} date={selectedDate} />
-      ))}
+      <section aria-label="Meals" className="rows rounded-3xl bg-card">
+        {MEAL_ORDER.map(meal => <MealSection key={meal} mealType={meal} entries={byMeal[meal] ?? []} date={selectedDate} />)}
+      </section>
 
       <AddFoodSheet
         // Search on Home opens a food with ?q=<name>, the + button the scanner with ?scan=1; a new one starts it afresh.

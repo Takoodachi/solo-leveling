@@ -1,6 +1,6 @@
 import { Label } from '@/components/ui/label'
 import NumberStepper from '@/components/NumberStepper'
-import { cn } from '@/lib/utils'
+import Segmented from '@/components/Segmented'
 import type { Food } from '@/types'
 import { computeMacros, isQuickAdd, metricLabel, metricOf, ozLabel, ozOf, rememberUnit, servingsOf, usesGrams, usesOz, type AmountDraft } from '../foodAmount'
 
@@ -8,6 +8,16 @@ interface Props {
   food: Food
   draft: AmountDraft
   onChange: (draft: AmountDraft) => void
+}
+
+/** The food an amount is of. */
+export function FoodName({ food }: { food: Food }) {
+  return (
+    <div>
+      <p className="text-balance font-heading text-lg font-bold">{food.name}</p>
+      <p className="text-sm text-muted-foreground">per {food.servingSize} {food.servingUnit}</p>
+    </div>
+  )
 }
 
 /** How much of a food: grams, ounces or servings, with what that comes to underneath. Used when adding and when correcting. */
@@ -20,21 +30,12 @@ export default function FoodAmountFields({ food, draft, onChange }: Props) {
     <>
       <div className="flex flex-col gap-2">
         {usesOz(food) && (
-          <div className="flex gap-1 p-0.5 bg-muted rounded-md w-fit">
-            {modes.map(m => (
-              <button
-                key={m}
-                type="button"
-                onClick={() => { rememberUnit(m); onChange({ ...draft, mode: m }) }}
-                className={cn(
-                  'px-3 py-1 rounded text-xs font-medium transition-colors',
-                  draft.mode === m ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground',
-                )}
-              >
-                {m === 'grams' ? metricLabel(food) : m === 'oz' ? ozLabel(food) : 'Servings'}
-              </button>
-            ))}
-          </div>
+          <Segmented
+            size="sm"
+            value={draft.mode}
+            onChange={m => { rememberUnit(m); onChange({ ...draft, mode: m }) }}
+            options={modes.map(m => ({ value: m, label: m === 'grams' ? metricLabel(food) : m === 'oz' ? ozLabel(food) : 'Servings' }))}
+          />
         )}
 
         <Label>{isQuickAdd(food) ? 'Calories' : draft.mode === 'grams' ? `Amount (${metricLabel(food)})` : draft.mode === 'oz' ? `Amount (${ozLabel(food)})` : 'Servings'}</Label>
@@ -69,12 +70,22 @@ export default function FoodAmountFields({ food, draft, onChange }: Props) {
         )}
       </div>
 
-      <div className="text-xs text-muted-foreground bg-muted/50 rounded p-2 flex justify-between">
-        <span><span className="text-foreground font-medium">{macros.kcal}</span> cal</span>
-        <span>P <span className="text-foreground font-medium">{macros.protein}</span>g</span>
-        <span>C <span className="text-foreground font-medium">{macros.carbs}</span>g</span>
-        <span>F <span className="text-foreground font-medium">{macros.fat}</span>g</span>
-      </div>
+      <MacroTotals {...macros} />
     </>
+  )
+}
+
+/** What an amount comes to: calories, then the three macros in their colours. */
+export function MacroTotals({ kcal, protein, carbs, fat }: Record<'kcal' | 'protein' | 'carbs' | 'fat', number>) {
+  const parts = [['Calories', kcal, 'text-muted-foreground'], ['Protein', `${protein} g`, 'text-primary'], ['Carbs', `${carbs} g`, 'text-carbs'], ['Fat', `${fat} g`, 'text-fat']] as const
+  return (
+    <dl className="grid grid-cols-4 gap-2">
+      {parts.map(([name, value, color]) => (
+        <div key={name} className="min-w-0">
+          <dt className={`text-sm font-medium ${color}`}>{name}</dt>
+          <dd className="whitespace-nowrap font-heading text-lg font-bold tabular-nums">{value}</dd>
+        </div>
+      ))}
+    </dl>
   )
 }

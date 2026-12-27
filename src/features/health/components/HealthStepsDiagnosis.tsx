@@ -26,17 +26,17 @@ export default function HealthStepsDiagnosis({ version }: { version: number }) {
   }, [version])
 
   if (data === null) return null
-  if (data === 'error') return <p className="text-xs text-muted-foreground">Couldn’t read Health Connect’s data.</p>
+  if (data === 'error') return <p className="text-sm text-muted-foreground">Couldn’t read Health Connect’s data.</p>
 
   const empty = data.sources.length === 0
   return (
-    <div className="flex flex-col gap-2 rounded-2xl bg-foreground/5 p-3 text-xs">
-      <p className="font-semibold uppercase tracking-wider text-muted-foreground">What Health Connect has</p>
-      <div className="flex gap-4">
+    <div className="flex flex-col gap-2 text-sm">
+      <p className="text-base font-medium">What Health Connect has</p>
+      <div className="flex gap-6">
         {data.days.map(d => (
           <div key={d.date} className="flex flex-col">
             <span className="text-muted-foreground">{dayLabel(d.date)}</span>
-            <span className="text-sm font-semibold tabular-nums">{d.steps.toLocaleString()}</span>
+            <span className="font-heading text-lg font-bold tabular-nums">{d.steps.toLocaleString()}</span>
           </div>
         ))}
       </div>

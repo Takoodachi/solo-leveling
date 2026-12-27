@@ -7,7 +7,7 @@ import { fieldsOf, setupTargets, typedTargets, type TargetFields } from '../setu
 import { lead, title, type StepProps } from './SetupSteps'
 
 const choice = (on: boolean) =>
-  cn('flex min-h-14 w-full flex-col justify-center rounded-2xl px-4 py-3 text-left transition-colors', on ? 'bg-foreground text-background' : 'bg-card')
+  cn('press flex min-h-14 w-full flex-col justify-center rounded-2xl px-4 py-3 text-left', on ? 'picked' : 'bg-card')
 
 /** Whether they follow a plan already; if not, one made from the templates, on the days they pick. */
 export function PlanStep({ form, onChange }: StepProps) {
@@ -29,7 +29,7 @@ export function PlanStep({ form, onChange }: StepProps) {
             {STARTER_PLANS.map(p => (
               <button key={p.id} type="button" role="radio" aria-checked={form.starter === p.id} onClick={() => onChange({ starter: p.id })} className={choice(form.starter === p.id)}>
                 <span className="font-semibold">{p.name}</span>
-                <span className={cn('text-sm', form.starter === p.id ? 'text-background/75' : 'text-muted-foreground')}>{p.hint}</span>
+                <span className="text-sm text-muted-foreground">{p.hint}</span>
               </button>
             ))}
           </div>
@@ -41,13 +41,13 @@ export function PlanStep({ form, onChange }: StepProps) {
                 type="button"
                 aria-pressed={form.days.includes(d)}
                 onClick={() => toggleDay(d)}
-                className={cn('h-11 rounded-2xl text-sm font-semibold', form.days.includes(d) ? 'bg-primary text-primary-foreground' : 'bg-card text-muted-foreground')}
+                className={cn('press h-11 rounded-2xl text-sm font-semibold', form.days.includes(d) ? 'picked' : 'bg-card text-muted-foreground')}
               >
                 {WEEKDAY_SHORT[d].slice(0, 2)}
               </button>
             ))}
           </div>
-          <p className="mt-2 text-xs text-muted-foreground">
+          <p className="mt-2 text-sm text-muted-foreground">
             {form.days.length === 0 ? 'Pick at least one day.' : `${form.days.length} day${form.days.length === 1 ? '' : 's'} a week. Your Home shows each day’s workout.`}
           </p>
         </>
@@ -83,13 +83,13 @@ export function TargetsStep({ form, onChange }: StepProps) {
           </div>
         ))}
       </div>
-      {!valid && <p className="mt-2 text-xs text-destructive">Fill in all four with numbers to use your own.</p>}
+      {!valid && <p className="mt-2 text-sm text-destructive">Fill in all four with numbers to use your own.</p>}
       {differs && (
         <button type="button" onClick={() => onChange({ targets: null })} className="mt-3 h-11 text-sm font-semibold text-primary">
           Use the suggested ones ({suggested.dailyKcal.toLocaleString()} kcal)
         </button>
       )}
-      <p className="mt-4 rounded-2xl bg-card px-4 py-3 text-sm text-muted-foreground">Walking is counted on top, day by day. Change these any time in Profile → Daily targets.</p>
+      <p className="mt-4 text-sm text-muted-foreground">Walking is counted on top, day by day. Change these any time in Profile, under Daily targets.</p>
     </>
   )
 }

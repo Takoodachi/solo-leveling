@@ -8,7 +8,7 @@ import type { LeaderboardEntry, LeaderboardSnapshot, SharedSet } from './types'
 
 export type BoardKey = 'strength' | 'running' | 'week' | 'level'
 
-interface Board {
+export interface Board {
   key: BoardKey
   label: string
   /** Higher is better; null = not on this board yet. */
@@ -28,7 +28,7 @@ export const BOARDS: Board[] = [
     key: 'strength', label: 'Strength',
     score: s => s.overall ?? null,
     value: s => (s.overall != null ? rankFor(s.overall).label : 'Unranked'),
-    detail: s => (s.overall != null ? `${s.overall} pts` : `${Object.keys(s.groups ?? {}).length}/3 groups ranked`),
+    detail: s => (s.overall != null ? `${s.overall} points` : `${Object.keys(s.groups ?? {}).length}/3 groups ranked`),
     tier: s => (s.overall != null ? rankFor(s.overall).tier.key : null),
     empty: 'Overall ranks appear once three muscle groups are ranked.',
   },
@@ -53,7 +53,7 @@ export const BOARDS: Board[] = [
     },
     detail: (s, w) => {
       const t = thisWeek(s, w)
-      return [`${t.minutes} min`, t.sets > 0 && `${t.sets} sets`, t.runKm > 0 && `${t.runKm} km run`].filter(Boolean).join(' · ')
+      return [`${t.minutes} min`, t.sets > 0 && `${t.sets} sets`, t.runKm > 0 && `${t.runKm} km run`].filter(Boolean).join(', ')
     },
     empty: 'Resets every Monday. Finish a workout to get on it.',
   },
@@ -62,7 +62,7 @@ export const BOARDS: Board[] = [
     // The shared `xp` is only what's been earned inside the current level
     score: s => totalXp(s.level ?? 1, s.xp ?? 0),
     value: s => `Level ${s.level ?? 1}`,
-    detail: s => `${totalXp(s.level ?? 1, s.xp ?? 0).toLocaleString()} XP · ${s.streak ?? 0}-day streak`,
+    detail: s => `${totalXp(s.level ?? 1, s.xp ?? 0).toLocaleString()} XP, ${s.streak ?? 0}-day streak`,
     empty: '',
   },
 ]
@@ -71,8 +71,13 @@ export function boardOf(key: BoardKey): Board {
   return BOARDS.find(b => b.key === key)!
 }
 
+export interface Standing {
+  entry: LeaderboardEntry
+  score: number | null
+}
+
 /** Entries on a board, best first; those without a score follow, by name. */
-export function standings(entries: LeaderboardEntry[], board: Board, weekStart: string) {
+export function standings(entries: LeaderboardEntry[], board: Board, weekStart: string): Standing[] {
   const scored = entries.map(e => ({ entry: e, score: board.score(e.snapshot, weekStart) }))
   return [
     ...scored.filter(x => x.score != null).sort((a, b) => b.score! - a.score!),

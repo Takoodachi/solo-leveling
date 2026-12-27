@@ -3,17 +3,16 @@ import { format, parseISO } from 'date-fns'
 import { Search, X } from 'lucide-react'
 import FullScreen from '@/components/FullScreen'
 import PageHeader from '@/components/PageHeader'
+import SectionHeader from '@/components/SectionHeader'
 import { Input } from '@/components/ui/input'
 import { useEntryState } from '@/hooks/useEntryState'
 import { useNow } from '@/hooks/useNow'
 import { toDateStr } from '@/lib/date'
-import { formatDurationMin } from '@/lib/format'
+import { formatDurationMin, plural } from '@/lib/format'
 import { normalize } from '@/lib/search'
 import { useWorkoutList, type WorkoutSummary } from '@/features/workouts/hooks/useWorkoutHistory'
 import HistoryCalendar from '@/features/workouts/components/HistoryCalendar'
 import WorkoutHistoryRow from '@/features/workouts/components/WorkoutHistoryRow'
-
-const count = (n: number) => `${n} ${n === 1 ? 'workout' : 'workouts'}`
 
 /** What the screen is narrowed to. No month = the current one. */
 interface View {
@@ -57,18 +56,18 @@ export default function WorkoutHistoryPage() {
   const monthName = format(parseISO(`${month}-01`), 'MMMM')
   const summary = inMonth.length === 0
     ? `No workouts in ${monthName}`
-    : `${count(inMonth.length)} · ${formatDurationMin(inMonth.reduce((sum, w) => sum + w.durationMin, 0))}`
+    : `${plural(inMonth.length, 'workout')}, ${formatDurationMin(inMonth.reduce((sum, w) => sum + w.durationMin, 0))}`
 
   return (
     <FullScreen className="flex flex-col gap-3">
       <PageHeader back="/workouts" title="History" />
 
       {workouts.length === 0 ? (
-        <p className="rounded-3xl bg-card p-6 text-center text-sm text-muted-foreground">No workouts logged yet.</p>
+        <p className="py-6 text-muted-foreground">No workouts logged yet.</p>
       ) : (
         <>
           <div className="relative">
-            <Search size={18} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" />
+            <Search size={18} className="pointer-events-none absolute left-4 top-1/2 z-10 -translate-y-1/2 text-muted-foreground" />
             <Input
               type="search"
               value={query}
@@ -104,22 +103,17 @@ export default function WorkoutHistoryPage() {
           )}
 
           {(searching || day) && (
-            <div className="flex items-center justify-between px-1 pt-1">
-              <h2 className="text-sm font-semibold">
-                {searching ? `${count(shown.length)} with “${query.trim()}”` : format(parseISO(day!), 'EEEE d MMMM')}
-              </h2>
-              {!searching && (
-                <button type="button" onClick={() => update({ day: null })} className="-my-2 h-10 px-1 text-xs font-semibold text-primary">
-                  Whole month
-                </button>
-              )}
-            </div>
+            <SectionHeader actionLabel={searching ? undefined : 'Whole month'} onAction={() => update({ day: null })}>
+              {searching ? `${plural(shown.length, 'workout')} with “${query.trim()}”` : format(parseISO(day!), 'EEEE d MMMM')}
+            </SectionHeader>
           )}
 
-          {shown.map(w => <WorkoutHistoryRow key={w.uuid} workout={w} showYear={searching && !w.date.startsWith(today.slice(0, 4))} />)}
-          {searching && shown.length === 0 && (
-            <p className="rounded-3xl bg-card p-6 text-center text-sm text-muted-foreground">Nothing matches. Try an exercise or a workout name.</p>
+          {shown.length > 0 && (
+            <div className="rows rounded-3xl bg-card">
+              {shown.map(w => <WorkoutHistoryRow key={w.uuid} workout={w} showYear={searching && !w.date.startsWith(today.slice(0, 4))} />)}
+            </div>
           )}
+          {searching && shown.length === 0 && <p className="text-muted-foreground">Nothing matches. Try an exercise or a workout name.</p>}
         </>
       )}
     </FullScreen>

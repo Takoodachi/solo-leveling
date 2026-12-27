@@ -33,7 +33,7 @@ export function noticeFor(draft: WorkoutDraft, restEndsAt: number | null, now: n
   const what = describe(block, row)
   // Counted among the ordinary sets; a drop set, rest-pause or partials row says what it is (setKinds.ts)
   const which = row.kind ? kindLabel(row.kind) : `Set ${block.sets.slice(0, i + 1).filter(isMainSet).length} of ${block.sets.filter(isMainSet).length}`
-  const text = setModeFor(block.exercise) === 'cardio' ? what : [which, what].filter(Boolean).join(' · ')
+  const text = setModeFor(block.exercise) === 'cardio' ? what : [which, what].filter(Boolean).join(', ')
   return { name, title: block.exercise.name, text, startedAt: draft.startedAt, restEndsAt: restEndsAt && restEndsAt > now ? restEndsAt : null, canTick: true }
 }
 

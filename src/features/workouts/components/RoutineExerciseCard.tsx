@@ -1,7 +1,6 @@
 import type { Exercise, RoutineExercise } from '@/types'
 import { setModeFor } from '@/lib/workoutMath'
 import type { ExerciseAim } from '../aims'
-import { HintIcon } from './ProgressHint'
 import RoutineNote from './RoutineNote'
 
 interface Props {
@@ -18,21 +17,21 @@ export default function RoutineExerciseCard({ item, exercise, aim, onOpen }: Pro
   const plan = mode === 'cardio' ? `${item.sets * item.reps} min` : `${item.sets} × ${item.reps}${mode === 'time' ? ' min' : mode === 'stretch' ? ' s' : ''}`
   const last = aim?.last ? `last ${aim.last}` : aim?.newHere && 'first time here'
   return (
-    <button type="button" onClick={onOpen} className="block w-full rounded-3xl bg-card px-4 py-3.5 text-left">
+    <button type="button" onClick={onOpen} className="press-row block w-full py-3 text-left">
       <span className="flex items-center gap-3">
         <span className="min-w-0 flex-1">
-          <span className="block font-semibold leading-tight">{exercise?.name ?? 'Unknown exercise'}</span>
+          <span className="block text-balance font-semibold">{exercise?.name ?? 'Unknown exercise'}</span>
           {/* Where the two don't fit on a line, last time goes under the plan whole */}
-          <span className="mt-0.5 block text-[0.8125rem] text-muted-foreground">{plan}{last && <> · <span className="inline-block">{last}</span></>}</span>
+          <span className="block text-sm text-muted-foreground">{plan}{last && <>, <span className="inline-block">{last}</span></>}</span>
         </span>
         {aim?.tag && (
           <span className="shrink-0 animate-fade-in text-right">
-            {aim.tag.weight && <span className="block font-heading text-lg font-bold leading-tight tabular-nums">{aim.tag.weight}</span>}
-            <span className="flex items-center justify-end gap-1 text-xs font-medium text-primary"><HintIcon kind={aim.tag.kind} size={12} />{aim.tag.says}</span>
+            {aim.tag.weight && <span className="block font-heading text-lg font-bold tabular-nums">{aim.tag.weight}</span>}
+            <span className="block text-sm font-medium text-primary first-letter:uppercase">{aim.tag.says}</span>
           </span>
         )}
       </span>
-      {item.note && <span className="mt-3 block"><RoutineNote text={item.note} /></span>}
+      {item.note && <span className="mb-1 mt-2 block"><RoutineNote text={item.note} /></span>}
     </button>
   )
 }

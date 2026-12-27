@@ -21,8 +21,8 @@ export default function RunningRankCard({ running, sex, regions }: Props) {
   const legs = regions.filter(r => r.topLift === RUNNING_SOURCE && r.rank)
 
   return (
-    <div className="flex flex-col gap-4 rounded-3xl bg-card p-4">
-      <div className="flex items-center gap-3">
+    <div className="flex flex-col gap-4 overflow-hidden rounded-3xl bg-card px-5 py-4">
+      <div className="flex items-center gap-3.5">
         <RankBadge tier={rank?.tier.key ?? 'wood'} division={rank?.division} size={56} locked={!rank} />
         <div className="min-w-0 flex-1">
           <p className="flex items-baseline justify-between gap-2">
@@ -31,11 +31,11 @@ export default function RunningRankCard({ running, sex, regions }: Props) {
           </p>
           {running && rank ? (
             <>
-              <p className="text-xs text-muted-foreground">
-                Best {formatKm(running.best.distanceKm)} in {formatClock(running.best.duration)} · {formatShortDate(running.best.date)}
+              <p className="text-sm text-muted-foreground">
+                Best {formatKm(running.best.distanceKm)} in {formatClock(running.best.duration)}, {formatShortDate(running.best.date)}
               </p>
-              <p className="text-xs text-muted-foreground tabular-nums">
-                {describeRunScore(running.best.distanceKm, running.best.duration)} · {rank.rating} pts
+              <p className="text-sm text-muted-foreground tabular-nums">
+                {describeRunScore(running.best.distanceKm, running.best.duration)}, {rank.rating} points
               </p>
               <RankProgress rank={rank} showLabel={false} className="mt-2" />
             </>
@@ -46,11 +46,11 @@ export default function RunningRankCard({ running, sex, regions }: Props) {
       </div>
 
       {legs.length > 0 && (
-        <p className="text-xs text-muted-foreground">
+        <p className="text-sm text-muted-foreground">
           Also ranks your legs:{' '}
           {legs.map((r, i) => (
             <span key={r.key}>
-              {i > 0 && ' · '}
+              {i > 0 && ', '}
               {r.label} <span className="font-semibold" style={{ color: ink(r.rank!.tier.color) }}>{r.rank!.label}</span>
             </span>
           ))}
@@ -58,26 +58,26 @@ export default function RunningRankCard({ running, sex, regions }: Props) {
       )}
 
       {rank && next != null && (
-        <p className="text-xs text-muted-foreground">
+        <p className="text-sm text-muted-foreground">
           Next: <span className="text-foreground">{rank.nextLabel}</span> at a {formatClock(timeFor(sex, next, 5))} 5K, {formatClock(timeFor(sex, next, 10))} 10K
           or {formatClock(timeFor(sex, next, 21.1))} half marathon
         </p>
       )}
 
       {/* The 5K time where each tier starts */}
-      <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4">
+      <div className="no-scrollbar -mx-5 flex gap-1 overflow-x-auto px-3">
         {TIERS.slice(1).map(t => {
           const reached = !!rank && rank.rating >= t.min
           return (
-            <div key={t.key} className="flex w-16 shrink-0 flex-col items-center gap-0.5 rounded-2xl bg-secondary/60 py-2">
+            <div key={t.key} className="flex w-[4.25rem] shrink-0 flex-col items-center gap-0.5">
               <RankBadge tier={t.key} size={30} locked={!reached} />
-              <span className="text-[0.625rem] font-bold uppercase" style={{ color: ink(t.color) }}>{t.name}</span>
-              <span className="text-xs tabular-nums">{formatClock(fiveKTimeFor(sex, t.min))}</span>
+              <span className="text-xs font-bold" style={{ color: ink(t.color) }}>{t.name}</span>
+              <span className="text-sm tabular-nums">{formatClock(fiveKTimeFor(sex, t.min))}</span>
             </div>
           )
         })}
       </div>
-      <p className="-mt-2 text-xs text-muted-foreground">
+      <p className="-mt-2 text-sm text-muted-foreground">
         5K time where each tier starts. Longer runs score their pace (as a 5K) plus a distance bonus: +90 for 10K, +187 for a half, +250 for a marathon.
       </p>
     </div>

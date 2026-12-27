@@ -5,13 +5,13 @@ import { ink } from '@/lib/colors'
 /** The nine tiers plus a plain-language explanation of the rating. */
 export default function RankLadder() {
   return (
-    <div className="flex flex-col gap-4 rounded-3xl bg-card p-5">
-      <div className="grid grid-cols-3 gap-2">
+    <div className="flex flex-col gap-5">
+      <div className="grid grid-cols-3 gap-x-2 gap-y-5">
         {TIERS.map((t, i) => (
-          <div key={t.key} className="flex flex-col items-center gap-1 rounded-2xl bg-secondary/60 px-1 py-3">
-            <RankBadge tier={t.key} size={48} />
-            <p className="text-xs font-bold uppercase tracking-wide" style={{ color: ink(t.color) }}>{t.name}</p>
-            <p className="text-[0.6875rem] text-muted-foreground tabular-nums">
+          <div key={t.key} className="flex flex-col items-center gap-0.5">
+            <RankBadge tier={t.key} size={56} className="mb-1" />
+            <p className="text-sm font-bold" style={{ color: ink(t.color) }}>{t.name}</p>
+            <p className="text-sm text-muted-foreground tabular-nums">
               {t.min}–{i < TIERS.length - 1 ? TIERS[i + 1].min - 1 : MAX_RATING}
             </p>
           </div>

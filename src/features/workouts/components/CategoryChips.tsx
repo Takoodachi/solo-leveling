@@ -9,7 +9,7 @@ interface Props {
   onChange: (value: RoutineCategory | null) => void
 }
 
-/** Horizontal icon chips ("My activity" row in the design). */
+/** The kinds of routine as a row of chips; one narrows the lists under it. */
 export default function CategoryChips({ value, onChange }: Props) {
   const picked = useRef<HTMLButtonElement>(null)
   // Opened on a category (Home's "stretch?" links to one), its chip comes into view: it can be past the screen's edge
@@ -27,7 +27,7 @@ export default function CategoryChips({ value, onChange }: Props) {
     ...CATEGORIES.map(c => ({ key: c, label: CATEGORY_META[c].label, Icon: CATEGORY_META[c].Icon })),
   ]
   return (
-    <div className="no-scrollbar -mx-4 flex gap-2.5 overflow-x-auto px-4 pb-1">
+    <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 py-0.5">
       {items.map(({ key, label, Icon }) => {
         const active = value === key
         return (
@@ -38,14 +38,12 @@ export default function CategoryChips({ value, onChange }: Props) {
             aria-pressed={active}
             onClick={() => onChange(key)}
             className={cn(
-              'flex shrink-0 items-center gap-2.5 rounded-2xl py-2 pl-2 pr-4 transition-colors',
-              active ? 'bg-foreground text-background' : 'bg-card text-foreground',
+              'flex h-11 shrink-0 items-center gap-2 rounded-full pl-3.5 pr-4 text-sm font-semibold transition-colors',
+              active ? 'picked' : 'bg-card',
             )}
           >
-            <span className={cn('flex h-9 w-9 items-center justify-center rounded-full', active ? 'bg-background/10' : 'bg-secondary')}>
-              <Icon size={18} />
-            </span>
-            <span className="text-sm font-semibold">{label}</span>
+            <Icon size={18} className={active ? 'text-primary' : 'text-muted-foreground'} />
+            {label}
           </button>
         )
       })}

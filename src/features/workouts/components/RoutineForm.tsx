@@ -31,7 +31,7 @@ interface Props {
 }
 
 const chip = (active: boolean) =>
-  cn('h-10 rounded-full px-4 text-sm font-medium transition-colors', active ? 'bg-foreground text-background' : 'bg-card text-foreground/80')
+  cn('h-10 rounded-full px-4 text-sm font-medium transition-colors', active ? 'picked' : 'bg-card text-foreground/80')
 
 export default function RoutineForm({ initial, onSave, onDelete }: Props) {
   const [r, setR] = useState<RoutineDraft>(initial)
@@ -73,7 +73,7 @@ export default function RoutineForm({ initial, onSave, onDelete }: Props) {
         <Label htmlFor="rt-notes">Description</Label>
         <Input id="rt-notes" value={r.notes ?? ''} onChange={e => patch({ notes: e.target.value })} placeholder="Optional" />
       </div>
-      <RoutinePhotoField category={r.category} image={r.image} onChange={image => patch({ image })} />
+      <RoutinePhotoField image={r.image} onChange={image => patch({ image })} />
       <div className="flex flex-col gap-2">
         <Label>Type</Label>
         <div className="flex flex-wrap gap-2">
@@ -95,7 +95,7 @@ export default function RoutineForm({ initial, onSave, onDelete }: Props) {
               type="button"
               onClick={() => toggleDay(d)}
               aria-pressed={r.scheduleDays.includes(d)}
-              className={cn('h-11 rounded-2xl text-sm font-semibold', r.scheduleDays.includes(d) ? 'bg-primary text-primary-foreground' : 'bg-card text-foreground/80')}
+              className={cn('h-11 rounded-2xl text-sm font-semibold', r.scheduleDays.includes(d) ? 'picked' : 'bg-card text-foreground/80')}
             >
               {WEEKDAY_SHORT[d][0]}
             </button>

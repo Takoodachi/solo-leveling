@@ -7,7 +7,7 @@ import { requestSync } from '@/lib/sync'
 /**
  * Pausing training (Workouts → Plan; November 2026, at the owner's request): the weekly plan steps
  * aside for a while and comes back by itself. A pause is a check-in on each of its days
- * (`pause-YYYY-MM-DD`), so every one of them is like a skipped day: no dot, card or workout and
+ * (`pause-YYYY-MM-DD`), so every one of them is like a skipped day: no peak, card or workout and
  * stretching reminders, and a day off for the quest, the training-day carbs, the targets check-in
  * and the recap. One row a day rather than a setting: rows sync one by one, past pauses stay known
  * to the recap and the check-in, and the server needs nothing new.

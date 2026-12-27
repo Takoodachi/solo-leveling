@@ -20,9 +20,9 @@ function friendlyAuthError(message: string): string {
     return 'There’s no account for that email. Accounts are created by the app owner in Supabase.'
   }
   if (m.includes('rate limit') || m.includes('security purposes')) {
-    return 'Too many sign-in emails requested. Supabase’s free email service only sends a few per hour — wait a bit, or sign in with your password.'
+    return 'Too many sign-in emails requested. Supabase’s free email service only sends a few per hour. Wait a bit, or sign in with your password.'
   }
-  if (m.includes('failed to fetch') || m.includes('network')) return 'Can’t reach the server — check your connection.'
+  if (m.includes('failed to fetch') || m.includes('network')) return 'Can’t reach the server. Check your connection.'
   return message
 }
 
