@@ -1,14 +1,13 @@
 import type { ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { format, parseISO } from 'date-fns'
-import { CheckCircle2, Moon, CirclePause, type LucideIcon } from 'lucide-react'
+import { CheckCircle2, Moon, Clock, CirclePause, type LucideIcon } from 'lucide-react'
+import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import type { Routine } from '@/types'
 import { tickCheckin, toggleCheckin, useCheckin } from '@/features/checkins/useCheckins'
-import { CATEGORY_META } from '@/features/workouts/categories'
-import { plural } from '@/lib/format'
+import { CATEGORY_META, LEVEL_META } from '@/features/workouts/categories'
 import RoutineArt from '@/features/workouts/components/RoutineArt'
-import RoutineRange from '@/features/workouts/components/RoutineRange'
 import { useActiveWorkout } from '@/features/workouts/hooks/useActiveWorkout'
 import { useRoutineMinutes } from '@/features/workouts/hooks/useExercises'
 import type { WorkoutSummary } from '@/features/workouts/hooks/useWorkoutHistory'
@@ -55,10 +54,12 @@ export default function TodayWorkoutCard({ date, isToday, isFuture, plan, stretc
   if (completed.length > 0 && !stillPlanned) {
     if (stretchDue && last && stretchRoutine) {
       return (
-        <div className="flex flex-col">
-          <Completed rows={[last]} />
-          <PlanCard routine={stretchRoutine} label="Stretch next" canStart={!hasDraft} />
-        </div>
+        <PlanCard routine={stretchRoutine} label="Stretch next" canStart={!hasDraft}>
+          <Link to={`/workouts/summary/${last.uuid}`} className="flex min-w-0 items-center gap-1.5 text-sm text-foreground/80">
+            <CheckCircle2 size={15} className="shrink-0 text-primary" />
+            <span className="truncate">{last.name ?? 'Workout'} done · view summary</span>
+          </Link>
+        </PlanCard>
       )
     }
     return <Completed rows={completed} nudge={stretchDue ? last?.uuid : undefined} />
@@ -87,7 +88,7 @@ export default function TodayWorkoutCard({ date, isToday, isFuture, plan, stretc
   const canStart = isToday && !hasDraft
   return (
     <div className="flex flex-col gap-2">
-      {/* Skipped: the plan steps aside for the day (no peak on the week strip, no reminder) until undone */}
+      {/* Skipped: the plan steps aside for the day (no dot on the week strip, no reminder) until undone */}
       {skipped ? (
         <RestCard title={`${routine.name} skipped`} note={isToday ? 'Rest up, or train anyway.' : 'A rest day instead.'}>
           <Button size="sm" variant="secondary" onClick={() => void toggleCheckin('skip', date)}>Undo</Button>
@@ -95,6 +96,7 @@ export default function TodayWorkoutCard({ date, isToday, isFuture, plan, stretc
       ) : (
         <PlanCard
           routine={routine}
+          label={isToday ? 'Today' : 'Planned'}
           canStart={canStart}
           onSkip={canStart || isFuture ? () => void tickCheckin('skip', date) : undefined}
         />
@@ -111,37 +113,42 @@ function StretchRow({ routine, canStart }: { routine: Routine; canStart: boolean
   const minutesFor = useRoutineMinutes()
   const { Icon } = CATEGORY_META[routine.category]
   return (
-    <div className="flex min-h-14 items-center gap-3">
-      <Icon size={22} className="shrink-0 text-primary" />
-      <Link to={`/workouts/routine/${routine.uuid}`} className="min-w-0 flex-1 py-1.5">
+    <div className="flex items-center gap-3 rounded-3xl bg-card p-4">
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary/15 text-primary"><Icon size={20} /></span>
+      <Link to={`/workouts/routine/${routine.uuid}`} className="min-w-0 flex-1">
         <span className="block truncate font-semibold">{routine.name}</span>
-        <span className="block text-sm text-muted-foreground">Stretch, {minutesFor(routine)} min</span>
+        <span className="block text-sm text-muted-foreground">Stretch · {minutesFor(routine)} min</span>
       </Link>
       {canStart && <Button size="sm" variant="secondary" onClick={() => void startFromRoutine(routine)}>Start</Button>}
     </div>
   )
 }
 
-/** A routine to do, over the ground it covers: the day's plan, or the stretch that follows it (`label` says so). */
-function PlanCard({ routine, label, canStart, onSkip }: { routine: Routine; label?: string; canStart: boolean; onSkip?: () => void }) {
+/** A routine to do: the day's plan, or the stretch that follows it (`children` goes under it). */
+function PlanCard({ routine, label, canStart, onSkip, children }: { routine: Routine; label: string; canStart: boolean; onSkip?: () => void; children?: ReactNode }) {
   const { startFromRoutine } = useActiveWorkout()
   const minutesFor = useRoutineMinutes()
   const tone = usePhotoTone(routine.image, 'left')
+  const cat = CATEGORY_META[routine.category]
+  const lvl = LEVEL_META[routine.level]
   return (
-    <div className="relative overflow-hidden rounded-3xl bg-card text-foreground" style={toneStyle(tone)}>
-      <RoutineArt image={routine.image} />
-      <div className="relative flex items-start justify-between gap-3 px-5 pb-1 pt-4">
-        <div className="min-w-0 flex-1">
-          {label && <p className="text-sm font-semibold text-primary">{label}</p>}
-          <Link to={`/workouts/routine/${routine.uuid}`} className="line-clamp-2 font-heading text-2xl font-bold tracking-tight">{routine.name}</Link>
-          <p className="flex items-center gap-1 text-sm text-foreground/75">
-            {plural(routine.exercises.length, 'exercise')}, {minutesFor(routine)} min
-            {onSkip && <button type="button" onClick={onSkip} className="press -my-2 h-11 px-2 font-semibold text-primary">Skip</button>}
-          </p>
+    <div className="relative overflow-hidden rounded-3xl bg-card p-5 text-foreground" style={toneStyle(tone)}>
+      <RoutineArt category={routine.category} image={routine.image} />
+      <div className="relative flex flex-col gap-3">
+        <div className="flex items-start justify-between gap-3">
+          <Badge variant="tag" className="w-fit gap-1.5"><cat.Icon size={13} />{label}</Badge>
+          {onSkip && <Button size="sm" variant="ghost" className="-my-2 -mr-2" onClick={onSkip}>Skip</Button>}
         </div>
-        {canStart && <Button size="lg" className="mt-1.5 h-12 shrink-0 px-7" onClick={() => void startFromRoutine(routine)}>Start</Button>}
+        <Link to={`/workouts/routine/${routine.uuid}`} className="mt-4 text-lg font-semibold leading-tight">{routine.name}</Link>
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-4 text-sm text-foreground/85">
+            <span className="flex items-center gap-1.5"><lvl.Icon size={16} className="text-foreground/70" />{lvl.label}</span>
+            <span className="flex items-center gap-1.5"><Clock size={15} className="text-foreground/70" />{minutesFor(routine)} min</span>
+          </div>
+          {canStart && <Button size="sm" onClick={() => void startFromRoutine(routine)}>Start</Button>}
+        </div>
+        {children}
       </div>
-      <RoutineRange exercises={routine.exercises} className="relative" />
     </div>
   )
 }
@@ -149,19 +156,19 @@ function PlanCard({ routine, label, canStart, onSkip }: { routine: Routine; labe
 /** The day's finished workouts, each opening its summary; the one named by `nudge` asks "stretch?". */
 function Completed({ rows, nudge }: { rows: CompletedWorkout[]; nudge?: string }) {
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col gap-2">
       {rows.map(w => (
-        <div key={w.uuid} className="press relative flex min-h-14 items-center gap-3">
+        <div key={w.uuid} className="press relative flex items-center gap-3 rounded-3xl bg-card p-4">
           <CheckCircle2 size={24} className="shrink-0 text-primary" />
           <div className="min-w-0 flex-1">
-            {/* The whole line opens the summary (the link's ::after covers it); "stretch?" sits above that */}
-            <Link to={`/workouts/summary/${w.uuid}`} className="block truncate font-semibold after:absolute after:inset-0">
+            {/* The whole card opens the summary (the link's ::after covers it); "stretch?" sits above that */}
+            <Link to={`/workouts/summary/${w.uuid}`} className="block truncate font-semibold after:absolute after:inset-0 after:rounded-3xl">
               {w.name ?? 'Workout'}
             </Link>
             <p className="text-sm text-muted-foreground">
-              Done, see the summary
+              Completed · view summary
               {w.uuid === nudge && (
-                <> or <Link to={STRETCH_TEMPLATES} className="relative z-10 py-3 font-semibold text-primary">stretch?</Link></>
+                <> · <Link to={STRETCH_TEMPLATES} className="relative z-10 py-3 font-semibold text-primary">stretch?</Link></>
               )}
             </p>
           </div>
@@ -174,11 +181,11 @@ function Completed({ rows, nudge }: { rows: CompletedWorkout[]; nudge?: string }
 /** A day without a workout to start: nothing planned, a rest day, a skipped one or training paused (`children` beside the text, `footer` under it). */
 function RestCard({ Icon = Moon, title, note, children, footer }: { Icon?: LucideIcon; title: string; note: string; children?: ReactNode; footer?: ReactNode }) {
   return (
-    <div className="rounded-3xl bg-card px-5 py-4">
+    <div className="rounded-3xl bg-card p-5">
       <div className="flex items-center gap-4">
-        <Icon size={24} className="shrink-0 text-muted-foreground" />
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-secondary"><Icon size={22} className="text-muted-foreground" /></span>
         <div className="min-w-0 flex-1">
-          <p className="text-balance text-lg font-bold">{title}</p>
+          <p className="truncate font-semibold">{title}</p>
           <p className="text-sm text-muted-foreground">{note}</p>
         </div>
         {children}

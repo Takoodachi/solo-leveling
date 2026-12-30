@@ -15,8 +15,6 @@ interface Props {
   inputClassName?: string
   onBlur?: () => void
   size?: Size
-  /** What the number is, for a screen reader, where nothing beside it is its label. */
-  label?: string
 }
 
 const SIZE_CLASSES: Record<Size, {
@@ -40,7 +38,6 @@ export default function NumberStepper({
   inputClassName,
   onBlur,
   size = 'sm',
-  label,
 }: Props) {
   const sz = SIZE_CLASSES[size]
 
@@ -59,7 +56,7 @@ export default function NumberStepper({
         onClick={() => adjust(-step)}
         className={cn(
           sz.button,
-          'press flex flex-shrink-0 items-center justify-center rounded-full bg-secondary hover:bg-accent',
+          'flex-shrink-0 rounded-xl bg-secondary flex items-center justify-center hover:bg-accent active:scale-95 transition',
         )}
         aria-label="Decrease"
       >
@@ -69,12 +66,11 @@ export default function NumberStepper({
         type="number"
         inputMode={inputMode}
         placeholder={placeholder}
-        aria-label={label}
         value={value}
         onChange={e => onChange(e.target.value)}
         onBlur={onBlur}
         className={cn(
-          'min-w-0 flex-1 rounded-2xl border border-transparent bg-secondary text-center font-semibold tabular-nums',
+          'flex-1 min-w-0 text-center bg-secondary border border-transparent rounded-xl',
           sz.input,
           'focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-0',
           '[appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none',
@@ -86,7 +82,7 @@ export default function NumberStepper({
         onClick={() => adjust(step)}
         className={cn(
           sz.button,
-          'press flex flex-shrink-0 items-center justify-center rounded-full bg-secondary hover:bg-accent',
+          'flex-shrink-0 rounded-xl bg-secondary flex items-center justify-center hover:bg-accent active:scale-95 transition',
         )}
         aria-label="Increase"
       >

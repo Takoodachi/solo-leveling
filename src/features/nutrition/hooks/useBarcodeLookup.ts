@@ -32,7 +32,7 @@ export function useBarcodeLookup() {
       return found
     } catch {
       // Offline, only a product looked up in the last day is still in the service worker's cache
-      if (navigator.onLine) toast.error('Couldn’t look up the barcode. Check your connection.')
+      if (navigator.onLine) toast.error('Couldn’t look up the barcode — check your connection')
       else toast.error('You’re offline', { description: 'This product isn’t saved on this device yet. Scan it again when you’re back online, or create it as a custom food.' })
       return null
     }

@@ -35,7 +35,7 @@ export default function MusicControls({ floating = false, bare = false }: { floa
       )}
     >
       {!bare && (
-        <button type="button" onClick={() => void openMusicApp(app)} className="min-w-0 flex-1 truncate py-2 text-left text-sm text-muted-foreground">
+        <button type="button" onClick={() => void openMusicApp(app)} className="min-w-0 flex-1 truncate py-2 text-left text-xs text-muted-foreground">
           {app.name}
         </button>
       )}

@@ -28,7 +28,7 @@ export default function DockButton({ slot, onClick, disabled, check, children }:
         pressedAt = Date.now()
         onClick()
       }}
-      className="press flex h-14 min-w-0 flex-1 items-center justify-center gap-2 rounded-full bg-foreground px-4 text-lg font-bold text-background disabled:opacity-40"
+      className="press flex h-14 min-w-0 flex-1 items-center justify-center gap-2 rounded-full bg-primary px-4 text-lg font-bold text-primary-foreground shadow-lg shadow-primary/30 disabled:opacity-40"
     >
       {check && <Check size={22} strokeWidth={3} className="shrink-0" aria-hidden="true" />}
       <span className="truncate tabular-nums">{children}</span>

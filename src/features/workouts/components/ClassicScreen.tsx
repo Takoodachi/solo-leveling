@@ -1,5 +1,5 @@
 import { format, parseISO } from 'date-fns'
-import { Pencil, Plus, SlidersHorizontal, X } from 'lucide-react'
+import { Pencil, Plus, SlidersHorizontal, Timer, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { setModeFor } from '@/lib/workoutMath'
 import { cn } from '@/lib/utils'
@@ -16,7 +16,6 @@ import MusicButton from './MusicButton'
 import MusicControls from './MusicControls'
 import RestBanner from './RestBanner'
 import SessionClock from './SessionClock'
-import SetsDone from './SetsDone'
 
 /**
  * The workout screen from before December 2026, kept as a choice at the owner's request: a card per
@@ -52,13 +51,19 @@ export default function ClassicScreen({ draft, doneSets, totalSets, rest, cardFo
               className="w-full truncate bg-transparent font-heading text-lg font-bold outline-none"
               aria-label="Workout name"
             />
-            <p className="flex items-center gap-2.5 whitespace-nowrap text-sm text-muted-foreground">
+            <p className="flex items-center gap-1.5 whitespace-nowrap text-xs text-muted-foreground">
               {editing ? (
-                <span className="flex items-center gap-1.5"><Pencil size={13} className="shrink-0 text-primary" /> Editing {format(parseISO(editing.date), 'EEE d MMM')}</span>
+                <>
+                  <Pencil size={12} className="shrink-0 text-primary" />
+                  <span>Editing · {format(parseISO(editing.date), 'EEE d MMM')}</span>
+                </>
               ) : (
-                <SessionClock startedAt={draft.startedAt} />
+                <>
+                  <Timer size={12} className="shrink-0 text-primary" />
+                  <SessionClock startedAt={draft.startedAt} />
+                </>
               )}
-              {!editing && <span aria-label={`${doneSets} of ${totalSets} sets done`} className="tabular-nums max-[379px]:hidden">{doneSets}/{totalSets}</span>}
+              {!editing && <span aria-label={`${doneSets} of ${totalSets} sets done`} className="max-[379px]:hidden">· {doneSets}/{totalSets}</span>}
               <GymPill />
             </p>
           </div>
@@ -69,7 +74,10 @@ export default function ClassicScreen({ draft, doneSets, totalSets, rest, cardFo
           </Button>
         </div>
         {!editing && layout.music === 'top' && <MusicControls />}
-        <SetsDone blocks={draft.blocks} done={doneSets} total={totalSets} />
+        {/* How far through the workout: sets ticked of all the sets in it */}
+        <div className="h-0.5 bg-foreground/5" role="progressbar" aria-label="Sets done" aria-valuenow={doneSets} aria-valuemin={0} aria-valuemax={totalSets}>
+          <div className="h-full bg-primary transition-[width] duration-300 ease-out" style={{ width: `${totalSets ? (doneSets / totalSets) * 100 : 0}%` }} />
+        </div>
         {/* The rest timer at the top hangs under the header, over the cards, so nothing below it moves */}
         {layout.rest === 'top' && (
           <div className="pointer-events-none absolute inset-x-0 top-full px-3 pt-2">

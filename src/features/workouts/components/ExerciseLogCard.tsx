@@ -35,8 +35,8 @@ export default function ExerciseLogCard(props: LiftCardProps) {
       subtitle={
         <>
           {done === block.sets.length && <Check size={12} strokeWidth={3.5} className="text-primary" aria-label="All sets done" />}
-          {done}/{block.sets.length} sets{(mode !== 'stretch' || block.restSec > 0) && <>, rest {autoPick ? `${formatClock(autoPick.seconds / 60)} auto` : `${block.restSec}s`}</>}
-          {effort.tag && <>, {effort.tag}</>}
+          {done}/{block.sets.length} sets{(mode !== 'stretch' || block.restSec > 0) && <> · rest {autoPick ? `${formatClock(autoPick.seconds / 60)} auto` : `${block.restSec}s`}</>}
+          {effort.tag && <> · {effort.tag}</>}
           {rank && (
             <span className="inline-flex items-center gap-0.5 font-semibold" style={{ color: ink(rank.tier.color) }}>
               <RankBadge tier={rank.tier.key} size={18} /> {rank.label}
@@ -47,7 +47,7 @@ export default function ExerciseLogCard(props: LiftCardProps) {
     >
       {hint && <ProgressHint hint={hint} onUse={useHint} />}
 
-      <div className="grid items-center gap-2 px-1 pb-1 text-xs font-semibold text-muted-foreground" style={{ gridTemplateColumns: SET_GRID[mode] }}>
+      <div className="grid items-center gap-2 px-1 pb-1 text-[0.625rem] font-semibold uppercase tracking-wider text-muted-foreground" style={{ gridTemplateColumns: SET_GRID[mode] }}>
         <span className="text-center">Set</span>
         <span className="truncate">Previous</span>
         {SET_COLUMNS[mode].map(([field, label]) => (
@@ -81,7 +81,7 @@ export default function ExerciseLogCard(props: LiftCardProps) {
               onHold={mode === 'stretch' && live ? () => toggleHold(setIdx) : undefined}
             />
             {pace && setIdx === nextIdx && (
-              <p className="flex items-center gap-1.5 px-2 pb-1 pt-0.5 text-sm font-semibold text-primary">
+              <p className="flex items-center gap-1.5 px-2 pb-1 pt-0.5 text-xs font-semibold text-primary">
                 <Trophy size={13} aria-hidden="true" />{pace}
               </p>
             )}

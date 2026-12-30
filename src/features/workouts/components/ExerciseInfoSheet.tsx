@@ -1,5 +1,6 @@
 import { Search } from 'lucide-react'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet'
+import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import type { Exercise } from '@/types'
 import ExerciseNote from './ExerciseNote'
@@ -13,17 +14,19 @@ interface Props {
 export default function ExerciseInfoSheet({ exercise, onClose }: Props) {
   return (
     <Sheet open={!!exercise} onOpenChange={o => !o && onClose()}>
-      <SheetContent side="bottom" className="max-h-[85dvh] overflow-y-auto">
+      <SheetContent side="bottom" className="max-h-[85dvh] overflow-y-auto px-5">
         {exercise && (
           <>
-            <SheetHeader className="mb-4 text-left">
-              <SheetTitle className="pr-8">{exercise.name}</SheetTitle>
-              {/* "Chest", or what it works: "Chest, helped by triceps and front delts" */}
-              <SheetDescription>
-                <span className="font-semibold text-foreground">{exercise.muscles?.join(', ') || exercise.category}</span>
-                {!!exercise.musclesSecondary?.length && `, helped by ${exercise.musclesSecondary.join(', ').toLowerCase()}`}
-              </SheetDescription>
+            <SheetHeader className="mb-3 text-left">
+              <SheetTitle className="pr-8 text-xl">{exercise.name}</SheetTitle>
+              <SheetDescription>{exercise.category}</SheetDescription>
             </SheetHeader>
+            {(exercise.muscles?.length || exercise.musclesSecondary?.length) ? (
+              <div className="mb-4 flex flex-wrap gap-1.5">
+                {exercise.muscles?.map(m => <Badge key={m} variant="tag">{m}</Badge>)}
+                {exercise.musclesSecondary?.map(m => <Badge key={m} variant="secondary" className="font-medium">{m}</Badge>)}
+              </div>
+            ) : null}
             <p className="text-sm leading-relaxed text-foreground/85">
               {exercise.instructions ?? 'No instructions for this exercise yet.'}
             </p>
@@ -33,7 +36,7 @@ export default function ExerciseInfoSheet({ exercise, onClose }: Props) {
                 <Search size={16} /> How to do it on Google
               </a>
             </Button>
-            <h4 className="mb-1.5 mt-7 font-semibold">Your note</h4>
+            <h4 className="mb-1.5 mt-5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Your note</h4>
             <ExerciseNote key={exercise.uuid} exerciseId={exercise.uuid} cardio={exercise.type === 'cardio'} />
             <ExerciseHistory exercise={exercise} />
           </>

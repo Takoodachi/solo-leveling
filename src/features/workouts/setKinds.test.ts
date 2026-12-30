@@ -99,8 +99,8 @@ describe('drop sets, rest-pause and partials', () => {
 
   it('shows on the lock screen and the watch as what it is, sets counted without the rows', () => {
     const draft: WorkoutDraft = { startedAt: 1, name: 'Push', notes: '', blocks: [{ exercise: bench, restSec: 90, sets: [row({ done: true }), row({ done: true }), row({ kind: 'drop', weight: '80', reps: '8' }), row()] }] }
-    expect(noticeFor(draft, null, 2).text).toBe('Drop set, 80 kg × 8')
+    expect(noticeFor(draft, null, 2).text).toBe('Drop set · 80 kg × 8')
     draft.blocks[0].sets[2].done = true
-    expect(noticeFor(draft, null, 2).text).toBe('Set 3 of 3, 100 kg × 6')
+    expect(noticeFor(draft, null, 2).text).toBe('Set 3 of 3 · 100 kg × 6')
   })
 })

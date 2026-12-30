@@ -30,12 +30,12 @@ export default function SpotSetBox({ lift, block, blockIdx, setIdx }: Props) {
   const lastText = last && setText(last, mode, unit)
   const pace = lift.paceFor(setIdx)
   const hold = holding?.setId === set.uuid ? holding : null
-  const title = `${set.kind ? kindLabel(set.kind) : `Set ${numbers[setIdx]} of ${Math.max(...numbers.map(n => n ?? 0))}`}${set.failure ? ', to failure' : ''}`
+  const title = `${set.kind ? kindLabel(set.kind) : `Set ${numbers[setIdx]} of ${Math.max(...numbers.map(n => n ?? 0))}`}${set.failure ? ' · to failure' : ''}`
   const steps = { weight: stepFor(block.exercise.name, Number(set.weight) || 0, unit === 'lb'), reps: 1, duration: mode === 'stretch' ? 5 : 0.5, distanceKm: 1 }
 
   return (
-    <div data-spot className="picked my-2 rounded-2xl p-3">
-      <div className="mb-2 flex items-center justify-between gap-3 text-sm">
+    <div data-spot className="my-2 rounded-2xl bg-primary/10 p-3 ring-2 ring-primary">
+      <div className="mb-2 flex items-center justify-between gap-3 text-[0.8125rem]">
         <button
           type="button"
           onClick={() => openMenu?.(setIdx)}
@@ -82,7 +82,7 @@ export default function SpotSetBox({ lift, block, blockIdx, setIdx }: Props) {
 
       {hint && !set.done && !set.kind && <CompactHint hint={hint} onUse={lift.useHint} />}
       {pace && (
-        <p className="mt-2 flex items-center gap-2 text-sm font-semibold text-primary">
+        <p className="mt-2 flex items-center gap-2 text-[0.8125rem] font-semibold text-primary">
           <Trophy size={14} className="shrink-0" aria-hidden="true" />{pace}
         </p>
       )}

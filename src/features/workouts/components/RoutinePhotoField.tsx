@@ -4,18 +4,21 @@ import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
 import { shrinkPhoto } from '@/lib/image'
+import type { RoutineCategory } from '@/types'
+import RoutineArt from './RoutineArt'
 
 // Sharp across a phone-wide card and the routine page's hero, and about 100 KB, since it syncs
 const PHOTO_SIDE = 960
 const PHOTO_QUALITY = 0.72
 
 interface Props {
+  category: RoutineCategory
   image: string | undefined
   onChange: (image: string | undefined) => void
 }
 
-/** The routine editor's photo: Add, or a look at it with Change and Remove. */
-export default function RoutinePhotoField({ image, onChange }: Props) {
+/** The routine editor's photo: a preview as the cards will show it, Add / Change and Remove. */
+export default function RoutinePhotoField({ category, image, onChange }: Props) {
   const input = useRef<HTMLInputElement>(null)
 
   async function pick(file: File | undefined) {
@@ -31,7 +34,9 @@ export default function RoutinePhotoField({ image, onChange }: Props) {
     <div className="flex flex-col gap-2">
       <Label>Photo</Label>
       <div className="flex items-center gap-3">
-        {image && <img src={image} alt="" className="h-16 w-24 shrink-0 rounded-2xl object-cover" />}
+        <div className="relative h-16 w-28 shrink-0 overflow-hidden rounded-2xl bg-card">
+          <RoutineArt category={category} image={image} />
+        </div>
         <Button type="button" variant="secondary" className="gap-2" onClick={() => input.current?.click()}>
           <ImagePlus size={16} /> {image ? 'Change' : 'Add photo'}
         </Button>
@@ -47,7 +52,7 @@ export default function RoutinePhotoField({ image, onChange }: Props) {
           }}
         />
       </div>
-      <p className="text-sm text-muted-foreground">Shown behind the routine on Home, Workouts and its own page.</p>
+      <p className="text-xs text-muted-foreground">Shown behind the routine on Home, Workouts and its own page.</p>
     </div>
   )
 }

@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 import type { FoodLogWithFood } from '@/types'
 import { amountDraft, servingsOf } from '../foodAmount'
 import { MEAL_OPTIONS, updateFoodLog } from '../logFoods'
-import FoodAmountFields, { FoodName } from './FoodAmountFields'
+import FoodAmountFields from './FoodAmountFields'
 
 interface Props {
   /** The logged food being corrected, or null when closed. */
@@ -28,8 +28,11 @@ function AmountForm({ entry, onClose }: { entry: FoodLogWithFood; onClose: () =>
   return (
     // min-w-0: the dialog is a grid, and a grid item is otherwise as wide as its widest field wants
     <div className="flex min-w-0 flex-col gap-4">
-      <FoodName food={entry.food} />
-      <Segmented size="sm" value={meal} options={MEAL_OPTIONS} onChange={setMeal} />
+      <div className="rounded-md bg-muted p-3">
+        <p className="text-sm font-medium">{entry.food.name}</p>
+        <p className="mt-0.5 text-xs text-muted-foreground">per {entry.food.servingSize}{entry.food.servingUnit}</p>
+      </div>
+      <Segmented size="sm" value={meal} options={MEAL_OPTIONS} onChange={setMeal} className="bg-secondary" />
       <FoodAmountFields
         food={entry.food}
         draft={draft}
@@ -39,7 +42,7 @@ function AmountForm({ entry, onClose }: { entry: FoodLogWithFood; onClose: () =>
         }}
       />
       <div className="flex gap-2">
-        <Button variant="secondary" className="flex-1" onClick={onClose}>Cancel</Button>
+        <Button variant="outline" className="flex-1" onClick={onClose}>Cancel</Button>
         <Button className="flex-1" disabled={!changed && meal === entry.mealType} onClick={() => void save()}>Save</Button>
       </div>
     </div>

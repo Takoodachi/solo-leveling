@@ -1,25 +1,24 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Bell, ChevronRight, Share2 } from 'lucide-react'
+import { Bell, ChevronRight, Repeat, CalendarDays, Pencil, Moon, Share2 } from 'lucide-react'
 import FullScreen from '@/components/FullScreen'
 import PageHeader from '@/components/PageHeader'
 import NumberStepper from '@/components/NumberStepper'
-import SectionHeader from '@/components/SectionHeader'
-import Vista from '@/components/Vista'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
 import { useRoutines } from '@/features/workouts/hooks/useRoutines'
 import { useRoutineMinutes } from '@/features/workouts/hooks/useExercises'
 import { useSettings, updateSettings, DEFAULT_REST_SECONDS } from '@/features/settings/hooks/useSettings'
 import { extraOn } from '@/features/settings/extras'
 import { CATEGORY_META, WEEKDAY_SHORT, WEEK_ORDER } from '@/features/workouts/categories'
+import RoutineArt from '@/features/workouts/components/RoutineArt'
 import DayRoutineSheet from '@/features/workouts/components/DayRoutineSheet'
 import PauseTraining from '@/features/workouts/components/PauseTraining'
 import SavedPlans from '@/features/workouts/components/SavedPlans'
 import { dayPlan, type PlanKind } from '@/features/workouts/dayPlan'
-import { sceneOfWeek, WEEK_SCENE } from '@/features/workouts/routineRange'
 import { usePausedUntil } from '@/features/workouts/pause'
 import { useNow } from '@/hooks/useNow'
 import { toDateStr } from '@/lib/date'
-import { plural } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { reminderPrefs } from '@/features/reminders/reminders'
 import { useShareRoutineLink } from '@/features/leaderboard/useShareRoutineLink'
@@ -32,14 +31,14 @@ export default function PlanPage() {
   const minutesFor = useRoutineMinutes()
   const { settings } = useSettings()
   const [editing, setEditing] = useState<{ day: number | null; kind: PlanKind }>({ day: null, kind: 'workout' })
+  const [editingGoal, setEditingGoal] = useState(false)
   const shareLink = useShareRoutineLink()
   const today = toDateStr(useNow())
   const pausedTill = usePausedUntil(today)
 
   const week = WEEK_ORDER.map(day => ({ day, ...dayPlan(routines, day) }))
   const sessions = week.flatMap(({ workout, stretch }) => [workout, stretch].filter(r => !!r))
-  const dayMinutes = week.map(({ workout, stretch }) => [workout, stretch].reduce((sum, r) => sum + (r ? minutesFor(r) : 0), 0))
-  const weeklyMinutes = dayMinutes.reduce((a, b) => a + b, 0)
+  const weeklyMinutes = sessions.reduce((sum, r) => sum + minutesFor(r), 0)
   // A stretch alone doesn't make a training day (dayPlan.ts)
   const trainingDays = week.filter(d => d.workout).map(d => d.day)
   const goal = settings?.weeklyWorkoutGoal ?? Math.max(trainingDays.length, 3)
@@ -49,68 +48,95 @@ export default function PlanPage() {
 
   return (
     <FullScreen className="flex flex-col gap-6">
-      <Vista
-        height={WEEK_SCENE}
-        ranges={[sceneOfWeek(dayMinutes)]}
-        over={week.map(({ day }, i) => (
-          <span key={day} aria-hidden="true" className="absolute bottom-1 -translate-x-1/2 text-sm font-semibold" style={{ left: `${((i + 0.5) / 7) * 100}%` }}>{WEEKDAY_SHORT[day]}</span>
-        ))}
-      >
-        <PageHeader
-          back="/workouts"
-          title={inUse?.name ?? 'Your plan'}
-          sub={sessions.length > 0 ? `${plural(sessions.length, 'session')}, about ${weeklyMinutes} min a week` : 'Nothing planned yet'}
-          action={<button type="button" className="press on-sky" aria-label="Share plan" onClick={() => void shareLink({ title: 'My weekly plan' })}><Share2 size={19} /></button>}
-        />
-      </Vista>
+      <PageHeader
+        back="/workouts"
+        title="Your plan"
+        action={
+          <Button variant="ghost" size="icon" className="shrink-0 rounded-full text-muted-foreground" aria-label="Share plan" onClick={() => void shareLink({ title: 'My weekly plan' })}>
+            <Share2 size={20} />
+          </Button>
+        }
+      />
 
-      <section id="schedule" className="flex flex-col gap-3">
-        <SectionHeader>Schedule</SectionHeader>
-        {!week.some(d => d.stretch) && <p className="-mt-2 text-sm text-muted-foreground">Tap a day to give it a workout, a stretch or both.</p>}
-        <div className="overflow-hidden rounded-3xl bg-card">
-          {week.map(({ day, workout, stretch }) => (
-            <div key={day} className="border-b border-foreground/[0.07] last:border-0">
-              {(workout || !stretch) && <ScheduleLine day={day} routine={workout} minutes={workout && minutesFor(workout)} onClick={() => setEditing({ day, kind: 'workout' })} />}
-              {stretch && <ScheduleLine day={day} routine={stretch} minutes={minutesFor(stretch)} second={!!workout} onClick={() => setEditing({ day, kind: 'stretch' })} />}
-            </div>
-          ))}
+      <div className="relative min-h-[140px] overflow-hidden rounded-3xl bg-card p-5">
+        <RoutineArt category="core" />
+        <div className="relative flex flex-col gap-3">
+          <Badge variant="tag" className="w-fit gap-1.5"><CalendarDays size={13} /> Weekly</Badge>
+          <h2 className="mt-4 text-lg font-semibold">{inUse?.name ?? 'My personal plan'}</h2>
+          <p className="text-sm text-foreground/85">{sessions.length} sessions · ~{weeklyMinutes} min per week</p>
         </div>
-        <div id="pause">
-          {pausedTill !== undefined && <PauseTraining today={today} until={pausedTill} />}
-        </div>
+      </div>
+
+      <section id="pause" className="-mt-3">
+        {pausedTill !== undefined && <PauseTraining today={today} until={pausedTill} />}
       </section>
 
       {settings && <SavedPlans plans={plans} routines={routines} />}
 
+      <section id="schedule" className="flex flex-col gap-3">
+        <h2 className="text-lg font-semibold">
+          Schedule{inUse && <span className="font-normal text-muted-foreground"> · {inUse.name}</span>}
+        </h2>
+        {!week.some(d => d.stretch) && <p className="-mt-2 text-sm text-muted-foreground">Tap a day to give it a workout, a stretch or both.</p>}
+        <div className="overflow-hidden rounded-3xl bg-card">
+          {week.map(({ day, workout, stretch }) => (
+            <div key={day} className="border-b border-foreground/5 last:border-0">
+              {(workout || !stretch) && <ScheduleLine day={day} routine={workout} onClick={() => setEditing({ day, kind: 'workout' })} />}
+              {stretch && <ScheduleLine day={day} routine={stretch} second={!!workout} onClick={() => setEditing({ day, kind: 'stretch' })} />}
+            </div>
+          ))}
+        </div>
+      </section>
+
       <section id="frequency" className="flex flex-col gap-3">
-        <SectionHeader>Weekly goal</SectionHeader>
-        <NumberStepper value={String(goal)} min={1} max={14} inputMode="numeric" label="Workouts a week"
-          onChange={v => void updateSettings({ weeklyWorkoutGoal: Math.max(1, Math.min(14, Math.round(Number(v) || 1))) })} />
-        <p className="text-sm text-muted-foreground">
-          Workouts a week. {trainingDays.length === 0 ? 'No days are planned yet.' : trainingDays.length === 7 ? 'Your plan has one every day.' : `Your plan has ${trainingDays.length}: ${trainingDays.map(d => WEEKDAY_SHORT[d]).join(', ')}.`}
-        </p>
+        <h2 className="text-lg font-semibold">Frequency of training</h2>
+        <div className="rounded-3xl bg-card p-4">
+          <div className="flex items-start justify-between px-1">
+            <div>
+              <p className="font-semibold">{goal} times</p>
+              <p className="text-sm text-muted-foreground">per week (goal)</p>
+            </div>
+            <button type="button" onClick={() => setEditingGoal(v => !v)} className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-accent" aria-label="Edit weekly goal">
+              <Pencil size={18} />
+            </button>
+          </div>
+          {editingGoal && (
+            <NumberStepper className="mt-3" value={String(goal)} min={1} max={14} inputMode="numeric"
+              onChange={v => void updateSettings({ weeklyWorkoutGoal: Math.max(1, Math.min(14, Math.round(Number(v) || 1))) })} />
+          )}
+          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 rounded-2xl bg-secondary px-4 py-3 text-sm font-medium">
+            <span className="flex items-center gap-2"><Repeat size={17} className="text-muted-foreground" />{trainingDays.length === 7 ? 'Daily' : `${trainingDays.length}× scheduled`}</span>
+            <span className="flex items-center gap-2"><CalendarDays size={17} className="text-muted-foreground" />
+              {trainingDays.length === 0 ? 'No days yet' : trainingDays.length === 7 ? 'Every day' : trainingDays.map(d => WEEKDAY_SHORT[d]).join(', ')}
+            </span>
+          </div>
+        </div>
       </section>
 
       <section id="rest-timer" className="flex flex-col gap-3">
-        <SectionHeader>Rest between sets</SectionHeader>
-        <NumberStepper value={String(settings?.defaultRestSeconds ?? DEFAULT_REST_SECONDS)} step={15} min={0} max={600} inputMode="numeric" label="Rest between sets, in seconds"
-          onChange={v => void updateSettings({ defaultRestSeconds: Math.max(0, Math.round(Number(v) || 0)) })} />
-        <p className="text-sm text-muted-foreground">
-          Seconds, where a routine doesn’t say.
+        <h2 className="text-lg font-semibold">Rest timer</h2>
+        <div className="rounded-3xl bg-card p-4">
+          <p className="mb-2 px-1 text-sm text-muted-foreground">Default rest between sets (seconds)</p>
+          <NumberStepper value={String(settings?.defaultRestSeconds ?? DEFAULT_REST_SECONDS)} step={15} min={0} max={600} inputMode="numeric"
+            onChange={v => void updateSettings({ defaultRestSeconds: Math.max(0, Math.round(Number(v) || 0)) })} />
           {extraOn('autoRest', settings?.extras) && (
-            <> Auto rest is on, so lifts rest by the movement and how hard the set was; this is for when it’s off (<Link to="/settings#extras--autoRest" className="underline underline-offset-2">Extras</Link>).</>
+            <p className="mt-2 px-1 text-xs text-muted-foreground">
+              Auto rest is on, so lifts rest by the movement and how hard the set was; this is for when it’s off (
+              <Link to="/settings#extras--autoRest" className="underline underline-offset-2">Extras</Link>).
+            </p>
           )}
-        </p>
+        </div>
       </section>
 
-      <section id="reminders">
-        <Link to="/settings#reminders" className="press-row -mx-2 flex min-h-14 items-center gap-3 rounded-xl px-2">
-          <Bell size={22} className="shrink-0 text-primary" />
+      <section id="reminders" className="flex flex-col gap-3">
+        <h2 className="text-lg font-semibold">Reminders</h2>
+        <Link to="/settings#reminders" className="flex items-center gap-3 rounded-3xl bg-card p-4 hover:bg-accent/50">
+          <Bell size={18} className="text-primary" />
           <span className="min-w-0 flex-1">
             <span className="block font-semibold">Workout reminder</span>
-            <span className="block text-sm text-muted-foreground">{!workoutReminder.on ? 'Off' : pausedTill ? 'Paused with your training' : `On at ${workoutReminder.time}`}, set it in Settings</span>
+            <span className="block text-sm text-muted-foreground">{!workoutReminder.on ? 'Off' : pausedTill ? 'Paused with your training' : `On at ${workoutReminder.time}`} · set it in Settings</span>
           </span>
-          <ChevronRight size={18} className="shrink-0 text-muted-foreground" />
+          <ChevronRight size={18} className="text-muted-foreground" />
         </Link>
       </section>
 
@@ -127,19 +153,19 @@ export default function PlanPage() {
 }
 
 /** One routine of a day on the schedule, or rest; the stretch under a workout (`second`) sits close to it, the day named once. */
-function ScheduleLine({ day, routine, minutes, second, onClick }: { day: number; routine?: Routine; minutes?: number; second?: boolean; onClick: () => void }) {
-  const Icon = routine && CATEGORY_META[routine.category].Icon
+function ScheduleLine({ day, routine, second, onClick }: { day: number; routine?: Routine; second?: boolean; onClick: () => void }) {
+  const Icon = routine ? CATEGORY_META[routine.category].Icon : Moon
   return (
     <button
       type="button"
       onClick={onClick}
       aria-label={`${DAY_NAMES[day]}: ${routine?.name ?? 'Rest'}`}
-      className={cn('press-row flex min-h-12 w-full items-center gap-3 px-5 py-2 text-left', second && '-mt-2')}
+      className={cn('flex w-full items-center gap-3 px-4 py-3.5 text-left hover:bg-accent/50', second && '-mt-2 pt-2')}
     >
-      <span className="w-9 shrink-0 text-sm font-semibold text-muted-foreground">{!second && WEEKDAY_SHORT[day]}</span>
-      {Icon && <Icon size={18} className="shrink-0 text-primary" />}
-      <span className={cn('min-w-0 flex-1', routine ? 'font-semibold' : 'text-muted-foreground')}>{routine?.name ?? 'Rest'}</span>
-      {minutes && <span className="shrink-0 text-sm tabular-nums text-muted-foreground">{minutes} min</span>}
+      <span className="w-10 text-sm font-semibold text-muted-foreground">{!second && WEEKDAY_SHORT[day]}</span>
+      <Icon size={18} className={routine ? 'text-primary' : 'text-muted-foreground'} />
+      <span className={routine ? 'flex-1 truncate font-medium' : 'flex-1 text-muted-foreground'}>{routine?.name ?? 'Rest'}</span>
+      <ChevronRight size={18} className="text-muted-foreground" />
     </button>
   )
 }

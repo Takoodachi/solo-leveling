@@ -86,7 +86,7 @@ function Stage({ ups, onDone, cut }: { ups: RankUp[]; onDone: () => void; cut?: 
             ))}
           </div>
         )}
-        <p className="flex items-center gap-2 text-sm text-zinc-500">
+        <p className="flex items-center gap-2 text-xs text-zinc-500">
           Tap 3 times to skip
           <span className="flex gap-1" aria-hidden="true">
             {[1, 2, 3].map(n => (

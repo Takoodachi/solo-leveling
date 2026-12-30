@@ -27,28 +27,28 @@ export default function ExerciseMenu({ open, onClose, block, blockIdx, isFirst, 
         onClose()
         act()
       }}
-      className={cn('press-row flex h-14 w-full items-center gap-4 text-left font-medium disabled:opacity-40', look)}
+      className={cn('press flex h-14 w-full items-center gap-3 rounded-2xl bg-secondary px-4 text-left font-medium disabled:opacity-40', look)}
     >
-      <Icon size={20} className={look ? undefined : 'text-primary'} aria-hidden="true" /> {label}
+      <Icon size={18} className={look ? undefined : 'text-primary'} aria-hidden="true" /> {label}
     </button>
   )
 
   return (
     <Sheet open={open} onOpenChange={o => { if (!o) onClose() }}>
-      <SheetContent side="bottom">
+      <SheetContent side="bottom" className="px-5">
         <SheetHeader className="mb-3 pr-8 text-left">
-          <SheetTitle>{block.exercise.name}</SheetTitle>
+          <SheetTitle className="text-xl">{block.exercise.name}</SheetTitle>
           <SheetDescription className="sr-only">What to do with this exercise</SheetDescription>
         </SheetHeader>
-        <div className="rows -mx-5">
+        <div className="flex flex-col gap-2 pb-2">
           {row(Info, 'How to do it, and your history', onShowInfo)}
           {onReplace && row(ArrowLeftRight, 'Replace it with another', onReplace)}
           {onUnit && row(Scale, `Log it in ${to === 'lb' ? 'pounds' : 'kilograms'}`, () => onUnit(to))}
-          <div className="grid grid-cols-2">
+          <div className="grid grid-cols-2 gap-2">
             {row(ArrowUp, 'Move up', () => moveBlock(blockIdx, blockIdx - 1), undefined, isFirst)}
             {row(ArrowDown, 'Move down', () => moveBlock(blockIdx, blockIdx + 1), undefined, isLast)}
           </div>
-          {row(Trash2, 'Remove', () => removeExercise(blockIdx), 'text-destructive')}
+          {row(Trash2, 'Remove', () => removeExercise(blockIdx), 'h-12 justify-center bg-transparent text-sm font-semibold text-destructive')}
         </div>
       </SheetContent>
     </Sheet>

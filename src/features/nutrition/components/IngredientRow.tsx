@@ -15,11 +15,11 @@ export default function IngredientRow({ ingredient, source, onChange, onDelete }
   const macros = macrosForIngredient(ingredient, source)
 
   return (
-    <div className="flex items-center gap-2 py-2">
+    <div className="flex items-center gap-2 py-1.5 px-1 rounded-md">
       <div className="flex-1 min-w-0">
-        <p className="truncate font-medium">{source?.name ?? 'Unknown food'}</p>
-        <p className="truncate text-sm text-muted-foreground">
-          {Math.round(macros.kcal)} kcal, P {macros.protein.toFixed(1)}, C {macros.carbs.toFixed(1)}, F {macros.fat.toFixed(1)}
+        <p className="text-sm truncate">{source?.name ?? 'Unknown food'}</p>
+        <p className="text-[0.6875rem] text-muted-foreground">
+          {Math.round(macros.kcal)} cal · P {macros.protein.toFixed(1)} · C {macros.carbs.toFixed(1)} · F {macros.fat.toFixed(1)}
         </p>
       </div>
       <div className="w-24 shrink-0">
@@ -39,7 +39,7 @@ export default function IngredientRow({ ingredient, source, onChange, onDelete }
         onClick={onDelete}
         aria-label="Remove ingredient"
       >
-        <Trash2 size={16} />
+        <Trash2 size={14} />
       </Button>
     </div>
   )

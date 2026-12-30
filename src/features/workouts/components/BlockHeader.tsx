@@ -40,7 +40,7 @@ export default function BlockHeader({ name, subtitle, blockIdx, isFirst, isLast,
           <span className="line-clamp-2">{name}</span>
           <Info size={14} className="shrink-0 text-muted-foreground" />
         </h3>
-        <p className="mt-0.5 flex flex-wrap items-center gap-x-1 text-sm text-muted-foreground">{subtitle}</p>
+        <p className="mt-0.5 flex flex-wrap items-center gap-x-1 text-xs text-muted-foreground">{subtitle}</p>
       </button>
       <button type="button" className={iconBtn} disabled={isFirst} onClick={() => moveBlock(blockIdx, blockIdx - 1)} aria-label="Move up">
         <ArrowUp size={16} />

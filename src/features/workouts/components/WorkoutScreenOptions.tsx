@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Check } from 'lucide-react'
 import Segmented from '@/components/Segmented'
 import { Switch } from '@/components/ui/switch'
 import { cn } from '@/lib/utils'
@@ -37,11 +38,10 @@ const ClassicPicture = () => (
 
 function Row({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
   return (
-    <div className="flex min-h-14 flex-wrap items-center gap-x-4 gap-y-2 py-1.5">
-      {/* The choices go under it when there's no room beside it (large text on a narrow phone) */}
-      <span className="min-w-[8.5rem] flex-1">
-        <span className="block text-base font-medium leading-tight">{label}</span>
-        {hint && <span className="block text-sm text-muted-foreground">{hint}</span>}
+    <div className="flex min-h-[52px] items-center gap-3 border-b border-foreground/[0.06] py-1.5 last:border-0">
+      <span className="min-w-0 flex-1">
+        <span className="block text-[0.9375rem] font-medium leading-tight">{label}</span>
+        {hint && <span className="mt-0.5 block text-xs text-muted-foreground">{hint}</span>}
       </span>
       {children}
     </div>
@@ -56,28 +56,28 @@ export default function WorkoutScreenOptions() {
   const classic = look.workout === 'classic'
 
   const place = (label: string, value: Edge, onChange: (edge: Edge) => void) => (
-    <Row label={label} hint="On this device"><Segmented size="sm" value={value} options={EDGES} onChange={onChange} className="w-40 shrink-0" /></Row>
+    <Row label={label} hint="On this device"><Segmented size="sm" value={value} options={EDGES} onChange={onChange} className="w-40 shrink-0 bg-secondary" /></Row>
   )
 
   return (
     <div className="flex flex-col">
-      <div className="mb-2 grid grid-cols-2 gap-2" role="group" aria-label="Workout screen">
+      <div className="mb-2 grid grid-cols-2 gap-3" role="group" aria-label="Workout screen">
         {([['New', false, <NewPicture key="n" />], ['Classic', true, <ClassicPicture key="c" />]] as const).map(([label, isClassic, picture]) => (
           <button
             key={label}
             type="button"
             aria-pressed={classic === isClassic}
             onClick={() => void updateLook({ workout: isClassic ? 'classic' : undefined })}
-            className={cn('press flex flex-col items-center gap-2 rounded-2xl p-2 pb-2.5 text-sm font-semibold', classic === isClassic && 'picked')}
+            className={cn('press flex flex-col items-center gap-2 rounded-2xl bg-secondary p-2 pb-2.5 text-sm font-semibold', classic === isClassic && 'ring-2 ring-primary')}
           >
             {picture}
-            {label}
+            <span className="flex items-center gap-1.5">{classic === isClassic && <Check size={14} strokeWidth={3.5} className="text-primary" aria-hidden="true" />}{label}</span>
           </button>
         ))}
       </div>
       {!classic && (
         <Row label="Numbers" hint="Large adds − and + buttons">
-          <Segmented size="sm" value={look.bigNumbers ? 'large' : 'normal'} options={SIZES} onChange={v => void updateLook({ bigNumbers: v === 'large' })} className="w-40 shrink-0" />
+          <Segmented size="sm" value={look.bigNumbers ? 'large' : 'normal'} options={SIZES} onChange={v => void updateLook({ bigNumbers: v === 'large' })} className="w-40 shrink-0 bg-secondary" />
         </Row>
       )}
       <Row label="Tips" hint={classic ? 'What to try today, and the reps for a new best' : 'What to try today, from your last session'}>

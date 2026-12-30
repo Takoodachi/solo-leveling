@@ -94,7 +94,7 @@ describe('tips that follow the order', () => {
   it('jumps when it comes fresher than last time', () => {
     const tip = hint(7, 1.15, [], ['Machine Chest Press'])
     expect(tip?.kind).toBe('weight')
-    expect(tip?.why).toMatch(/^Last time 7, 7, 7 at 40 kg\. Fresher than last time \(it came after Machine Chest Press then\)/)
+    expect(tip?.why).toMatch(/^Last time 7 · 7 · 7 at 40 kg\. Fresher than last time \(it came after Machine Chest Press then\)/)
   })
 
   it('changes nothing for less than half a rep', () => {

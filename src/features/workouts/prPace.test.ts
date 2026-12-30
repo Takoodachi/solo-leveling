@@ -41,7 +41,7 @@ describe('the live PR line', () => {
     const near = rankFor(rateSet(std, { weight: 100, reps: 5 }, ctx.sex, ctx.bodyKg))
     expect(near.nextLabel).toBe('Diamond III')
     expect(prPace({ exerciseId: BENCH, kg: 100, planned: 8, best, rank: near, ctx })).toBe('6 reps = new best and Diamond III')
-    expect(prPace({ exerciseId: BENCH, kg: 105, planned: 8, best, rank: near, ctx })).toBe('4 reps = new best, 5 = Diamond III')
+    expect(prPace({ exerciseId: BENCH, kg: 105, planned: 8, best, rank: near, ctx })).toBe('4 reps = new best · 5 = Diamond III')
   })
 
   it('leaves the est. 1RM out on an assisted move', () => {

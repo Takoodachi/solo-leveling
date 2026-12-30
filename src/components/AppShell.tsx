@@ -44,8 +44,7 @@ export default function AppShell() {
           className={cn('pt-safe pl-safe pr-safe', !morph.on && ['duration-200 ease-out animate-in fade-in-0', dir > 0 ? 'slide-in-from-right-[24%]' : 'slide-in-from-left-[24%]'])}
         >
           {/* Bottom padding clears the nav bar (4rem) + home indicator. */}
-          {/* (isolate: a screen's sky, components/Vista, goes behind all of it but not behind the page's own fill) */}
-          <div className="relative isolate mx-auto w-full max-w-md px-5 pb-[calc(env(safe-area-inset-bottom)+6rem)]">
+          <div className="mx-auto w-full max-w-md px-4 pb-[calc(env(safe-area-inset-bottom)+6rem)]">
             <Outlet />
           </div>
         </main>

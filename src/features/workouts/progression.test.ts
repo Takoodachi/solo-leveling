@@ -18,7 +18,7 @@ describe('suggestProgress (double progression)', () => {
     const hint = suggestProgress({ exercise: bench, lastSets: sets(60, 12, 12, 12), trend: trend(), targetReps: 8 })
     expect(hint?.fill?.weight).toBe(65) // 62.5 would still be about 10 reps; 67.5 is over 10% heavier
     expect(hint?.title).toBe('Go up to 65 kg')
-    expect(hint?.why).toBe('Last time 12, 12, 12 at 60 kg, well past 8, so it’s a bigger step than usual. Aim for 6–8 reps.')
+    expect(hint?.why).toBe('Last time 12 · 12 · 12 at 60 kg, well past 8, so it’s a bigger step than usual. Aim for 6–8 reps.')
     // A single-joint lift moves 5% at most, so one step
     const pushdown = { uuid: 'ex-tricep-pushdown', name: 'Tricep Pushdown', type: 'strength' as const, defaultUnit: 'kg' as const }
     expect(suggestProgress({ exercise: pushdown, lastSets: sets(50, 20, 20, 20), trend: trend(), targetReps: 12 })?.fill?.weight).toBe(52.5)
@@ -30,7 +30,7 @@ describe('suggestProgress (double progression)', () => {
     const hint = suggestProgress({ exercise: bench, lastSets: easy, trend: trend(), targetReps: 10 })
     expect(hint?.kind).toBe('weight')
     expect(hint?.fill?.weight).toBe(62.5)
-    expect(hint?.why).toBe('Last time 9, 9, 9 at 60 kg with 3+ reps left. Aim for 8–10 reps.')
+    expect(hint?.why).toBe('Last time 9 · 9 · 9 at 60 kg with 3+ reps left. Aim for 8–10 reps.')
   })
 
   it('steps down when the last set took everything and is still under the range', () => {
@@ -44,8 +44,8 @@ describe('suggestProgress (double progression)', () => {
     const today = [{ weight: '60', reps: '6', done: true, typed: true }, { weight: '60', reps: '9', done: false }, { weight: '60', reps: '9', done: false }]
     const hint = suggestProgress({ exercise: bench, lastSets: sets(60, 8, 8, 7), trend: trend(), targetReps: 10, sets: today })
     expect(hint?.kind).toBe('hold')
-    // Aims were 9, 9, 8 (a rep past last time's 8, 8, 7); set 1 got 6 of its 9, so the rest keep two thirds of theirs
-    expect(hint?.why).toMatch(/^Aim for 6, 5 on the rest: set 1 came in 3 under\./)
+    // Aims were 9 · 9 · 8 (a rep past last time's 8 · 8 · 7); set 1 got 6 of its 9, so the rest keep two thirds of theirs
+    expect(hint?.why).toMatch(/^Aim for 6 · 5 on the rest: set 1 came in 3 under\./)
     expect(hint?.fill?.reps).toEqual([9, 6, 5])
   })
 

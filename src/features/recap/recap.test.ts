@@ -68,7 +68,7 @@ describe('the year’s days and new bests', () => {
     const bests = async () => (await bestsOf('2026-01-01', '2026-12-31')).map(b => [b.name, b.from, b.to, b.kind])
     expect(await bests()).toEqual([
       ['Running', 5, 8, 'distance'],
-      ['Lat Pulldown, Campus', 53.3, 66.7, '1rm'],
+      ['Lat Pulldown · Campus', 53.3, 66.7, '1rm'],
       ['Barbell Bench Press', 93.3, 99.2, '1rm'],
     ])
     const recap = await buildRecap('year', '2026-01-01')

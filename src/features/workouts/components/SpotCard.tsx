@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { Check, ChevronDown, MoreHorizontal, StickyNote } from 'lucide-react'
 import Collapse from '@/components/Collapse'
-import Peak from '@/components/Peak'
+import ProgressRing from '@/components/ProgressRing'
 import { ink } from '@/lib/colors'
 import { cn } from '@/lib/utils'
 import type { WeightUnit } from '@/types'
@@ -65,21 +65,23 @@ export default function SpotCard({ open, onOpen, rank, tag, onUnit, chips, child
         >
           {full ? (
             <>
-              <h3 className="line-clamp-2 animate-fade-in text-lg font-bold leading-tight">{name}</h3>
+              <h3 className="line-clamp-2 animate-fade-in text-xl font-bold leading-tight">{name}</h3>
               {rank && showsPart(look, 'rank') && (
-                <span className="mt-0.5 flex animate-fade-in items-center gap-1 text-sm font-semibold" style={{ color: ink(rank.tier.color) }}>
+                <span className="mt-0.5 flex animate-fade-in items-center gap-1 text-[0.8125rem] font-semibold" style={{ color: ink(rank.tier.color) }}>
                   <RankBadge tier={rank.tier.key} size={18} />{rank.label}
                 </span>
               )}
             </>
           ) : (
             <>
-              <span className="text-primary"><Peak width={40} height={26} part={done / block.sets.length} /></span>
+              <ProgressRing size={36} stroke={4} value={done / block.sets.length} trackColor="hsl(var(--foreground) / 0.12)">
+                {all ? <Check size={16} strokeWidth={3} className="text-primary" aria-label="Done" /> : <span className="text-[0.6875rem] font-semibold tabular-nums text-muted-foreground">{done}/{block.sets.length}</span>}
+              </ProgressRing>
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-base font-semibold">{name}</span>
-                <span className="block truncate text-sm text-muted-foreground">{[done > 0 && !all && `${done} of ${block.sets.length} done`, blockLine(block), tag].filter(Boolean).join(', ')}</span>
+                <span className="block truncate text-[0.9375rem] font-semibold">{name}</span>
+                <span className="block truncate text-[0.8125rem] text-muted-foreground">{[blockLine(block), tag].filter(Boolean).join(' · ')}</span>
               </span>
-              {all ? <Check size={18} strokeWidth={3} className="shrink-0 text-primary" aria-label="Done" /> : <ChevronDown size={18} className="shrink-0 text-muted-foreground" aria-hidden="true" />}
+              <ChevronDown size={18} className="shrink-0 text-muted-foreground" aria-hidden="true" />
             </>
           )}
         </button>

@@ -8,16 +8,6 @@ export default {
     './src/**/*.{ts,tsx}',
   ],
   theme: {
-    // Five sizes for everything that is read, and 12 px (xs) for labels inside a drawing and the
-    // tab bar. In rem: Settings → Theme → Text size moves them all (look.ts).
-    fontSize: {
-      xs: ['0.75rem', '1rem'],
-      sm: ['0.84375rem', '1.25rem'],
-      base: ['1rem', '1.45rem'],
-      lg: ['1.25rem', '1.55rem'],
-      '2xl': ['1.6875rem', '1.2'],
-      '4xl': ['3.25rem', '1'],
-    },
     extend: {
       fontFamily: {
         sans: ['"Inter Variable"', 'system-ui', '-apple-system', 'sans-serif'],

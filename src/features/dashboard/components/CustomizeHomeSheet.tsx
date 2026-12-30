@@ -28,11 +28,11 @@ function WidgetRow({ id, index, count, onMove, onToggle }: RowProps) {
   if (!def) return null
   const on = index != null
   return (
-    <li className="flex items-center gap-2 py-2">
-      <def.icon size={20} className={on ? 'mr-1 shrink-0 text-primary' : 'mr-1 shrink-0 text-muted-foreground'} />
+    <li className="flex items-center gap-2 rounded-2xl bg-secondary/60 py-1.5 pl-3 pr-2">
+      <def.icon size={18} className={on ? 'shrink-0 text-primary' : 'shrink-0 text-muted-foreground'} />
       <div className="min-w-0 flex-1 py-1">
-        <p className="font-semibold leading-tight">{def.label}</p>
-        <p className="text-sm text-muted-foreground">{def.description}</p>
+        <p className="truncate text-sm font-semibold">{def.label}</p>
+        <p className="truncate text-xs text-muted-foreground">{def.description}</p>
       </div>
       {on && (
         <>
@@ -64,22 +64,22 @@ export default function CustomizeHomeSheet({ open, onOpenChange }: Props) {
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side="bottom" className="max-h-[90dvh] overflow-y-auto">
+      <SheetContent side="bottom" className="max-h-[90dvh] overflow-y-auto px-4">
         <SheetHeader className="text-left">
-          <SheetTitle>Customize Home</SheetTitle>
+          <SheetTitle className="text-xl">Customize Home</SheetTitle>
           <SheetDescription>Choose the cards on Today’s Plan and their order. Counters sit two to a row.</SheetDescription>
         </SheetHeader>
 
-        <h3 className="mt-6 font-semibold">On Home</h3>
+        <p className="eyebrow mb-2 mt-5 text-muted-foreground">On Home</p>
         {shown.length === 0 && <p className="mb-2 text-sm text-muted-foreground">Nothing yet. Switch cards on below.</p>}
-        <ul className="rows -mx-5">
+        <ul className="flex flex-col gap-2">
           {shown.map((id, i) => <WidgetRow key={id} id={id} index={i} {...rowProps} />)}
         </ul>
 
         {hidden.length > 0 && (
           <>
-            <h3 className="mt-6 font-semibold">Hidden</h3>
-            <ul className="rows -mx-5">
+            <p className="eyebrow mb-2 mt-5 text-muted-foreground">Hidden</p>
+            <ul className="flex flex-col gap-2">
               {hidden.map(id => <WidgetRow key={id} id={id} {...rowProps} />)}
             </ul>
           </>

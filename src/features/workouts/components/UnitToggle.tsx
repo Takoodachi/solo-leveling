@@ -18,7 +18,7 @@ export default function UnitToggle({ unit, onChange }: { unit: WeightUnit | unde
       {(['kg', 'lb'] as const).map(u => (
         <span
           key={u}
-          className={cn('flex h-4 items-center rounded-full px-1.5 transition-colors', (u === 'lb') === lb ? 'picked' : 'text-muted-foreground')}
+          className={cn('flex h-4 items-center rounded-full px-1.5 transition-colors', (u === 'lb') === lb ? 'bg-foreground text-background' : 'text-muted-foreground')}
         >
           {u}
         </span>

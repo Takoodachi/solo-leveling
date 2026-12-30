@@ -26,7 +26,7 @@ export default function ColorSliders({ label, value, range, onChange }: Props) {
     <div className="flex flex-col gap-2 pb-2">
       {rows.map(row => (
         <label key={row.name} className="flex items-center gap-3">
-          <span className="w-20 shrink-0 text-sm text-muted-foreground">{row.name}</span>
+          <span className="w-20 shrink-0 text-xs text-muted-foreground">{row.name}</span>
           <input
             type="range"
             className="color-slider"

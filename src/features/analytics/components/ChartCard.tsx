@@ -9,13 +9,12 @@ interface Props {
   children: ReactNode
 }
 
-/** A chart and what it's called, on the page itself. */
 export default function ChartCard({ id, title, subtitle, action, children }: Props) {
   return (
-    <section id={id}>
+    <section id={id} className="rounded-3xl bg-card p-5">
       <div className="mb-4 flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h2 className="text-lg font-bold">{title}</h2>
+          <h2 className="font-semibold">{title}</h2>
           {subtitle && <p className="text-sm text-muted-foreground">{subtitle}</p>}
         </div>
         {action}

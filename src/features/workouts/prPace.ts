@@ -50,7 +50,7 @@ export interface PaceInput {
   assisted?: boolean
 }
 
-/** "9 reps = new best, 11 = Diamond I", or null when neither is within reach. */
+/** "9 reps = new best · 11 = Diamond I", or null when neither is within reach. */
 export function prPace({ exerciseId, kg, planned, best, rank, ctx, assisted }: PaceInput): string | null {
   const limit = planned != null && planned > 0 ? planned + REACH : DEFAULT_LIMIT
   const near = (reps: number | null) => (reps != null && reps <= limit ? reps : null)
@@ -63,5 +63,5 @@ export function prPace({ exerciseId, kg, planned, best, rank, ctx, assisted }: P
   goals.sort((a, b) => a[0] - b[0])
   const reps = (n: number) => `${n} ${n === 1 ? 'rep' : 'reps'}`
   if (goals.length === 2 && goals[0][0] === goals[1][0]) return `${reps(goals[0][0])} = ${goals[0][1]} and ${goals[1][1]}`
-  return goals.map(([n, what], i) => `${i === 0 ? reps(n) : n} = ${what}`).join(', ')
+  return goals.map(([n, what], i) => `${i === 0 ? reps(n) : n} = ${what}`).join(' · ')
 }

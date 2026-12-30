@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '@/db'
 import { Link, useSearchParams } from 'react-router-dom'
-import { CalendarDays, ChevronDown, Plus } from 'lucide-react'
+import { CalendarDays, ChevronDown, LayoutTemplate, Plus } from 'lucide-react'
 import PageHeader from '@/components/PageHeader'
 import Collapse from '@/components/Collapse'
 import { useEntryState } from '@/hooks/useEntryState'
@@ -16,7 +16,7 @@ import { useRoutines } from '@/features/workouts/hooks/useRoutines'
 import { useExerciseMap, useRoutineMinutes } from '@/features/workouts/hooks/useExercises'
 import { useWorkoutList } from '@/features/workouts/hooks/useWorkoutHistory'
 import { dayPlan } from '@/features/workouts/dayPlan'
-import { CATEGORIES, CATEGORY_META, LEVEL_META, WEEKDAY_SHORT, WEEK_ORDER } from '@/features/workouts/categories'
+import { CATEGORIES, CATEGORY_META, WEEKDAY_SHORT, WEEK_ORDER } from '@/features/workouts/categories'
 import { matchScore } from '@/lib/search'
 import CategoryChips from '@/features/workouts/components/CategoryChips'
 import RoutineCard from '@/features/workouts/components/RoutineCard'
@@ -28,7 +28,7 @@ import WorkoutHistoryRow from '@/features/workouts/components/WorkoutHistoryRow'
 function scheduleLabel(days: number[]): string | undefined {
   if (days.length === 0) return undefined
   if (days.length === 7) return 'Every day'
-  return WEEK_ORDER.filter(d => days.includes(d)).map(d => WEEKDAY_SHORT[d]).join(', ')
+  return WEEK_ORDER.filter(d => days.includes(d)).map(d => WEEKDAY_SHORT[d]).join(' · ')
 }
 
 export default function WorkoutsPage() {
@@ -67,22 +67,36 @@ export default function WorkoutsPage() {
         type="button"
         onClick={() => setBrowsing(!browsing)}
         aria-expanded={browsing}
-        className="press-row -mx-2 flex min-h-14 w-[calc(100%+1rem)] items-center gap-3 rounded-xl px-2 text-left"
+        className="flex w-full items-center gap-3 rounded-3xl bg-card p-4 text-left"
       >
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary/15 text-primary">
+          <LayoutTemplate size={20} />
+        </span>
         <span className="min-w-0 flex-1">
-          <span className="block text-lg font-bold">Templates</span>
-          <span className="block text-sm text-muted-foreground">
+          <span className="block font-semibold">Need a template for workouts?</span>
+          <span className="block text-xs text-muted-foreground">
             {ROUTINE_TEMPLATES.length} ready-made routines to start from
           </span>
         </span>
-        <ChevronDown size={20} className={cn('shrink-0 text-muted-foreground transition-transform duration-200', browsing && 'rotate-180')} />
+        <ChevronDown size={18} className={cn('shrink-0 text-muted-foreground transition-transform duration-200', browsing && 'rotate-180')} />
       </button>
       <Collapse open={browsing}>
-        <div className="flex flex-col gap-2.5 pt-3">
+        <section className="flex flex-col gap-3 pt-6">
+          <SectionHeader>Templates</SectionHeader>
           {templates.length === 0 ? (
-            <p className="text-sm text-muted-foreground">No templates of this kind.</p>
-          ) : templates.map(t => <RoutineCard key={t.uuid} id={t.uuid} name={t.name} exercises={t.exercises} minutes={minutesFor(t)} first={LEVEL_META[t.level].label} />)}
-        </div>
+            <p className="rounded-3xl bg-card p-5 text-sm text-muted-foreground">No templates in this category.</p>
+          ) : templates.map(t => (
+            <RoutineCard
+              key={t.uuid}
+              to={`/workouts/routine/${t.uuid}`}
+              morph={t.uuid}
+              name={t.name}
+              category={t.category}
+              level={t.level}
+              minutes={minutesFor(t)}
+            />
+          ))}
+        </section>
       </Collapse>
     </div>
   )
@@ -93,7 +107,7 @@ export default function WorkoutsPage() {
         back={isTab ? undefined : '/home'}
         title="Workouts"
         action={
-          <Link to="/workouts/plan" className="press flex h-11 items-center gap-2 rounded-full bg-secondary px-4 text-sm font-semibold" aria-label="Weekly plan">
+          <Link to="/workouts/plan" className="flex h-11 items-center gap-2 rounded-2xl bg-card px-3.5 text-sm font-semibold" aria-label="Weekly plan">
             <CalendarDays size={18} /> Plan
           </Link>
         }
@@ -101,37 +115,47 @@ export default function WorkoutsPage() {
 
       <ResumeBanner />
 
+      <section className="flex flex-col gap-3">
+        <SectionHeader actionLabel="History" to="/workouts/history">My activity</SectionHeader>
+        <CategoryChips value={category} onChange={setCategory} />
+      </section>
+
       <Button size="lg" className="gap-2" onClick={() => setParams({ start: '1' })}>
-        <Plus size={20} /> Start a workout
+        <Plus size={18} /> Start a workout
       </Button>
 
       {newcomer && templatesButton}
 
       <section id="routines" className="flex flex-col gap-3">
-        <SectionHeader actionLabel="New routine" to="/workouts/routine/new">My routines</SectionHeader>
+        <SectionHeader actionLabel="+ New" to="/workouts/routine/new">My routines</SectionHeader>
         {routines.length > 0 && <RoutineSearch query={query} onQuery={setQuery} />}
-        <CategoryChips value={category} onChange={setCategory} />
         {myRoutines.length === 0 ? (
-          <p className="py-2 text-sm text-muted-foreground">
+          <p className="rounded-3xl bg-card p-5 text-sm text-muted-foreground">
             {routines.length === 0
               ? 'No routines yet. Build your own, or start from a template above.'
-              : q ? `None of your routines${category ? ' of this kind' : ''} match “${q}”.` : 'No routines of this kind.'}
+              : q ? `None of your routines${category ? ' in this category' : ''} match “${q}”.` : 'No routines in this category.'}
           </p>
         ) : (
-          <div className="flex flex-col gap-2.5">
-            {myRoutines.map(r => (
-              <RoutineCard key={r.uuid} id={r.uuid} name={r.name} exercises={r.exercises} minutes={minutesFor(r)} first={scheduleLabel(r.scheduleDays)} image={r.image} />
-            ))}
-          </div>
+          myRoutines.map(r => (
+            <RoutineCard
+              key={r.uuid}
+              to={`/workouts/routine/${r.uuid}`}
+              morph={r.uuid}
+              name={r.name}
+              category={r.category}
+              level={r.level}
+              minutes={minutesFor(r)}
+              footer={scheduleLabel(r.scheduleDays)}
+              image={r.image}
+            />
+          ))
         )}
       </section>
 
       {recent && recent.length > 0 && (
         <section className="flex flex-col gap-3">
-          <SectionHeader actionLabel="All workouts" to="/workouts/history">History</SectionHeader>
-          <div className="rows rounded-3xl bg-card">
-            {recent.map(w => <WorkoutHistoryRow key={w.uuid} workout={w} />)}
-          </div>
+          <SectionHeader actionLabel="View all" to="/workouts/history">Recent</SectionHeader>
+          {recent.map(w => <WorkoutHistoryRow key={w.uuid} workout={w} />)}
         </section>
       )}
 

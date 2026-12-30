@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Mail, ChevronLeft, AlertTriangle } from 'lucide-react'
-import FirstSummit from '@/components/FirstSummit'
+import Logo from '@/components/Logo'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -35,30 +35,32 @@ export default function LoginPage({ embedded = false }: { embedded?: boolean }) 
   }
 
   return (
-    <div className="relative isolate flex min-h-dvh flex-col overflow-x-clip bg-background pt-safe pb-safe pl-safe pr-safe">
-      <FirstSummit />
+    <div className="flex min-h-dvh flex-col bg-background pt-safe pb-safe pl-safe pr-safe">
       {embedded && (
-        <button type="button" onClick={() => navigate(-1)} className="on-sky absolute left-3 top-[calc(env(safe-area-inset-top)+0.25rem)] z-10" aria-label="Back">
+        <button type="button" onClick={() => navigate(-1)} className="ml-2 mt-2 flex h-11 w-11 items-center justify-center rounded-full hover:bg-accent" aria-label="Back">
           <ChevronLeft size={24} />
         </button>
       )}
-      <div className="mx-auto flex w-full max-w-sm flex-1 flex-col gap-7 px-5 pb-10 pt-2">
-        <div>
-          <h1 className="text-2xl font-bold">Solo Leveling</h1>
-          <p className="mt-1 text-muted-foreground">Sign in to sync across your devices</p>
+      <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center gap-8 px-6 py-10">
+        <div className="flex flex-col items-center gap-4 text-center">
+          <Logo size={80} className="text-foreground drop-shadow-[0_0_24px_hsl(var(--primary)/0.35)]" />
+          <div>
+            <h1 className="text-3xl font-bold">Solo Leveling</h1>
+            <p className="mt-1 text-muted-foreground">Sign in to sync across your devices</p>
+          </div>
         </div>
 
         {linkError && mode !== 'link-sent' && (
-          <div role="alert" className="flex gap-3 text-sm">
-            <AlertTriangle size={20} className="shrink-0 text-amber-600 dark:text-amber-400" />
+          <div role="alert" className="flex gap-2.5 rounded-2xl bg-amber-400/10 p-3.5 text-sm text-amber-800 dark:text-amber-200">
+            <AlertTriangle size={18} className="mt-0.5 shrink-0 text-amber-600 dark:text-amber-400" />
             <p>{linkError}</p>
           </div>
         )}
 
         {mode === 'link-sent' ? (
-          <div className="flex flex-col items-start gap-3">
-            <Mail size={28} className="text-primary" />
-            <p className="font-heading text-lg font-bold">Check your email</p>
+          <div className="flex flex-col items-center gap-3 rounded-3xl bg-card p-6 text-center">
+            <Mail size={32} className="text-primary" />
+            <p className="font-semibold">Check your email</p>
             <p className="text-sm text-muted-foreground">
               We sent a sign-in link to <strong className="text-foreground">{email}</strong>. It works once and expires after about an hour.
               On iPhone it opens in Safari, not the home-screen app, so set a password in Settings afterwards and sign in with that in the app.
@@ -84,7 +86,7 @@ export default function LoginPage({ embedded = false }: { embedded?: boolean }) 
             <button
               type="button"
               onClick={() => { setError(null); setMode(mode === 'password' ? 'link' : 'password') }}
-              className="min-h-11 text-sm font-semibold text-primary"
+              className="text-sm text-muted-foreground underline-offset-4 hover:underline"
             >
               {mode === 'password' ? 'No password yet? Email me a sign-in link' : 'Use password instead'}
             </button>
@@ -92,9 +94,9 @@ export default function LoginPage({ embedded = false }: { embedded?: boolean }) 
         )}
 
         {!embedded && (
-          <div className="mt-auto flex flex-col gap-2 text-center">
-            <Button variant="secondary" size="lg" onClick={continueWithoutAccount}>Continue without an account</Button>
-            <p className="text-balance text-sm text-muted-foreground">Everything works offline. Your data stays on this device until you sign in.</p>
+          <div className="flex flex-col items-center gap-2 border-t border-foreground/5 pt-6 text-center">
+            <Button variant="ghost" onClick={continueWithoutAccount}>Continue without an account</Button>
+            <p className="text-xs text-muted-foreground">Everything works offline. Your data stays on this device until you sign in.</p>
           </div>
         )}
       </div>

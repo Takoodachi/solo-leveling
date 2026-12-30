@@ -23,7 +23,7 @@ export default function AppShortcutsCard() {
   }
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-3 rounded-3xl bg-card p-5">
       <p className="text-sm text-muted-foreground">
         Press and hold the app’s icon on your phone to jump straight in. Pick up to {MAX_APP_SHORTCUTS}; they’re listed in the order you tap them.
       </p>
@@ -40,16 +40,16 @@ export default function AppShortcutsCard() {
               onClick={() => toggle(id)}
               className={cn(
                 'flex h-11 items-center gap-1.5 rounded-full px-3.5 text-sm font-medium transition-colors disabled:opacity-60',
-                place > 0 ? 'picked' : 'bg-secondary text-foreground hover:bg-accent',
+                place > 0 ? 'bg-primary text-primary-foreground' : 'bg-secondary text-foreground hover:bg-accent',
               )}
             >
-              {place > 0 ? <span className="w-4 text-center text-sm font-bold tabular-nums">{place}</span> : <Icon size={16} />}
+              {place > 0 ? <span className="w-4 text-center text-xs font-bold tabular-nums">{place}</span> : <Icon size={16} />}
               {label}
             </button>
           )
         })}
       </div>
-      {!canChange && <p className="text-sm text-muted-foreground">Install the latest Android app to change these.</p>}
+      {!canChange && <p className="text-xs text-muted-foreground">Install the latest Android app to change these.</p>}
     </div>
   )
 }

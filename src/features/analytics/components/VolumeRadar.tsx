@@ -51,7 +51,7 @@ export default function VolumeRadar({ axes, active, onActive }: Props) {
         const r = (R * v) / max
         const a = angle(0.5)
         return (
-          <text key={v} x={CX + r * Math.cos(a)} y={CY + r * Math.sin(a) + 3} textAnchor="middle" fontSize={9} fill="hsl(var(--muted-foreground))" opacity={0.75}>
+          <text key={v} x={CX + r * Math.cos(a)} y={CY + r * Math.sin(a) + 3} textAnchor="middle" fontSize={7.5} fill="hsl(var(--muted-foreground))" opacity={0.75}>
             {v}
           </text>
         )
@@ -77,7 +77,7 @@ export default function VolumeRadar({ axes, active, onActive }: Props) {
       />
       {axes.map((a, i) => {
         const [x, y] = at(i, a.sets)
-        return <circle key={a.key} cx={x} cy={y} r={a.key === active ? 6 : 4.5} fill={a.sets > max ? OFF_CHART : STATUS[a.status].color} stroke="hsl(var(--background))" strokeWidth={2} />
+        return <circle key={a.key} cx={x} cy={y} r={a.key === active ? 6 : 4.5} fill={a.sets > max ? OFF_CHART : STATUS[a.status].color} stroke="hsl(var(--card))" strokeWidth={2} />
       })}
 
       {/* Labels (also the tap targets) */}
@@ -96,9 +96,9 @@ export default function VolumeRadar({ axes, active, onActive }: Props) {
             opacity={dim ? 0.45 : 1}
           >
             <circle cx={x} cy={top + 11} r={24} fill="transparent" />
-            <text x={x} y={top + 11} textAnchor={anchor} fontSize={14.5} fontWeight={700} fill={a.sets > max ? OFF_CHART : 'hsl(var(--foreground))'}>{formatSets(a.sets)}</text>
-            <text x={x} y={top + 23} textAnchor={anchor} fontSize={10.5} fontWeight={500} fill="hsl(var(--muted-foreground))">
-              {a.label}
+            <text x={x} y={top + 11} textAnchor={anchor} fontSize={13.5} fontWeight={700} fill={a.sets > max ? OFF_CHART : 'hsl(var(--foreground))'}>{formatSets(a.sets)}</text>
+            <text x={x} y={top + 22.5} textAnchor={anchor} fontSize={9} fontWeight={600} letterSpacing="0.04em" fill="hsl(var(--muted-foreground))">
+              {a.label.toUpperCase()}
             </text>
           </g>
         )

@@ -49,8 +49,8 @@ export default function PlateauLine({ today }: { today: string }) {
   }
 
   return (
-    <NewsFold Icon={RotateCcw} title={`${plural(shown.length, 'lift')} ${shown.length === 1 ? 'is' : 'are'} due a reset`}>
-      <ul className="flex flex-col gap-2">
+    <NewsFold Icon={RotateCcw} title={`${plural(shown.length, 'lift')} ${shown.length === 1 ? 'is' : 'are'} due a reset`} detail={shown.map(p => p.name).join(', ')}>
+      <ul className="flex flex-col gap-2 rounded-2xl bg-secondary px-4 py-3">
         {shown.map(p => (
           <li key={p.exerciseId} className="flex items-baseline justify-between gap-3">
             <span className="min-w-0 truncate">{p.name}</span>
@@ -58,7 +58,7 @@ export default function PlateauLine({ today }: { today: string }) {
           </li>
         ))}
       </ul>
-      <p className="text-sm leading-relaxed text-muted-foreground">{plateauWhy(shown)}</p>
+      <p className="text-xs leading-relaxed text-muted-foreground">{plateauWhy(shown)}</p>
       <Button variant="secondary" onClick={dismiss}>Got it</Button>
     </NewsFold>
   )

@@ -1,4 +1,6 @@
 import { Goal, Ruler } from 'lucide-react'
+import PageHeader from '@/components/PageHeader'
+import { useIsNavTab } from '@/hooks/useNavTabs'
 import ProfileCard from '@/features/settings/components/ProfileCard'
 import ShortcutsCard from '@/features/settings/components/ShortcutsCard'
 import AchievementsSection from '@/features/gamification/components/AchievementsSection'
@@ -16,28 +18,28 @@ const GOAL = { cut: 'Cut', maintain: 'Maintain', bulk: 'Bulk' }
 
 /** You: name and photo, level, ranks, achievements, body and goals. App settings are on the Settings tab. */
 export default function ProfilePage() {
+  const isTab = useIsNavTab('/profile')
   const { settings } = useSettings()
   const weight = useBodyMetrics(1).metrics?.[0]?.weightKg
   const { targets } = useTargets()
   const units = useUnits()
-  const body = [settings?.goalType && GOAL[settings.goalType], settings?.heightCm && heightText(settings.heightCm, units.height), weight && bodyText(weight, units.weight)].filter(Boolean).join(', ')
+  const body = [settings?.goalType && GOAL[settings.goalType], settings?.heightCm && heightText(settings.heightCm, units.height), weight && bodyText(weight, units.weight)].filter(Boolean).join(' · ')
 
   return (
-    <div className="flex flex-col gap-9">
+    <div className="flex flex-col gap-6">
+      <PageHeader back={isTab ? undefined : '/home'} title="Profile" />
       <ProfileCard />
-      <div className="flex flex-col gap-1.5">
-        <RankSummaryCard />
-        <div className="mt-2.5"><LeaderboardCard /></div>
-        <ShortcutsCard />
-      </div>
+      <ShortcutsCard />
+      <RankSummaryCard />
+      <LeaderboardCard />
       <AchievementsSection />
 
       {/* The two forms: rows that open on a tap, like Settings (they made the page a screen longer) */}
-      <div className="rows rounded-3xl bg-card">
+      <div className="flex flex-col gap-3">
         <SettingsSection id="body-goals" title="Body & goals" summary={body || 'Not set yet'} Icon={Ruler}>
           <BodyGoalsCard />
         </SettingsSection>
-        <SettingsSection id="targets" title="Daily targets" summary={targets ? `${targets.dailyKcal.toLocaleString()} kcal, ${targets.dailyProtein} g protein` : 'Not set yet'} Icon={Goal}>
+        <SettingsSection id="targets" title="Daily targets" summary={targets ? `${targets.dailyKcal.toLocaleString()} kcal · ${targets.dailyProtein} g protein` : 'Not set yet'} Icon={Goal}>
           <TargetsCard />
         </SettingsSection>
       </div>

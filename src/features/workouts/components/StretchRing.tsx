@@ -56,7 +56,7 @@ export default function StretchRing({ phase, seconds, label }: Props) {
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="font-heading text-4xl font-bold tabular-nums">{shown}</span>
+        <span className="font-heading text-6xl font-bold tabular-nums">{shown}</span>
         <span className="mt-1 text-sm text-muted-foreground">{label}</span>
       </div>
     </div>

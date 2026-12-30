@@ -1,6 +1,4 @@
 import type { ReactNode } from 'react'
-import SectionHeader from '@/components/SectionHeader'
-import Slope from '@/components/Slope'
 import type { WorkoutSetWithExercise } from '@/types'
 import { REGION_LABEL, type MuscleRegion } from '@/features/ranks/standards'
 import { BACK, BODY_FILL, BODY_LINE, CENTER_BACK, CENTER_FRONT, FRONT, HALVES, MUSCLE_FILL, MUSCLE_LINE, VIEWBOX, bodyInk, type Shape } from '@/features/ranks/components/bodygraphShapes'
@@ -51,9 +49,9 @@ export default function MusclesWorked({ sets }: { sets: WorkoutSetWithExercise[]
   const ranked = [...work].sort((a, b) => b[1] - a[1])
 
   return (
-    <section className="flex flex-col gap-4">
-      <SectionHeader>{label}</SectionHeader>
-      <div className="flex items-center gap-5">
+    <div>
+      <p className="mb-3 text-xs text-muted-foreground">{label}</p>
+      <div className="flex items-center gap-4">
         <div className="grid w-[56%] shrink-0 grid-cols-2 gap-1">
           <Figure label="Front" shapes={FRONT} center={CENTER_FRONT} level={level} />
           <Figure label="Back" shapes={BACK} center={CENTER_BACK} level={level} />
@@ -62,12 +60,14 @@ export default function MusclesWorked({ sets }: { sets: WorkoutSetWithExercise[]
           {ranked.slice(0, LISTED).map(([region, value]) => (
             <li key={region}>
               <p className="truncate text-sm font-medium">{REGION_LABEL[region]}</p>
-              <Slope at={Math.max(0.08, value / most)} rise="muscles" className="mt-1" />
+              <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-foreground/10">
+                <div className="h-full rounded-full bg-primary" style={{ width: `${Math.max(8, (value / most) * 100)}%` }} />
+              </div>
             </li>
           ))}
-          {ranked.length > LISTED && <li className="text-sm text-muted-foreground">+{ranked.length - LISTED} more</li>}
+          {ranked.length > LISTED && <li className="text-xs text-muted-foreground">+{ranked.length - LISTED} more</li>}
         </ul>
       </div>
-    </section>
+    </div>
   )
 }

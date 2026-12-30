@@ -49,23 +49,23 @@ export function missingField(set: SetDraft, { exercise, lastSets }: Pick<BlockDr
   return set.reps ? null : 'reps'
 }
 
-/** A folded exercise in one line: what's planned ("3 × 10, 27 kg") or, once it's done, what was done ("64 kg × 8, 7, 6"). */
+/** A folded exercise in one line: what's planned ("3 × 10 · 27 kg") or, once it's done, what was done ("64 kg × 8 · 7 · 6"). */
 export function blockLine(block: Pick<BlockDraft, 'exercise' | 'sets' | 'unit'>): string {
   const mode = setModeFor(block.exercise)
   if (mode === 'cardio') {
     const { duration, distanceKm } = block.sets[0] ?? {}
-    return [duration && `${duration} min`, distanceKm && `${distanceKm} km`].filter(Boolean).join(', ') || 'Cardio'
+    return [duration && `${duration} min`, distanceKm && `${distanceKm} km`].filter(Boolean).join(' · ') || 'Cardio'
   }
   const sets = block.sets.filter(isMainSet)
   const amounts = sets.map(s => (mode === 'load' ? s.reps : s.duration)).filter(Boolean)
   const weights = [...new Set(mode === 'load' ? sets.map(s => Number(s.weight)).filter(w => w > 0) : [])].sort((a, b) => a - b)
   const unit = mode === 'load' ? '' : mode === 'stretch' ? ' s' : ' min'
   if (amounts.length === sets.length && block.sets.every(s => s.done)) {
-    if (weights.length > 1) return sets.map(s => setText(s, mode, block.unit).replaceAll(' ', '')).join(', ')
-    return `${weights.length ? `${weights[0]} ${block.unit ?? 'kg'} × ` : ''}${amounts.join(', ')}${unit || (weights.length ? '' : ' reps')}`
+    if (weights.length > 1) return sets.map(s => setText(s, mode, block.unit).replaceAll(' ', '')).join(' · ')
+    return `${weights.length ? `${weights[0]} ${block.unit ?? 'kg'} × ` : ''}${amounts.join(' · ')}${unit || (weights.length ? '' : ' reps')}`
   }
   const same = amounts.length === sets.length && new Set(amounts).size === 1
   const count = same ? `${sets.length} × ${amounts[0]}${unit}` : `${sets.length} ${sets.length === 1 ? 'set' : 'sets'}`
   const load = weights.length > 1 ? `${weights[0]}–${weights[weights.length - 1]}` : weights[0]
-  return load ? `${count}, ${load} ${block.unit ?? 'kg'}` : count
+  return load ? `${count} · ${load} ${block.unit ?? 'kg'}` : count
 }

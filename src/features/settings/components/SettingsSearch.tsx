@@ -36,11 +36,11 @@ export default function SettingsSearch({ query, onQuery }: Props) {
   return (
     <>
       {/* Holds the top as the page scrolls, and only then is a bar: Home's search does the same (HomeSearch) */}
-      <div ref={strip} className="sticky top-[env(safe-area-inset-top)] z-30 -mx-5 -my-2 px-5 py-2">
+      <div ref={strip} className="sticky top-[env(safe-area-inset-top)] z-30 -mx-4 -my-2 px-4 py-2">
         {/* Its fill: as much as the page has gone up under it (useScrollFill sets --fill) */}
         <span aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-background/90 opacity-[var(--fill,0)] backdrop-blur-xl" />
         <div className="relative">
-          <Search size={18} className="pointer-events-none absolute left-4 top-1/2 z-10 -translate-y-1/2 text-muted-foreground" />
+          <Search size={18} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" />
           <Input
             type="search"
             value={query}
@@ -66,22 +66,22 @@ export default function SettingsSearch({ query, onQuery }: Props) {
         </div>
       </div>
       {searching && (results.length > 0 ? (
-        <div role="list" className="rows rounded-3xl bg-card" aria-label="Settings found">
+        <ul className="overflow-hidden rounded-3xl bg-card" aria-label="Settings found">
           {results.map(r => (
-            <div key={r.id} role="listitem">
-              <button type="button" onClick={() => r.to && open(r.to)} className="press-row -mx-5 flex min-h-16 w-[calc(100%+2.5rem)] items-center gap-4 px-5 py-2.5 text-left">
-                <r.Icon size={22} className="shrink-0 text-primary" />
+            <li key={r.id} className="border-b border-foreground/5 last:border-0">
+              <button type="button" onClick={() => r.to && open(r.to)} className="press-row flex w-full items-center gap-3 px-4 py-3 text-left">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-secondary"><r.Icon size={18} /></span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate font-semibold">{r.title}</span>
-                  <span className="block truncate text-sm text-muted-foreground">{r.subtitle}</span>
+                  <span className="block truncate font-medium">{r.title}</span>
+                  <span className="block truncate text-xs text-muted-foreground">{r.subtitle}</span>
                 </span>
                 <ChevronRight size={18} className="shrink-0 text-muted-foreground" />
               </button>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       ) : (
-        <p className="text-muted-foreground">
+        <p className="rounded-3xl bg-card p-5 text-sm text-muted-foreground">
           Nothing in Settings fits that. Try other words, like “colours”, “reminders” or “vibration”.
         </p>
       ))}

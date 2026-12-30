@@ -39,7 +39,7 @@ export default function CrashScreen() {
           </button>
           <button type="button" className={quiet} aria-expanded={putting} onClick={() => setPutting(!putting)}>Put back a saved copy</button>
         </div>
-        {copied === 'no' && <pre className="max-h-40 select-text overflow-auto whitespace-pre-wrap rounded-2xl bg-secondary p-3 text-sm">{details}</pre>}
+        {copied === 'no' && <pre className="max-h-40 select-text overflow-auto whitespace-pre-wrap rounded-2xl bg-secondary p-3 text-xs">{details}</pre>}
         {putting && <SavedCopies onDone={() => window.location.reload()} />}
       </div>
     </div>

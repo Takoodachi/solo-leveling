@@ -3,7 +3,7 @@ import { Check, Moon } from 'lucide-react'
 import Segmented from '@/components/Segmented'
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import type { Routine } from '@/types'
-import { plural } from '@/lib/format'
+import { cn } from '@/lib/utils'
 import { CATEGORY_META } from '../categories'
 import { dayPlan, isStretch, type PlanKind } from '../dayPlan'
 import { setDayRoutine } from '../hooks/useRoutines'
@@ -31,38 +31,38 @@ export default function DayRoutineSheet({ day, kind, dayLabel, routines, onKind,
     onClose()
   }
 
-  const ROW = 'press-row flex min-h-[3.75rem] w-full items-center gap-3.5 py-2 text-left'
-  const chosen = <Check size={22} className="shrink-0 text-primary" />
+  const row = (active: boolean) =>
+    cn('flex items-center gap-4 rounded-2xl px-4 py-3.5 text-left', active ? 'bg-foreground text-background' : 'bg-secondary hover:bg-accent')
 
   return (
     <Sheet open={day != null} onOpenChange={o => !o && onClose()}>
-      <SheetContent side="bottom" className="max-h-[85dvh] overflow-y-auto">
-        <SheetHeader className="mb-3 text-left">
-          <SheetTitle>{dayLabel}</SheetTitle>
+      <SheetContent side="bottom" className="max-h-[85dvh] overflow-y-auto px-4">
+        <SheetHeader className="mb-2 text-left">
+          <SheetTitle className="text-xl">{dayLabel}</SheetTitle>
         </SheetHeader>
-        <Segmented value={kind} options={KINDS} onChange={onKind} className="mb-2" />
-        <div className="rows -mx-5">
-          <button type="button" className={ROW} aria-pressed={!current} onClick={() => void choose(null)}>
-            <Moon size={20} className="shrink-0 text-muted-foreground" />
+        <Segmented value={kind} options={KINDS} onChange={onKind} className="mb-3 bg-secondary" />
+        <div className="flex flex-col gap-2">
+          <button type="button" className={row(!current)} onClick={() => void choose(null)}>
+            <Moon size={20} />
             <span className="flex-1 font-semibold">No {kind}</span>
-            {!current && chosen}
+            {!current && <Check size={18} />}
           </button>
           {choices.map(r => {
             const { Icon, label } = CATEGORY_META[r.category]
             const active = current?.uuid === r.uuid
             return (
-              <button key={r.uuid} type="button" className={ROW} aria-pressed={active} onClick={() => void choose(r.uuid)}>
-                <Icon size={20} className="shrink-0 text-primary" />
+              <button key={r.uuid} type="button" className={row(active)} onClick={() => void choose(r.uuid)}>
+                <Icon size={20} className={active ? '' : 'text-primary'} />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate font-semibold">{r.name}</span>
-                  <span className="block text-sm text-muted-foreground">{label}, {plural(r.exercises.length, 'exercise')}</span>
+                  <span className={cn('block text-xs', active ? 'text-background/70' : 'text-muted-foreground')}>{label} · {r.exercises.length} exercises</span>
                 </span>
-                {active && chosen}
+                {active && <Check size={18} />}
               </button>
             )
           })}
           {choices.length === 0 && (
-            <p className="py-4 text-sm text-muted-foreground">
+            <p className="px-1 py-4 text-sm text-muted-foreground">
               {kind === 'workout'
                 ? 'Create or save a routine first, then schedule it here.'
                 : <>No stretching routines yet. <Link to="/workouts?category=stretching" className="font-semibold text-primary">See the templates</Link></>}

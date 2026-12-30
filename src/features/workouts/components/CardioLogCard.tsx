@@ -14,7 +14,7 @@ export default function CardioLogCard(props: CardioCardProps) {
       {...props}
       subtitle={
         <>
-          Cardio{lastText && <>, last time {lastText}</>}
+          Cardio{lastText && <> · last time {lastText}</>}
           {rank && (
             <span className="inline-flex items-center gap-0.5 font-semibold" style={{ color: ink(rank.tier.color) }}>
               <RankBadge tier={rank.tier.key} size={18} /> {rank.label}

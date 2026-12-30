@@ -34,7 +34,7 @@ async function log(kind: unknown, date: string): Promise<{ title: string; total?
   const glass = settings?.waterGlassMl ?? DEFAULT_WATER_GLASS_ML
   const goal = settings?.waterGoalMl ?? DEFAULT_WATER_GOAL_ML
   const total = await setWater(date, ml => ml + glass)
-  return { title: `+${glass} ml water, ${total.toLocaleString()} / ${goal.toLocaleString()} ml`, total }
+  return { title: `+${glass} ml water · ${total.toLocaleString()} / ${goal.toLocaleString()} ml`, total }
 }
 
 export async function runQuickLog(bridge: QuickLogBridge): Promise<void> {

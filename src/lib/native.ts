@@ -69,7 +69,7 @@ export interface WorkoutNoticeState {
   name: string
   /** What's next: an exercise, or "All sets done". Resting, it reads "Rest, then <title>". */
   title: string
-  /** The next set, e.g. "Set 3 of 4, 60 kg × 8". */
+  /** The next set, e.g. "Set 3 of 4 · 60 kg × 8". */
   text: string
   /** The workout's clock counts up from here. */
   startedAt: number

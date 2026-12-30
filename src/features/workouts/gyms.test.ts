@@ -86,7 +86,7 @@ describe('the tip at a gym', () => {
   it('the first time at a gym, shows what was done at the other', () => {
     const hint = suggestProgress({ exercise: legPress, targetReps: 10, elsewhere: { from: 'Campus', sets: sets(80, 10, 9) } })
     expect(hint).toMatchObject({ kind: 'start', title: 'First time at this gym' })
-    expect(hint?.why).toBe('Last time at Campus: 10, 9 at 80 kg. Machines differ between gyms, so find a weight here for about 10 reps.')
+    expect(hint?.why).toBe('Last time at Campus: 10 · 9 at 80 kg. Machines differ between gyms, so find a weight here for about 10 reps.')
     expect(hint?.fill).toBeUndefined()
   })
 })
