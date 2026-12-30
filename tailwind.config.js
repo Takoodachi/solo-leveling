@@ -8,17 +8,16 @@ export default {
     './src/**/*.{ts,tsx}',
   ],
   theme: {
-    // Five sizes for everything that is read, and 12 px (xs) for labels inside a drawing and the
-    // tab bar. In rem: Settings → Theme → Text size moves them all (look.ts).
-    fontSize: {
-      xs: ['0.75rem', '1rem'],
-      sm: ['0.84375rem', '1.25rem'],
-      base: ['1rem', '1.45rem'],
-      lg: ['1.25rem', '1.55rem'],
-      '2xl': ['1.6875rem', '1.2'],
-      '4xl': ['3.25rem', '1'],
-    },
     extend: {
+      // Tailwind's own sizes, except while the workout screen is up: it has its own (index.css, data-workout)
+      fontSize: {
+        sm: ['var(--text-sm, 0.875rem)', '1.25rem'],
+        base: ['1rem', 'var(--leading-base, 1.5rem)'],
+        lg: ['var(--text-lg, 1.125rem)', 'var(--leading-lg, 1.75rem)'],
+        xl: ['1.25rem', 'var(--leading-lg, 1.75rem)'],
+        '2xl': ['var(--text-2xl, 1.5rem)', 'var(--leading-2xl, 2rem)'],
+        '4xl': ['var(--text-4xl, 2.25rem)', 'var(--leading-4xl, 2.5rem)'],
+      },
       fontFamily: {
         sans: ['"Inter Variable"', 'system-ui', '-apple-system', 'sans-serif'],
         heading: ['"Outfit Variable"', '"Inter Variable"', 'system-ui', 'sans-serif'],
@@ -89,5 +88,9 @@ export default {
       },
     },
   },
-  plugins: [require('tailwindcss-animate')],
+  plugins: [
+    require('tailwindcss-animate'),
+    // work:… = only on the workout screen, its sheets and dialogs included (index.css, data-workout)
+    ({ addVariant }) => addVariant('work', ':root[data-workout] &'),
+  ],
 }

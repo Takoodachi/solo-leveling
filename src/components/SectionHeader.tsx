@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 
 interface Props {
   children: ReactNode
-  /** A link at the right end, e.g. "View all". */
+  /** Right-aligned orange link, e.g. "View all". */
   actionLabel?: string
   to?: string
   onAction?: () => void
@@ -11,10 +11,10 @@ interface Props {
 }
 
 export default function SectionHeader({ children, actionLabel, to, onAction, action }: Props) {
-  const linkClass = 'eyebrow -my-2 -mr-2 shrink-0 rounded-full p-2 text-primary hover:text-primary/80'
+  const linkClass = 'eyebrow -mr-2 rounded-full px-2 py-2 text-primary hover:text-primary/80'
   return (
-    <div className="flex items-baseline justify-between gap-3">
-      <h2 className="text-lg font-bold">{children}</h2>
+    <div className="flex items-center justify-between">
+      <h2 className="text-lg font-semibold work:font-bold">{children}</h2>
       {action}
       {actionLabel && to && <Link to={to} className={linkClass}>{actionLabel}</Link>}
       {actionLabel && !to && onAction && (

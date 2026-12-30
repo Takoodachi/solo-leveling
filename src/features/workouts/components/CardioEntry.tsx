@@ -58,6 +58,7 @@ export default function CardioEntry({ block, blockIdx, setIdx, bodyKg, rated, on
         value={set.intensity ?? 'moderate'}
         options={INTENSITIES}
         onChange={v => updateSet(blockIdx, setIdx, 'intensity', v)}
+        className="bg-foreground/[0.07]"
       />
       <div className="flex items-center gap-3">
         <p className="min-w-0 flex-1 text-sm text-muted-foreground">

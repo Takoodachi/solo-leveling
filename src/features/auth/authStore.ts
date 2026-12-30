@@ -25,7 +25,7 @@ function takeLinkErrorFromUrl(): string | null {
     if (!code && !description) return null
     window.history.replaceState(null, '', window.location.pathname)
     if (code === 'otp_expired') {
-      return 'That sign-in link has expired or was already used. Each link works once, for about an hour. Ask for a new one.'
+      return 'That sign-in link has expired or was already used. Each link works once, for about an hour — request a new one.'
     }
     return `That sign-in link didn’t work: ${description ?? code}.`
   } catch {

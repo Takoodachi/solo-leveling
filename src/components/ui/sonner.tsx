@@ -11,16 +11,18 @@ const Toaster = ({ ...props }: ToasterProps) => {
   return (
     <Sonner
       theme={mode}
-      className={stage ? "invisible" : undefined}
+      className={stage ? "toaster group invisible" : "toaster group"}
       toastOptions={{
         classNames: {
           // pointer-events-auto: an open dialog switches them off for everything outside it
           toast:
-            "pointer-events-auto !rounded-2xl !border-foreground/10 !bg-popover !text-sm !text-foreground !shadow-xl",
-          title: "!font-semibold",
-          description: "!text-muted-foreground",
-          actionButton: "!h-9 !bg-transparent !px-2 !text-sm !font-semibold !text-primary",
-          cancelButton: "!h-9 !bg-transparent !px-2 !text-sm !text-muted-foreground",
+            "group toast pointer-events-auto group-[.toaster]:bg-background group-[.toaster]:text-foreground group-[.toaster]:border-border group-[.toaster]:shadow-lg work:!rounded-2xl work:!border-foreground/10 work:!bg-popover work:!text-sm work:!shadow-xl",
+          title: "work:!font-semibold",
+          description: "group-[.toast]:text-muted-foreground",
+          actionButton:
+            "group-[.toast]:bg-primary group-[.toast]:text-primary-foreground work:!h-9 work:!bg-transparent work:!px-2 work:!text-sm work:!font-semibold work:!text-primary",
+          cancelButton:
+            "group-[.toast]:bg-muted group-[.toast]:text-muted-foreground",
         },
       }}
       {...props}

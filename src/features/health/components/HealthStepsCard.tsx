@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react'
 import { formatDistance } from 'date-fns'
-import { RefreshCw, Settings2 } from 'lucide-react'
+import { Footprints, RefreshCw, Settings2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { useNow } from '@/hooks/useNow'
@@ -81,16 +81,21 @@ export default function HealthStepsCard() {
   }
 
   return (
-    <div className="flex flex-col gap-4">
-      <div>
-        <p className="font-medium">Samsung Health</p>
-        <p className="text-sm text-muted-foreground">
-          {status === 'connected'
-            ? lastImport
-              ? `Connected, last import ${lastImport >= now.getTime() ? 'just now' : formatDistance(lastImport, now, { addSuffix: true })}`
-              : 'Connected'
-            : 'Through Health Connect'}
-        </p>
+    <div className="flex flex-col gap-3 rounded-3xl bg-card p-5">
+      <div className="flex items-center gap-3">
+        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-primary/15 text-primary">
+          <Footprints size={20} />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="font-medium">Samsung Health</p>
+          <p className="text-xs text-muted-foreground">
+            {status === 'connected'
+              ? lastImport
+                ? `Connected · last import ${lastImport >= now.getTime() ? 'just now' : formatDistance(lastImport, now, { addSuffix: true })}`
+                : 'Connected'
+              : 'Through Health Connect'}
+          </p>
+        </div>
       </div>
       <p className="text-sm text-muted-foreground">{BLURB[status]}</p>
       {status === 'needs-permission' && (
@@ -109,11 +114,11 @@ export default function HealthStepsCard() {
         <Button variant="secondary" onClick={() => void refresh()}>Try again</Button>
       )}
       {status === 'connected' && (
-        <div className="flex flex-wrap gap-2">
-          <Button variant="secondary" className="flex-1 gap-2 px-3" disabled={busy} onClick={() => void importNow()}>
+        <div className="flex gap-2">
+          <Button variant="secondary" className="flex-1 gap-2" disabled={busy} onClick={() => void importNow()}>
             <RefreshCw size={16} className={busy ? 'animate-spin' : undefined} /> Import now
           </Button>
-          <Button variant="secondary" className="flex-1 gap-2 px-3" onClick={openSettings}>
+          <Button variant="secondary" className="flex-1 gap-2" onClick={openSettings}>
             <Settings2 size={16} /> Health Connect
           </Button>
         </div>

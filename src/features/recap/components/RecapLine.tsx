@@ -19,11 +19,16 @@ export default function RecapLine({ now }: { now: Date }) {
   const steps = days.reduce((n, d) => n + d.steps, 0)
   if (workouts === 0 && steps === 0 && !days.some(d => d.foodLogged)) return null
 
+  const summary = [
+    workouts > 0 && plural(workouts, 'workout'),
+    steps > 0 && `${steps.toLocaleString()} steps`,
+  ].filter(Boolean).join(' · ')
+
   return (
     <NewsLink
       Icon={CalendarCheck}
       title="Your week in review"
-      detail={workouts > 0 ? plural(workouts, 'workout') : steps > 0 ? `${steps.toLocaleString()} steps` : undefined}
+      detail={summary || 'See how last week went'}
       to={`/recap?week=${week}`}
       onOpen={() => markSeen(week)}
       onDismiss={() => markSeen(week)}

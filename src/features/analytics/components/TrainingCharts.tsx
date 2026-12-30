@@ -1,15 +1,14 @@
 import { useState } from 'react'
 import AfterSlide from '@/components/AfterSlide'
 import { useSearchParams } from 'react-router-dom'
-import { ResponsiveContainer, BarChart, Bar, Cell, AreaChart, Area, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts'
+import { ResponsiveContainer, BarChart, Bar, LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts'
 import { formatShortDate } from '@/lib/date'
 import { formatVolume } from '@/lib/workoutMath'
 import { shownWeight } from '@/features/workouts/units'
 import { inUnit, useUnits } from '@/features/settings/units'
 import { useWeeklyVolume, useLiftedExercises, useOneRmHistory } from '../hooks/useTrainingAnalytics'
-import { axisTick, axisWidth, barCursor, compactNumber, dayLabel, lineCursor, ridge, scrub, tooltipStyle } from '../chartStyles'
+import { tooltipStyle, axisTick, compactNumber, dayLabel, scrub, lineCursor, barCursor } from '../chartStyles'
 import ChartCard from './ChartCard'
-import PeakBar from './PeakBar'
 import LiftPicker from './LiftPicker'
 import Segmented from '@/components/Segmented'
 
@@ -19,17 +18,23 @@ export function WeeklyVolumeCard() {
   const unit = useUnits(s => s.weight)
 
   return (
-    <ChartCard id="training-volume" title="Training volume" subtitle={`Last 8 weeks, ${total} workouts`}>
+    <ChartCard id="training-volume" title="Training volume" subtitle={`Last 8 weeks · ${total} workouts`}>
       {!weeks || total === 0 ? (
-        <p className="text-muted-foreground">Finish a workout to see your weekly volume.</p>
+        <p className="py-10 text-center text-sm text-muted-foreground">Finish a workout to see your weekly volume.</p>
       ) : (
         <div className="h-48">
           <AfterSlide className="h-full">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={weeks.map(w => ({ ...w, kg: w.volume, volume: inUnit(w.volume, unit) }))} margin={{ top: 4, right: 0, left: -8, bottom: 0 }} barCategoryGap={0}>
+              <BarChart data={weeks.map(w => ({ ...w, kg: w.volume, volume: inUnit(w.volume, unit) }))} margin={{ top: 4, right: 0, left: -8, bottom: 0 }}>
+                <defs>
+                  <linearGradient id="volBar" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="hsl(var(--primary))" />
+                    <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity={0.35} />
+                  </linearGradient>
+                </defs>
                 <CartesianGrid vertical={false} stroke="hsl(var(--border))" strokeDasharray="3 5" />
                 <XAxis dataKey="label" tick={axisTick} axisLine={false} tickLine={false} interval={1} />
-                <YAxis tick={axisTick} axisLine={false} tickLine={false} width={axisWidth(2.75)} tickFormatter={compactNumber} />
+                <YAxis tick={axisTick} axisLine={false} tickLine={false} width={44} tickFormatter={compactNumber} />
                 <Tooltip
                   {...scrub}
                   cursor={barCursor}
@@ -37,13 +42,10 @@ export function WeeklyVolumeCard() {
                   labelFormatter={dayLabel}
                   formatter={(_v, _k, item) => {
                     const { workouts, kg } = item.payload as { workouts: number; kg: number }
-                    return [`${formatVolume(kg, unit)}, ${workouts} ${workouts === 1 ? 'workout' : 'workouts'}`, 'Week']
+                    return [`${formatVolume(kg, unit)} · ${workouts} ${workouts === 1 ? 'workout' : 'workouts'}`, 'Week']
                   }}
                 />
-                {/* This week in the accent, like today in the week on Home */}
-                <Bar dataKey="volume" shape={<PeakBar />}>
-                  {weeks.map((w, i) => <Cell key={w.date} fill={i === weeks.length - 1 ? 'hsl(var(--primary))' : 'hsl(var(--foreground) / 0.6)'} />)}
-                </Bar>
+                <Bar dataKey="volume" fill="url(#volBar)" radius={[8, 8, 8, 8]} maxBarSize={28} />
               </BarChart>
             </ResponsiveContainer>
           </AfterSlide>
@@ -69,7 +71,7 @@ export function OneRmCard() {
   return (
     <ChartCard id="strength-progress" title="Strength progress" subtitle="Best estimated 1RM per session">
       {!lifts || lifts.length === 0 || !exerciseId ? (
-        <p className="text-muted-foreground">Log weighted sets to track your strength.</p>
+        <p className="py-10 text-center text-sm text-muted-foreground">Log weighted sets to track your strength.</p>
       ) : (
         <>
           <LiftPicker lifts={lifts} selectedId={exerciseId} onSelect={setPicked} />
@@ -85,10 +87,10 @@ export function OneRmCard() {
           <div className="h-48">
             <AfterSlide className="h-full">
               <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={(points ?? []).map(p => ({ ...p, label: formatShortDate(p.date), est1RM: Math.round(inUnit(p.est1RM, unit) * 10) / 10, topWeight: shownWeight(p.topWeight, unit) }))} margin={{ top: 8, right: 8, left: -8, bottom: 0 }}>
+                <LineChart data={(points ?? []).map(p => ({ ...p, label: formatShortDate(p.date), est1RM: Math.round(inUnit(p.est1RM, unit) * 10) / 10, topWeight: shownWeight(p.topWeight, unit) }))} margin={{ top: 8, right: 8, left: -8, bottom: 0 }}>
                   <CartesianGrid vertical={false} stroke="hsl(var(--border))" strokeDasharray="3 5" />
                   <XAxis dataKey="label" tick={axisTick} axisLine={false} tickLine={false} interval="preserveStartEnd" />
-                  <YAxis domain={['auto', 'auto']} tick={axisTick} axisLine={false} tickLine={false} width={axisWidth(2.5)} />
+                  <YAxis domain={['auto', 'auto']} tick={axisTick} axisLine={false} tickLine={false} width={40} />
                   <Tooltip
                     {...scrub}
                     cursor={lineCursor}
@@ -99,8 +101,8 @@ export function OneRmCard() {
                       return [`${v} ${unit} (from ${p.topWeight}×${p.topReps})`, 'Est. 1RM']
                     }}
                   />
-                  <Area {...ridge} dataKey="est1RM" dot={{ r: 3, fill: 'hsl(var(--primary))', fillOpacity: 1, strokeWidth: 0 }} activeDot={{ r: 5 }} />
-                </AreaChart>
+                  <Line type="monotone" dataKey="est1RM" stroke="hsl(var(--primary))" strokeWidth={2.5} dot={{ r: 3, fill: 'hsl(var(--primary))' }} activeDot={{ r: 5 }} />
+                </LineChart>
               </ResponsiveContainer>
             </AfterSlide>
           </div>

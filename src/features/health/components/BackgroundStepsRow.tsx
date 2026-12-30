@@ -48,7 +48,7 @@ export default function BackgroundStepsRow() {
   if (state === null) return null
   if (state === 'old-app' || !state.supported) {
     return (
-      <p className="text-sm text-muted-foreground">
+      <p className="text-xs text-muted-foreground">
         {state === 'old-app'
           ? 'Install the latest Android app to keep steps syncing while it’s closed.'
           : 'This phone’s Health Connect can’t share steps with a closed app, so they sync when you open it.'}
@@ -57,12 +57,12 @@ export default function BackgroundStepsRow() {
   }
 
   return (
-    <div className="flex items-center gap-4">
+    <div className="flex items-center gap-3 rounded-2xl bg-secondary px-3 py-2.5">
       <div className="min-w-0 flex-1">
-        <p className="font-medium">Sync in the background</p>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-sm font-medium">Sync in the background</p>
+        <p className="text-xs text-muted-foreground">
           {state.enabled && state.lastRunAt
-            ? `${state.lastResult ?? 'Ran'}, ${formatDistance(Math.min(state.lastRunAt, now.getTime()), now, { addSuffix: true })}`
+            ? `${state.lastResult ?? 'Ran'} · ${formatDistance(Math.min(state.lastRunAt, now.getTime()), now, { addSuffix: true })}`
             : 'About once an hour while the app is closed'}
         </p>
       </div>

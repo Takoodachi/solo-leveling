@@ -20,7 +20,7 @@ interface Props {
   initialOpen?: string | null
 }
 
-const dayList = (days: number[]) => WEEK_ORDER.filter(d => days.includes(d)).map(d => WEEKDAY_SHORT[d]).join(', ')
+const dayList = (days: number[]) => WEEK_ORDER.filter(d => days.includes(d)).map(d => WEEKDAY_SHORT[d]).join(' · ')
 
 /** A friend's routines: what's in each, a tap to make one yours, or their whole week. */
 export default function SharedRoutines({ routines, name, self, initialOpen = null }: Props) {
@@ -46,36 +46,37 @@ export default function SharedRoutines({ routines, name, self, initialOpen = nul
   }
 
   return (
-    <div className="flex flex-col gap-3">
-      <div className="rows -mx-5">
+    <div className="flex flex-col gap-2">
       {routines.map(r => {
         const cat = CATEGORY_META[r.category]
         const isOpen = open === r.id
         const minutes = minutesFor({ exercises: r.items.map(i => ({ exerciseId: i.id, sets: i.sets, reps: i.reps, restSec: i.rest })), estDurationMin: r.mins })
         return (
-          <div key={r.id}>
+          <div key={r.id} className="rounded-2xl bg-secondary">
             <button
               type="button"
               onClick={() => setOpen(isOpen ? null : r.id)}
               aria-expanded={isOpen}
-              className="press flex min-h-[3.75rem] w-full items-center gap-3 py-2 text-left"
+              className="flex w-full items-center gap-3 rounded-2xl p-4 text-left"
             >
-              <cat.Icon size={22} className="shrink-0 text-primary" />
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary/15 text-primary">
+                <cat.Icon size={20} />
+              </span>
               <span className="min-w-0 flex-1">
                 <span className="block truncate font-semibold">{r.name}</span>
-                <span className="block truncate text-sm text-muted-foreground">
-                  {[`${r.items.length} ${r.items.length === 1 ? 'exercise' : 'exercises'}`, `${minutes} min`, dayList(r.days)].filter(Boolean).join(', ')}
+                <span className="block truncate text-xs text-muted-foreground">
+                  {[`${r.items.length} ${r.items.length === 1 ? 'exercise' : 'exercises'}`, `${minutes} min`, dayList(r.days)].filter(Boolean).join(' · ')}
                 </span>
               </span>
               <ChevronDown size={18} className={cn('shrink-0 text-muted-foreground transition-transform duration-200', isOpen && 'rotate-180')} />
             </button>
-            <Collapse open={isOpen}>
-              <ul className="flex flex-col pb-4 text-sm">
+            <Collapse open={isOpen} className="px-4 pb-4">
+              <ul className="flex flex-col divide-y divide-foreground/5 text-sm">
                 {r.items.map((item, i) => {
                   const known = exerciseMap.get(item.id)
                   const cardio = (known?.type ?? item.ex?.type) === 'cardio'
                   return (
-                    <li key={`${item.id}-${i}`} className="flex items-center justify-between gap-3 py-1.5">
+                    <li key={`${item.id}-${i}`} className="flex items-center justify-between gap-3 py-2">
                       <span className="min-w-0 truncate">{known?.name ?? item.ex?.name ?? 'Exercise'}</span>
                       <span className="shrink-0 tabular-nums text-muted-foreground">{cardio ? `${item.reps} min` : `${item.sets} × ${item.reps}`}</span>
                     </li>
@@ -83,20 +84,19 @@ export default function SharedRoutines({ routines, name, self, initialOpen = nul
                 })}
               </ul>
               {!self && (copies[r.id] ? (
-                <Button variant="secondary" className="mb-4 w-full" onClick={() => navigate(`/workouts/routine/${copies[r.id]}`)}>Added, open yours</Button>
+                <Button variant="secondary" className="mt-3 w-full" onClick={() => navigate(`/workouts/routine/${copies[r.id]}`)}>Added · open yours</Button>
               ) : (
-                <Button className="mb-4 w-full" onClick={() => void add(r)}>Add to my routines</Button>
+                <Button className="mt-3 w-full" onClick={() => void add(r)}>Add to my routines</Button>
               ))}
             </Collapse>
           </div>
         )
       })}
-      </div>
 
       {!self && planned.length > 0 && (
         <Button variant="secondary" className="mt-1" onClick={() => setAsking(true)}>Use {name}’s week</Button>
       )}
-      {self && <p className="text-sm text-muted-foreground">Friends can open these and add them to their own routines.</p>}
+      {self && <p className="px-1 text-xs text-muted-foreground">Friends can open these and add them to their own routines.</p>}
 
       <Dialog open={asking} onOpenChange={setAsking}>
         <DialogContent className="max-w-sm">

@@ -5,7 +5,7 @@ import { nativeNotifyState, replaceScheduled, requestNativeNotify } from '@/lib/
 
 const STORAGE_KEY = 'solo:restTimer'
 
-/** `why`: what Auto rest picked it from ("Heavy lift, failure"), shown on the rest bar; empty for a fixed time. */
+/** `why`: what Auto rest picked it from ("Heavy lift · failure"), shown on the rest bar; empty for a fixed time. */
 type Persisted = { endAt: number; total: number; why?: string }
 
 function readPersisted(): Persisted | null {

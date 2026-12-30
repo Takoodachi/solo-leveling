@@ -1,4 +1,4 @@
-import Peak from '@/components/Peak'
+import Peak from './Peak'
 import type { BlockDraft } from '../types'
 
 /** How far through the workout, under its header: a peak for each exercise, as wide as its sets, that fills up as they're ticked. */

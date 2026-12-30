@@ -12,7 +12,6 @@ import { Label } from '@/components/ui/label'
 import NumberStepper from '@/components/NumberStepper'
 import { useFoods } from '../hooks/useFoods'
 import type { Food, FoodIngredient } from '@/types'
-import { FoodName } from './FoodAmountFields'
 
 interface Props {
   open: boolean
@@ -47,13 +46,18 @@ export default function IngredientPicker({ open, onClose, onSelect, excludeUuid 
   return (
     <Dialog open={open} onOpenChange={o => !o && handleClose()}>
       <DialogContent className="max-w-sm p-0 gap-0">
-        <DialogHeader className="p-5 pb-3 text-left">
-          <DialogTitle>Add an ingredient</DialogTitle>
+        <DialogHeader className="p-4 pb-2">
+          <DialogTitle>Add Ingredient</DialogTitle>
         </DialogHeader>
 
         {selected ? (
-          <div className="flex flex-col gap-4 px-5 pb-5">
-            <FoodName food={selected} />
+          <div className="px-4 pb-4 flex flex-col gap-4">
+            <div className="rounded-md bg-muted p-3">
+              <p className="font-medium text-sm">{selected.name}</p>
+              <p className="text-xs text-muted-foreground mt-0.5">
+                {selected.kcalPerServing} cal per {selected.servingSize}{selected.servingUnit}
+              </p>
+            </div>
             <div className="flex flex-col gap-2">
               <Label>Amount (g)</Label>
               <NumberStepper
@@ -65,26 +69,26 @@ export default function IngredientPicker({ open, onClose, onSelect, excludeUuid 
                 placeholder="100"
               />
               {selected.servingUnit !== 'g' && selected.servingUnit !== 'ml' && (
-                <p className="text-sm text-amber-700 dark:text-amber-400/80">
+                <p className="text-[0.6875rem] text-amber-700 dark:text-amber-400/80">
                   This source is per {selected.servingUnit}, not grams. Grams will be treated as servings of the source.
                 </p>
               )}
             </div>
             <div className="flex gap-2">
-              <Button variant="secondary" className="flex-1" onClick={() => setSelected(null)}>Back</Button>
+              <Button variant="outline" className="flex-1" onClick={() => setSelected(null)}>Back</Button>
               <Button className="flex-1" onClick={handleAdd}>Add</Button>
             </div>
           </div>
         ) : (
           <>
-            <div className="px-5 pb-2">
+            <div className="px-4 pb-2">
               <div className="relative">
-                <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" />
+                <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
                 <Input
                   placeholder="Search foods…"
                   value={query}
                   onChange={e => setQuery(e.target.value)}
-                  className="pl-11"
+                  className="pl-9"
                   autoFocus
                 />
               </div>
@@ -101,11 +105,11 @@ export default function IngredientPicker({ open, onClose, onSelect, excludeUuid 
                       setSelected(food)
                       setGrams(String(food.servingSize))
                     }}
-                    className="press-row w-full rounded-xl px-3 py-2 text-left"
+                    className="w-full text-left px-3 py-2.5 rounded-md transition-colors hover:bg-accent"
                   >
-                    <p className="truncate font-medium">{food.name}</p>
-                    <p className="text-sm text-muted-foreground">
-                      {food.kcalPerServing} kcal per {food.servingSize} {food.servingUnit}
+                    <p className="text-sm truncate">{food.name}</p>
+                    <p className="text-xs text-muted-foreground">
+                      {food.kcalPerServing} cal / {food.servingSize}{food.servingUnit}
                     </p>
                   </button>
                 ))}

@@ -1,6 +1,6 @@
 import { Pause, Play, SkipBack, SkipForward } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import Peak from '@/components/Peak'
+import Peak from './Peak'
 import SectionHeader from '@/components/SectionHeader'
 import type { Exercise } from '@/types'
 import { extraOn } from '@/features/settings/extras'
@@ -97,7 +97,7 @@ export default function StretchSession({ onShowInfo, onFinish }: Props) {
       {upNext.length > 0 && (
         <section className="flex flex-col gap-3">
           <SectionHeader>Up next</SectionHeader>
-          <div className="rows rounded-3xl bg-card">
+          <div className="rows overflow-hidden rounded-3xl bg-card">
             {upNext.map(({ block: b, i }) => (
               <button
                 key={`${b.exercise.uuid}-${i}`}

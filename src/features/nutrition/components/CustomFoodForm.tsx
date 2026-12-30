@@ -11,7 +11,6 @@ import { useFoods } from '../hooks/useFoods'
 import { macrosFromIngredients, totalGrams } from '@/lib/macroCalc'
 import IngredientRow from './IngredientRow'
 import IngredientPicker from './IngredientPicker'
-import { MacroTotals } from './FoodAmountFields'
 import type { Food, FoodIngredient } from '@/types'
 import { cn } from '@/lib/utils'
 import { normalUnit } from '../foodAmount'
@@ -52,7 +51,8 @@ export default function CustomFoodForm({ initialName = '', onSuccess, onCancel }
         size="sm"
         value={mode}
         onChange={setMode}
-        options={[{ value: 'direct', label: 'From a label' }, { value: 'recipe', label: 'From ingredients' }]}
+        options={[{ value: 'direct', label: 'Direct' }, { value: 'recipe', label: 'Recipe' }]}
+        className="bg-secondary"
       />
       {mode === 'direct'
         ? <DirectForm initialName={initialName} onSuccess={onSuccess} onCancel={onCancel} addCustomFood={addCustomFood} />
@@ -86,7 +86,7 @@ function DirectForm({
       <div className="flex flex-col gap-1">
         <Label>Name</Label>
         <Input {...register('name')} placeholder="e.g. My Protein Shake" />
-        {errors.name && <p className="text-sm text-destructive">{errors.name.message}</p>}
+        {errors.name && <p className="text-xs text-destructive">{errors.name.message}</p>}
       </div>
 
       <div className="grid grid-cols-2 gap-3">
@@ -100,7 +100,7 @@ function DirectForm({
               placeholder={field === 'kcalPerServing' ? undefined : '0'}
               {...register(field, field === 'kcalPerServing' ? { valueAsNumber: true } : { setValueAs: blankIsZero })}
             />
-            {errors[field] && <p className="text-sm text-destructive">{errors[field].message}</p>}
+            {errors[field] && <p className="text-xs text-destructive">{errors[field].message}</p>}
           </div>
         ))}
       </div>
@@ -109,12 +109,12 @@ function DirectForm({
         <div className="flex flex-col gap-1">
           <Label>Serving size</Label>
           <Input type="number" inputMode="decimal" {...register('servingSize', { valueAsNumber: true })} />
-          {errors.servingSize && <p className="text-sm text-destructive">{errors.servingSize.message}</p>}
+          {errors.servingSize && <p className="text-xs text-destructive">{errors.servingSize.message}</p>}
         </div>
         <div className="flex flex-col gap-1">
           <Label>Unit</Label>
           <Input {...register('servingUnit')} placeholder="g / oz / piece" />
-          {errors.servingUnit && <p className="text-sm text-destructive">{errors.servingUnit.message}</p>}
+          {errors.servingUnit && <p className="text-xs text-destructive">{errors.servingUnit.message}</p>}
         </div>
       </div>
       <div className="-mt-1 flex flex-wrap gap-1.5" role="group" aria-label="Unit">
@@ -125,8 +125,8 @@ function DirectForm({
             aria-pressed={unit === u}
             onClick={() => setValue('servingUnit', u, { shouldValidate: true })}
             className={cn(
-              'h-9 rounded-full px-3.5 text-sm font-medium transition-colors',
-              unit === u ? 'picked' : 'bg-secondary text-foreground/80',
+              'h-8 rounded-full px-3 text-xs font-medium transition-colors',
+              unit === u ? 'bg-foreground text-background' : 'bg-secondary text-muted-foreground',
             )}
           >
             {u}
@@ -135,7 +135,7 @@ function DirectForm({
       </div>
 
       <div className="flex gap-2 mt-1">
-        <Button type="button" variant="secondary" className="flex-1" onClick={onCancel}>Cancel</Button>
+        <Button type="button" variant="outline" className="flex-1" onClick={onCancel}>Cancel</Button>
         <Button type="submit" className="flex-1" disabled={isSubmitting}>Save</Button>
       </div>
     </form>
@@ -211,15 +211,23 @@ function RecipeForm({
       <div className="flex flex-col gap-1">
         <div className="flex items-center justify-between">
           <Label>Ingredients</Label>
-          <button type="button" onClick={() => setPickerOpen(true)} className="eyebrow -my-2 flex h-11 items-center gap-1 text-primary">
-            <Plus size={16} /> Add
-          </button>
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            className="gap-1 h-7 text-xs"
+            onClick={() => setPickerOpen(true)}
+          >
+            <Plus size={12} /> Add
+          </Button>
         </div>
 
         {ingredients.length === 0 ? (
-          <p className="py-2 text-sm text-muted-foreground">None yet. Add what goes in it, and its numbers follow.</p>
+          <p className="text-xs text-muted-foreground py-3 text-center border border-dashed border-border rounded-md">
+            No ingredients yet
+          </p>
         ) : (
-          <div className="divide-y divide-foreground/[0.07]">
+          <div className="flex flex-col rounded-md border border-border">
             {ingredients.map((ing, idx) => (
               <IngredientRow
                 key={`${ing.foodUuid}-${idx}`}
@@ -234,14 +242,21 @@ function RecipeForm({
       </div>
 
       {ingredients.length > 0 && (
-        <div>
-          <p className="mb-1 text-sm text-muted-foreground">In all, {Math.round(totalG)} g</p>
-          <MacroTotals {...totals} />
+        <div className="text-xs bg-muted/50 rounded p-2 flex flex-col gap-1">
+          <div className="flex justify-between text-muted-foreground">
+            <span>Total: {Math.round(totalG)} g</span>
+            <span><span className="text-foreground font-medium">{totals.kcal}</span> cal</span>
+          </div>
+          <div className="flex justify-between text-muted-foreground">
+            <span>P <span className="text-foreground font-medium">{totals.protein}</span> g</span>
+            <span>C <span className="text-foreground font-medium">{totals.carbs}</span> g</span>
+            <span>F <span className="text-foreground font-medium">{totals.fat}</span> g</span>
+          </div>
         </div>
       )}
 
       <div className="flex gap-2 mt-1">
-        <Button type="button" variant="secondary" className="flex-1" onClick={onCancel}>Cancel</Button>
+        <Button type="button" variant="outline" className="flex-1" onClick={onCancel}>Cancel</Button>
         <Button type="button" className="flex-1" onClick={handleSave} disabled={!canSave || saving}>
           Save
         </Button>

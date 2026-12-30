@@ -18,5 +18,5 @@ export default function GoalsPrompt({ settings, today }: { settings: Settings; t
   // Switched on by hand before any were set, the goals card offers the same thing (GoalsCard)
   const cardOffers = homeWidgetsFrom(settings).includes('goals') && !goalsFrom(settings.look?.goals)
   if (!goalSeason(today) || set || seen === String(year) || cardOffers) return null
-  return <NewsLink Icon={Flag} title={`Set goals for ${year}`} to="/home?goals=1" replace onDismiss={() => markSeen(String(year))} />
+  return <NewsLink Icon={Flag} title={`Set goals for ${year}`} detail="Up to three, with your pace" to="/home?goals=1" replace onDismiss={() => markSeen(String(year))} />
 }

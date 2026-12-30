@@ -1,4 +1,4 @@
-import Peak from '@/components/Peak'
+import Peak from './Peak'
 
 /** A workout with nothing in it yet. */
 export default function EmptyWorkout() {

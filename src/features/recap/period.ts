@@ -4,10 +4,10 @@ import { toDateStr, weekDates } from '@/lib/date'
 /** What a recap covers: a Mon–Sun week, a calendar month or a calendar year. */
 export type RecapPeriod = 'week' | 'month' | 'year'
 
-export const PERIODS: { value: RecapPeriod; label: string }[] = [
-  { value: 'week', label: 'Week' },
-  { value: 'month', label: 'Month' },
-  { value: 'year', label: 'Year' },
+export const PERIODS: { value: RecapPeriod; label: string; title: string }[] = [
+  { value: 'week', label: 'Week', title: 'Weekly recap' },
+  { value: 'month', label: 'Month', title: 'Monthly recap' },
+  { value: 'year', label: 'Year', title: 'Yearly recap' },
 ]
 
 export function isRecapPeriod(v: string | null): v is RecapPeriod {

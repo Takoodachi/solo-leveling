@@ -1,15 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { addDays, format, parseISO, subDays } from 'date-fns'
-import { Trash2 } from 'lucide-react'
+import { Plus, Trash2 } from 'lucide-react'
 import FullScreen from '@/components/FullScreen'
 import PageHeader from '@/components/PageHeader'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import DatePicker from '@/components/DatePicker'
-import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, Tooltip, ReferenceLine } from 'recharts'
-import { axisTick, axisWidth, dayLabel, lineCursor, ridge, scrub, tooltipStyle } from '@/features/analytics/chartStyles'
+import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, ReferenceLine } from 'recharts'
+import { axisTick, tooltipStyle, dayLabel, scrub, lineCursor } from '@/features/analytics/chartStyles'
 import { useBodyMetrics } from './useBodyMetrics'
 import { today, formatShortDate, toDateStr } from '@/lib/date'
 import { goalProjection, weightSlope, withTrend, type GoalProjection } from '@/lib/weightTrend'
@@ -78,18 +78,25 @@ export default function WeightLogPage() {
   const toGoal = goal != null && trendNow != null ? goalProjection(trendNow, goal, slope) : null
 
   return (
-    <FullScreen className="flex flex-col gap-8">
+    <FullScreen className="flex flex-col gap-4">
       <PageHeader back="/analytics" title="Body weight" />
 
       {latest && (
-        <div>
-          <p className="font-heading text-4xl font-bold tracking-tight">{bodyWeight(latest.weightKg, unit)} <span className="text-lg font-semibold tracking-normal text-muted-foreground">{unit}</span></p>
-          <p className="text-muted-foreground">
-            {formatShortDate(latest.date)}
-            {trendNow != null && points.length > 1 && <>, trend {inUnit(trendNow, unit).toFixed(1)} {unit}, <span className="lowercase">{slope != null ? pace(slope * 7, unit) : 'pace after a week of weigh-ins'}</span></>}
-          </p>
+        <div className="grid grid-cols-2 gap-3 rounded-3xl bg-card p-4">
+          <div>
+            <p className="text-xs text-muted-foreground">Latest</p>
+            <p className="text-3xl font-bold">{bodyWeight(latest.weightKg, unit)} <span className="text-lg font-normal text-muted-foreground">{unit}</span></p>
+            <p className="text-xs text-muted-foreground mt-0.5">{formatShortDate(latest.date)}</p>
+          </div>
+          {trendNow != null && points.length > 1 && (
+            <div>
+              <p className="text-xs text-muted-foreground">Trend</p>
+              <p className="text-3xl font-bold">{inUnit(trendNow, unit).toFixed(1)} <span className="text-lg font-normal text-muted-foreground">{unit}</span></p>
+              <p className="text-xs text-muted-foreground mt-0.5">{slope != null ? pace(slope * 7, unit) : 'Pace after a week of weigh-ins'}</p>
+            </div>
+          )}
           {toGoal && goal != null && (
-            <p className="mt-2 text-sm text-muted-foreground">
+            <p className="col-span-2 border-t border-border pt-3 text-sm text-muted-foreground">
               <span className="font-semibold text-foreground">Goal {bodyText(goal, unit)}.</span> {goalLine(toGoal, slope != null, unit, now)}
             </p>
           )}
@@ -97,8 +104,8 @@ export default function WeightLogPage() {
       )}
 
       {/* Log weight */}
-      <section className="flex flex-col gap-3">
-        <h2 className="text-lg font-bold">Log weight</h2>
+      <div className="flex flex-col gap-3 rounded-3xl bg-card p-4">
+        <h2 className="font-semibold">Log weight</h2>
         <div className="grid grid-cols-[3fr_2fr] gap-3">
           <div className="flex flex-col gap-1">
             <Label htmlFor="weight-date">Date</Label>
@@ -117,53 +124,66 @@ export default function WeightLogPage() {
             />
           </div>
         </div>
-        <Button onClick={handleSave} disabled={saving || !weight}>Log weight</Button>
-      </section>
+        <Button onClick={handleSave} disabled={saving || !weight} className="gap-2">
+          <Plus size={16} />
+          Save
+        </Button>
+      </div>
 
       {/* Chart: the weigh-ins as dots, the trend as the line */}
       {chartData.length > 1 && (
-        <section>
-          <h2 className="text-lg font-bold">Trend</h2>
-          <p className="mb-3 text-sm text-muted-foreground">
-            The scale swings from day to day with water and food. The line is the same weigh-ins with those swings smoothed out.
-          </p>
-          <ResponsiveContainer width="100%" height={190}>
-            <AreaChart data={chartData} margin={{ top: 6, right: 6, left: -8, bottom: 0 }}>
+        <div className="rounded-3xl bg-card p-4">
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <h2 className="font-semibold">Weigh-ins and trend</h2>
+            <p className="flex items-center gap-3 text-[0.6875rem] text-muted-foreground">
+              <span className="flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-muted-foreground" /> Weigh-in</span>
+              <span className="flex items-center gap-1.5"><span className="h-0.5 w-4 rounded-full bg-primary" /> Trend</span>
+            </p>
+          </div>
+          <ResponsiveContainer width="100%" height={170}>
+            <LineChart data={chartData} margin={{ top: 6, right: 6, left: 0, bottom: 0 }}>
               <XAxis dataKey="label" tick={axisTick} tickLine={false} axisLine={false} interval="preserveStartEnd" />
-              <YAxis tick={axisTick} tickLine={false} axisLine={false} domain={['auto', 'auto']} width={axisWidth(2.5)} />
+              <YAxis tick={axisTick} tickLine={false} axisLine={false} domain={['auto', 'auto']} width={36} />
               <Tooltip {...scrub} cursor={lineCursor} contentStyle={tooltipStyle} labelFormatter={dayLabel} formatter={(v, key) => [`${v} ${unit}`, key === 'trend' ? 'Trend' : 'Weigh-in']} />
-              <Area {...ridge} dataKey="trend" />
-              <Area dataKey="weight" stroke="none" fill="none" dot={{ r: 2.5, fill: 'hsl(var(--muted-foreground))', fillOpacity: 1, strokeWidth: 0 }} activeDot={{ r: 4 }} isAnimationActive={false} />
+              <Line type="monotone" dataKey="weight" stroke="none" dot={{ r: 2.5, fill: 'hsl(var(--muted-foreground))', strokeWidth: 0 }} activeDot={{ r: 4 }} isAnimationActive={false} />
+              <Line type="monotone" dataKey="trend" stroke="hsl(var(--primary))" strokeWidth={2} dot={false} />
               {/* The goal, dashed; its label on the side facing the weigh-ins, clear of the dates and the top edge */}
-              {goal != null && <ReferenceLine y={bodyWeight(goal, unit)} ifOverflow="extendDomain" stroke="hsl(var(--foreground))" strokeDasharray="4 4" label={{ value: `Goal ${bodyText(goal, unit)}`, position: goal < (trendNow ?? goal) ? 'insideBottomRight' : 'insideTopRight', fontSize: '0.75rem', fill: 'hsl(var(--foreground))' }} />}
-            </AreaChart>
+              {goal != null && <ReferenceLine y={bodyWeight(goal, unit)} ifOverflow="extendDomain" stroke="hsl(var(--foreground))" strokeDasharray="4 4" label={{ value: `Goal ${bodyText(goal, unit)}`, position: goal < (trendNow ?? goal) ? 'insideBottomRight' : 'insideTopRight', fontSize: '0.625rem', fill: 'hsl(var(--foreground))' }} />}
+            </LineChart>
           </ResponsiveContainer>
-        </section>
+          <p className="mt-2 text-xs text-muted-foreground">
+            The scale swings from day to day with water and food. The trend is the same weigh-ins with those swings smoothed out.
+          </p>
+        </div>
       )}
 
-      <section>
-        <h2 className="mb-3 text-lg font-bold">History</h2>
-        {metrics.length === 0
-          ? <p className="text-muted-foreground">Your weigh-ins will be listed here.</p>
-          : (
-            <ul className="rows rounded-3xl bg-card">
-              {metrics.map(m => (
-                <li key={m.uuid} className="flex min-h-12 items-center gap-1">
-                  <span className="flex-1">{formatShortDate(m.date)}</span>
-                  <span className="font-semibold tabular-nums">{bodyText(m.weightKg, unit)}</span>
+      {/* History list */}
+      <div className="flex flex-col gap-2">
+        <h2 className="text-lg font-semibold">History</h2>
+        {metrics.length === 0 && (
+          <p className="text-sm text-muted-foreground text-center py-4">No entries yet</p>
+        )}
+        {metrics.length > 0 && (
+          <div className="rounded-3xl bg-card px-4">
+            {metrics.map(m => (
+              <div key={m.uuid} className="flex items-center justify-between border-b border-border last:border-0">
+                <span className="text-sm">{formatShortDate(m.date)}</span>
+                <div className="flex items-center gap-1">
+                  <span className="text-sm font-medium">{bodyText(m.weightKg, unit)}</span>
                   <button
                     type="button"
                     onClick={() => void deleteMetric(m)}
-                    className="press -mr-3 flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground hover:text-destructive"
+                    className="-mr-3 flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-destructive"
                     aria-label={`Delete ${formatShortDate(m.date)}`}
                   >
                     <Trash2 size={16} />
                   </button>
-                </li>
-              ))}
-            </ul>
-          )}
-      </section>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
     </FullScreen>
   )
 }

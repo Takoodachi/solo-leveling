@@ -1,13 +1,17 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 
-/** Tint an element in the accent for a moment, so it's clear what a link landed on. */
+/** Pulse the accent around an element so it's clear what a link landed on. */
 function flash(el: HTMLElement) {
   const primary = getComputedStyle(document.documentElement).getPropertyValue('--primary').trim()
   if (!primary || typeof el.animate !== 'function') return
-  const tint = `hsl(${primary} / 0.28)`
-  const borderRadius = 'calc(0.75rem * var(--round))'
-  el.animate([{ backgroundColor: tint, boxShadow: `0 0 0 6px ${tint}`, borderRadius }, { borderRadius }], { duration: 1800, easing: 'ease-out' })
+  el.animate(
+    [
+      { boxShadow: `0 0 0 2px hsl(${primary} / 0.9)`, borderRadius: 'calc(1.5rem * var(--round))' },
+      { boxShadow: `0 0 0 2px hsl(${primary} / 0)`, borderRadius: 'calc(1.5rem * var(--round))' },
+    ],
+    { duration: 1600, easing: 'ease-out' },
+  )
 }
 
 /**

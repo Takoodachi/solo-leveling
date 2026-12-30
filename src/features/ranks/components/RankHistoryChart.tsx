@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts'
+import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts'
 import { formatShortDate } from '@/lib/date'
 import ChartCard from '@/features/analytics/components/ChartCard'
-import { axisTick, axisWidth, dayLabel, lineCursor, ridge, scrub, tooltipStyle } from '@/features/analytics/chartStyles'
+import { tooltipStyle, axisTick, dayLabel, scrub, lineCursor } from '@/features/analytics/chartStyles'
 import { rankHistory } from '../computeRanks'
 import { MUSCLE_GROUPS, type MuscleGroup } from '../standards'
 import { TIERS, rankFor } from '../tiers'
@@ -33,21 +33,21 @@ export default function RankHistoryChart() {
   const ticks = TIERS.map(t => t.min).filter(v => v >= lo && v <= hi)
 
   return (
-    <ChartCard id="rank-progress" title="Rank progress" subtitle={`Rating at the end of each week, last ${WEEKS} weeks`}>
+    <ChartCard id="rank-progress" title="Rank progress" subtitle={`Rating at the end of each week · last ${WEEKS} weeks`}>
       <div className="no-scrollbar -mx-5 mb-4 flex gap-2 overflow-x-auto px-5">
         {SERIES.map(s => (
           <button
             key={s.key}
             type="button"
             onClick={() => setSeries(s.key)}
-            className={`h-9 shrink-0 rounded-full px-3.5 text-sm font-medium ${s.key === series ? 'picked' : 'bg-secondary text-foreground/80'}`}
+            className={`h-9 shrink-0 rounded-full px-3.5 text-sm font-medium ${s.key === series ? 'bg-foreground text-background' : 'bg-secondary text-foreground/80'}`}
           >
             {s.label}
           </button>
         ))}
       </div>
       {values.length === 0 ? (
-        <p className="text-muted-foreground">
+        <p className="py-10 text-center text-sm text-muted-foreground">
           {series === 'overall'
             ? 'Your overall rank will chart here once three muscle groups are ranked.'
             : series === 'running' ? 'Log a run of 5 km or more to start this line.' : 'Rank a lift in this group to start its line.'}
@@ -55,7 +55,7 @@ export default function RankHistoryChart() {
       ) : (
         <div className="h-52">
           <ResponsiveContainer width="100%" height="100%">
-            <AreaChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
+            <LineChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
               <CartesianGrid vertical={false} stroke="hsl(var(--border))" strokeDasharray="3 5" />
               <XAxis dataKey="label" tick={axisTick} axisLine={false} tickLine={false} interval="preserveStartEnd" />
               <YAxis
@@ -64,7 +64,7 @@ export default function RankHistoryChart() {
                 tick={axisTick}
                 axisLine={false}
                 tickLine={false}
-                width={axisWidth(4.25)}
+                width={62}
                 tickFormatter={v => TIERS.find(t => t.min === v)?.name ?? String(v)}
               />
               <Tooltip
@@ -74,11 +74,19 @@ export default function RankHistoryChart() {
                 labelFormatter={(l, p) => `Week ending ${dayLabel(l, p)}`}
                 formatter={v => {
                   const n = Number(v)
-                  return [`${n}, ${rankFor(n).label}`, SERIES.find(s => s.key === series)?.label ?? '']
+                  return [`${n} pts · ${rankFor(n).label}`, SERIES.find(s => s.key === series)?.label ?? '']
                 }}
               />
-              <Area {...ridge} dataKey="value" dot={{ r: 3, fill: 'hsl(var(--primary))', fillOpacity: 1, strokeWidth: 0 }} activeDot={{ r: 5 }} connectNulls={false} />
-            </AreaChart>
+              <Line
+                type="monotone"
+                dataKey="value"
+                stroke="hsl(var(--primary))"
+                strokeWidth={2}
+                dot={{ r: 4, fill: 'hsl(var(--primary))', stroke: 'hsl(var(--card))', strokeWidth: 2 }}
+                activeDot={{ r: 5 }}
+                connectNulls={false}
+              />
+            </LineChart>
           </ResponsiveContainer>
         </div>
       )}

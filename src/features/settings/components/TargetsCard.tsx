@@ -11,13 +11,16 @@ export default function TargetsCard() {
   const unit = useUnits(s => s.weight)
 
   return (
-    <>
-      <TargetForm />
-      <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-4">
+      <div className="rounded-3xl bg-card p-5">
+        <TargetForm />
+      </div>
+
+      <div className="flex flex-col gap-4 rounded-3xl bg-card p-5">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <Label>Subtract step calories</Label>
-            <p className="mt-0.5 text-sm text-muted-foreground">
+            <Label className="text-sm">Subtract step calories</Label>
+            <p className="mt-0.5 text-xs text-muted-foreground">
               What your steps burn comes off the calories you ate, worked out from your weight and height ({bodyText(AVERAGE_BODY_KG, unit)} until you log a weight).
               Carbs and fat targets grow to match; protein stays. Workouts aren’t counted.
             </p>
@@ -26,15 +29,15 @@ export default function TargetsCard() {
         </div>
         <div className="flex items-start justify-between gap-3">
           <div>
-            <Label>More carbs on workout days</Label>
-            <p className="mt-0.5 text-sm text-muted-foreground">
+            <Label className="text-sm">More carbs on workout days</Label>
+            <p className="mt-0.5 text-xs text-muted-foreground">
               On days your plan has a workout, carbs take the place of some fat, and rest days give it back. Every day keeps its calories, and the week its carbs.
             </p>
           </div>
           <Switch checked={settings?.trainingDayCarbs !== false} onCheckedChange={v => void updateSettings({ trainingDayCarbs: v })} aria-label="More carbs on workout days" />
         </div>
         <div className="flex flex-col gap-1.5">
-          <Label>Daily step goal</Label>
+          <Label className="text-xs text-muted-foreground">Daily step goal</Label>
           <NumberStepper
             value={String(settings?.dailyStepGoal ?? DEFAULT_STEP_GOAL)}
             step={500}
@@ -45,6 +48,6 @@ export default function TargetsCard() {
           />
         </div>
       </div>
-    </>
+    </div>
   )
 }

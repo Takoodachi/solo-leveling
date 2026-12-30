@@ -13,11 +13,11 @@ const pill = 'flex h-11 items-center gap-2 rounded-xl bg-secondary px-3 text-sm 
 /** One reminder: its switch and, once on, its time (and for workouts and stretching, which days). */
 export default function ReminderRow({ def, pref, onChange }: Props) {
   return (
-    <div>
-      <div className="flex items-center gap-4">
+    <div className="border-b border-foreground/5 py-3 last:border-0">
+      <div className="flex items-center gap-3">
         <div className="min-w-0 flex-1">
           <p className="font-medium">{def.label}</p>
-          <p className="text-sm text-muted-foreground">{def.description}</p>
+          <p className="text-xs text-muted-foreground">{def.description}</p>
         </div>
         <Switch checked={pref.on} onCheckedChange={on => onChange({ ...pref, on })} aria-label={`${def.label} reminder`} />
       </div>

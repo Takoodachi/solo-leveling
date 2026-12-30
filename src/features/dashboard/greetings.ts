@@ -67,7 +67,6 @@ function shuffled(round: number): number[] {
 
 /** The greeting for a day (YYYY-MM-DD), with the name filled in. */
 export function greetingFor(date: string, name: string): Greeting {
-  if (date.endsWith('-01-01')) return { text: name ? `Happy New Year, ${name}` : 'Happy New Year' }
   const n = GREETINGS.length
   const day = differenceInCalendarDays(parseISO(date), EPOCH)
   const round = Math.floor(day / n)

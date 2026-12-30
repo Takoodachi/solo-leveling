@@ -41,34 +41,34 @@ export default function Highlights({ entries, canHighFive }: { entries: Leaderbo
     .filter((h, i) => i < MAX || (h.who.me && fromFriends(h.key).length > 0))
 
   if (items.length === 0) {
-    return <p className="text-muted-foreground">New bests from the last two weeks show up here.</p>
+    return <p className="rounded-3xl bg-card p-5 text-sm text-muted-foreground">New bests from the last two weeks show up here.</p>
   }
 
   return (
-    <ul className="rows rounded-3xl bg-card">
+    <ul className="flex flex-col divide-y divide-foreground/5 rounded-3xl bg-card px-4">
       {items.map((h, i) => {
         const rank = rankFor(h.rating)
         const senders = h.who.me ? fromFriends(h.key) : []
         const given = !!fives?.some(f => f.from === userId && f.to === h.who.userId && f.key === h.key)
         return (
           <li key={`${h.who.userId}-${h.name}-${i}`} className="flex items-center gap-1">
-            <Link to={profileLink(h.who)} className="press flex min-w-0 flex-1 items-center gap-3 py-3">
+            <Link to={profileLink(h.who)} className="press-row -ml-2 flex min-w-0 flex-1 items-center gap-3 rounded-2xl py-3 pl-2">
               <RankBadge tier={rank.tier.key} division={rank.division} size={34} />
               <span className="min-w-0 flex-1">
-                <span className="block leading-snug">
-                  <b>{h.who.me ? 'You' : h.who.name}</b>, {h.name}
+                <span className="block truncate text-sm">
+                  <b>{h.who.me ? 'You' : h.who.name}</b> · {h.name}
                 </span>
-                <span className="block text-sm text-muted-foreground">
-                  {h.kind === 'lift' ? sharedSetText(h.set, h.detail, unit) : h.detail}, <span style={{ color: ink(rank.tier.color) }}>{rank.label}</span>
+                <span className="block truncate text-xs text-muted-foreground">
+                  {h.kind === 'lift' ? sharedSetText(h.set, h.detail, unit) : h.detail} · <span style={{ color: ink(rank.tier.color) }}>{rank.label}</span>
                 </span>
                 {senders.length > 0 && (
-                  <span className="mt-0.5 flex items-center gap-1 text-sm text-primary">
+                  <span className="mt-0.5 flex items-center gap-1 text-xs text-primary">
                     <Hand size={12} strokeWidth={2.5} className="shrink-0" aria-hidden="true" />
                     <span className="truncate">High-fived by {joinNames(senders)}</span>
                   </span>
                 )}
               </span>
-              <span className="shrink-0 text-sm text-muted-foreground">{ago(h.date, now)}</span>
+              <span className="shrink-0 text-xs text-muted-foreground">{ago(h.date, now)}</span>
             </Link>
             {!h.who.me && canHighFive && fives && (
               <button
@@ -81,7 +81,7 @@ export default function Highlights({ entries, canHighFive }: { entries: Leaderbo
                 }}
                 className="-mr-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full"
               >
-                <span className={cn('flex h-9 w-9 items-center justify-center rounded-full transition-colors', given ? 'picked animate-pop !text-primary' : 'text-muted-foreground hover:bg-accent')}>
+                <span className={cn('flex h-9 w-9 items-center justify-center rounded-full transition-colors', given ? 'animate-pop bg-primary/15 text-primary' : 'text-muted-foreground hover:bg-accent')}>
                   <Hand size={20} strokeWidth={given ? 2.25 : 2} />
                 </span>
               </button>

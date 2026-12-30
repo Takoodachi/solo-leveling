@@ -79,7 +79,7 @@ export default function LiftPicker({ lifts, selectedId, onSelect }: Props) {
               onClick={() => onSelect(exercise.uuid)}
               className={cn(
                 'h-9 shrink-0 rounded-full px-3.5 text-sm font-medium',
-                exercise.uuid === selectedId ? 'picked' : 'bg-secondary text-foreground/80',
+                exercise.uuid === selectedId ? 'bg-foreground text-background' : 'bg-secondary text-foreground/80',
               )}
             >
               {exercise.name}

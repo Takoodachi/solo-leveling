@@ -1,5 +1,6 @@
 import { Check } from 'lucide-react'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet'
+import { cn } from '@/lib/utils'
 import { musicAppsHere, type MusicApp } from '../music'
 
 interface Props {
@@ -14,19 +15,18 @@ interface Props {
 export default function MusicAppSheet({ open, onOpenChange, current, onPick }: Props) {
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side="bottom" className="max-h-[90dvh] overflow-y-auto">
+      <SheetContent side="bottom" className="max-h-[90dvh] overflow-y-auto px-4">
         <SheetHeader className="text-left">
-          <SheetTitle>Your music app</SheetTitle>
-          <SheetDescription>The music button on the workout screen opens it. Change it any time in Settings, under Workouts.</SheetDescription>
+          <SheetTitle className="text-xl">Your music app</SheetTitle>
+          <SheetDescription>The music button on the workout screen opens it. Change it any time in Settings → Workouts.</SheetDescription>
         </SheetHeader>
-        <div className="rows -mx-5 mt-3">
+        <div className="flex flex-col gap-1 pb-safe pt-3 work:rows work:-mx-5 work:mt-3 work:gap-0 work:py-0">
           {musicAppsHere().map(app => (
             <button
               key={app.id}
               type="button"
               onClick={() => onPick(app)}
-              aria-pressed={app.id === current}
-              className="press-row flex min-h-14 w-full items-center justify-between text-left"
+              className={cn('flex min-h-12 items-center justify-between rounded-2xl px-4 text-left transition-colors hover:bg-accent work:min-h-14 work:rounded-none work:px-5 work:hover:bg-transparent', app.id === current && 'bg-accent work:bg-transparent')}
             >
               <span className="font-medium">{app.name}</span>
               {app.id === current && <Check size={18} className="text-primary" />}

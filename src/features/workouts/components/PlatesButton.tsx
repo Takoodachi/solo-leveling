@@ -77,8 +77,8 @@ function Calculator({ unit, initial }: { unit: WeightUnit; initial: string }) {
         <span className="shrink-0 text-muted-foreground">{unit}</span>
       </label>
       <div className="flex flex-col gap-1.5">
-        <span className="eyebrow">Bar</span>
-        <Segmented size="sm" value={String(bar)} options={BARS[unit].map(b => ({ value: String(b), label: `${b} ${unit}` }))} onChange={chooseBar} />
+        <span className="text-sm font-semibold">Bar</span>
+        <Segmented size="sm" value={String(bar)} options={BARS[unit].map(b => ({ value: String(b), label: `${b} ${unit}` }))} onChange={chooseBar} className="bg-foreground/[0.07]" />
       </div>
 
       <div className="flex min-h-40 flex-col justify-center gap-3">

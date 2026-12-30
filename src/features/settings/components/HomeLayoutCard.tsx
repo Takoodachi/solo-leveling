@@ -1,11 +1,11 @@
 import { useState } from 'react'
-import { ChevronRight } from 'lucide-react'
+import { ChevronRight, LayoutGrid } from 'lucide-react'
 import { Switch } from '@/components/ui/switch'
 import { HOME_WIDGETS, homeWidgetsFrom } from '@/features/dashboard/homeWidgets'
 import CustomizeHomeSheet from '@/features/dashboard/components/CustomizeHomeSheet'
 import { useSettings } from '../hooks/useSettings'
 
-/** Settings: the search on Home and the entry point for choosing the Home cards. */
+/** Settings: the Home search bar and the entry point for choosing the Home cards. */
 export default function HomeLayoutCard() {
   const { settings, updateSettings } = useSettings()
   const [open, setOpen] = useState(false)
@@ -13,21 +13,24 @@ export default function HomeLayoutCard() {
 
   return (
     <>
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-3 rounded-3xl bg-card p-4">
         <div className="min-w-0 flex-1">
-          <p className="font-medium">Search on Home</p>
-          <p className="text-sm text-muted-foreground">The magnifier at the top finds anything in the app.</p>
+          <p className="font-medium">Search bar</p>
+          <p className="text-xs text-muted-foreground">Search for anything in the app from under the greeting on Home.</p>
         </div>
         <Switch
           checked={settings?.showSearch !== false}
           onCheckedChange={v => void updateSettings({ showSearch: v })}
-          aria-label="Show the search on Home"
+          aria-label="Show the search bar on Home"
         />
       </div>
-      <button type="button" onClick={() => setOpen(true)} className="press-row -mx-2 flex min-h-14 items-center gap-3 rounded-xl px-2 text-left">
+      <button type="button" onClick={() => setOpen(true)} className="flex w-full items-center gap-3 rounded-3xl bg-card p-5 text-left">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-primary/15 text-primary">
+          <LayoutGrid size={18} />
+        </span>
         <span className="min-w-0 flex-1">
-          <span className="block font-medium">Cards</span>
-          <span className="block truncate text-sm text-muted-foreground">Pick them and their order: {shown} of {HOME_WIDGETS.length} shown</span>
+          <span className="block font-semibold">Customize Home</span>
+          <span className="block truncate text-sm text-muted-foreground">{shown} of {HOME_WIDGETS.length} cards shown</span>
         </span>
         <ChevronRight size={18} className="shrink-0 text-muted-foreground" />
       </button>

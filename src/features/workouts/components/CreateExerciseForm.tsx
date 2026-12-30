@@ -38,7 +38,7 @@ export default function CreateExerciseForm({ initialName = '', onCreated, onCanc
   }
 
   const chip = (active: boolean) =>
-    cn('h-9 rounded-full px-3.5 text-sm font-medium transition-colors', active ? 'picked' : 'bg-secondary text-foreground/80')
+    cn('h-9 rounded-full px-3.5 text-sm font-medium transition-colors', active ? 'bg-foreground text-background work:picked' : 'bg-secondary text-foreground/80')
 
   return (
     <form onSubmit={submit} className="flex flex-col gap-5">

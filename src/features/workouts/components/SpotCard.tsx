@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { Check, ChevronDown, MoreHorizontal, StickyNote } from 'lucide-react'
 import Collapse from '@/components/Collapse'
-import Peak from '@/components/Peak'
+import Peak from './Peak'
 import { ink } from '@/lib/colors'
 import { cn } from '@/lib/utils'
 import type { WeightUnit } from '@/types'

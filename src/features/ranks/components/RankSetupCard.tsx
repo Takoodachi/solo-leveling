@@ -29,16 +29,16 @@ export default function RankSetupCard({ ranks }: { ranks: RanksSnapshot }) {
   }
 
   return (
-    <section className="flex flex-col gap-5">
+    <section className="flex flex-col gap-4 rounded-3xl bg-card p-5">
       <div>
-        <h2 className="text-lg font-bold">Unlock your ranks</h2>
+        <h2 className="font-semibold">Unlock your ranks</h2>
         <p className="mt-1 text-sm text-muted-foreground">
           Every set is rated against lifters of your sex and bodyweight. You can change these later in Profile.
         </p>
       </div>
       <div className="flex flex-col gap-1.5">
         <Label>Biological sex</Label>
-        <Segmented size="sm" value={sex as Sex} options={[{ value: 'male', label: 'Male' }, { value: 'female', label: 'Female' }]} onChange={setSex} />
+        <Segmented size="sm" value={sex as Sex} options={[{ value: 'male', label: 'Male' }, { value: 'female', label: 'Female' }]} onChange={setSex} className="bg-secondary" />
       </div>
       {ranks.bodyKg == null && (
         <div className="flex flex-col gap-1.5">

@@ -28,7 +28,7 @@ export default function RegionDetail({ region, best, suggest = true }: Props) {
   }, [key])
 
   if (!region) {
-    return <p className="text-center text-sm text-muted-foreground">Tap a muscle to see its rank.</p>
+    return <p className="rounded-3xl bg-card p-4 text-center text-sm text-muted-foreground">Tap a muscle to see its rank.</p>
   }
 
   const group = MUSCLE_GROUPS.find(g => g.key === region.group)?.label
@@ -39,19 +39,19 @@ export default function RegionDetail({ region, best, suggest = true }: Props) {
 
   return (
     // scroll-mb-28: scrolled to, it stops clear of the bottom bar
-    <div ref={card} className="scroll-mb-28 rounded-3xl bg-card px-5 py-4">
+    <div ref={card} className="scroll-mb-28 rounded-3xl bg-card p-4">
       <div className="flex items-center gap-3">
         <RankBadge tier={region.rank?.tier.key ?? 'wood'} division={region.rank?.division} size={52} locked={!region.rank} />
         <div className="min-w-0 flex-1">
           <p className="flex items-baseline justify-between gap-2">
             <span className="truncate font-semibold">{region.label}</span>
-            <span className="shrink-0 text-sm text-muted-foreground">{group}</span>
+            <span className="shrink-0 text-xs text-muted-foreground">{group}</span>
           </p>
           {region.rank ? (
             <>
               <p className="text-sm">
                 <span className="font-semibold" style={{ color: ink(region.rank.tier.color) }}>{region.rank.label}</span>
-                <span className="text-muted-foreground">, {region.rank.rating} points</span>
+                <span className="text-muted-foreground"> · {region.rank.rating} pts</span>
               </p>
               <RankProgress rank={region.rank} className="mt-2" />
             </>
@@ -63,15 +63,15 @@ export default function RegionDetail({ region, best, suggest = true }: Props) {
         </div>
       </div>
       {region.rank && region.topLift && (
-        <div className="mt-3 flex items-end justify-between gap-3 border-t border-foreground/[0.08] pt-3">
+        <div className="mt-3 flex items-end justify-between gap-3 border-t border-foreground/10 pt-3">
           <div className="min-w-0">
-            <p className="text-sm text-muted-foreground">Ranked by</p>
-            <p className="truncate font-semibold">{region.topLift}</p>
+            <p className="text-xs text-muted-foreground">Ranked by</p>
+            <p className="truncate text-sm font-semibold">{region.topLift}</p>
           </div>
           {best && (
             <div className="shrink-0 text-right">
               <p className="font-semibold tabular-nums">{best.set}</p>
-              <p className="text-sm text-muted-foreground">{region.topLift === RUNNING_SOURCE ? 'Best run' : 'Best set'}, {formatShortDate(best.date)}</p>
+              <p className="text-xs text-muted-foreground">{region.topLift === RUNNING_SOURCE ? 'Best run' : 'Best set'} · {formatShortDate(best.date)}</p>
             </div>
           )}
         </div>
