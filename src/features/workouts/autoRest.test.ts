@@ -16,7 +16,7 @@ describe('Auto rest', () => {
   })
 
   it('gives 30 s more after a set to failure', () => {
-    expect(autoRest(ex('Barbell Back Squat'), true)).toEqual({ seconds: 180, why: 'Heavy lift · failure' })
+    expect(autoRest(ex('Barbell Back Squat'), true)).toEqual({ seconds: 180, why: 'Heavy lift, failure' })
     expect(autoRest(ex('Leg Extension'), true)?.seconds).toBe(120)
   })
 
@@ -49,7 +49,7 @@ describe('Auto rest', () => {
   })
 
   it('rests as after failure once the last drop set is done, or after a set marked to failure', () => {
-    expect(restAfterSet(bench([row({ failure: true }), row({ kind: 'drop' })]), 1, 90, true)).toEqual({ seconds: 180, why: 'Heavy lift · failure' })
+    expect(restAfterSet(bench([row({ failure: true }), row({ kind: 'drop' })]), 1, 90, true)).toEqual({ seconds: 180, why: 'Heavy lift, failure' })
     expect(restAfterSet(bench([row({ failure: true }), row()]), 0, 90, true)?.seconds).toBe(180)
     expect(restAfterSet(bench([row({ failure: true })]), 0, 90, false)?.seconds).toBe(75) // switched off: the exercise's own time
   })

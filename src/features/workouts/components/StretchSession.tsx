@@ -1,5 +1,6 @@
-import { Check, Pause, Play, SkipBack, SkipForward } from 'lucide-react'
+import { Pause, Play, SkipBack, SkipForward } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import Peak from './Peak'
 import SectionHeader from '@/components/SectionHeader'
 import type { Exercise } from '@/types'
 import { extraOn } from '@/features/settings/extras'
@@ -32,9 +33,9 @@ export default function StretchSession({ onShowInfo, onFinish }: Props) {
   if (phase.kind === 'done' || !at || !draft.blocks[at.b]) {
     const skipped = nextHold(draft) != null
     return (
-      <div className="flex flex-col items-center gap-3 rounded-3xl bg-card px-6 py-10 text-center">
-        <span className="flex size-14 items-center justify-center rounded-full bg-primary/15 text-primary"><Check size={28} strokeWidth={2.5} /></span>
-        <p className="text-lg font-semibold">{skipped ? 'That’s the end of the list' : 'All stretches done'}</p>
+      <div className="flex flex-col items-center gap-2 px-6 py-14 text-center">
+        <Peak width={112} height={70} className="mb-4 text-primary" />
+        <p className="font-heading text-2xl font-bold">{skipped ? 'That’s the end of the list' : 'All stretches done'}</p>
         <p className="text-sm text-muted-foreground">{skipped ? 'Some holds were skipped. Go back to them, or finish as it is.' : 'Finish to save the session.'}</p>
         <div className="mt-2 flex gap-2">
           {skipped && <Button variant="secondary" onClick={resume}>Go back to them</Button>}
@@ -55,7 +56,7 @@ export default function StretchSession({ onShowInfo, onFinish }: Props) {
   return (
     <div className="flex flex-col gap-5">
       <div className="text-center">
-        <p className="text-xs text-muted-foreground">Stretch {at.b + 1} of {draft.blocks.length} · about {minutes} min left</p>
+        <p className="text-sm text-muted-foreground">Stretch {at.b + 1} of {draft.blocks.length}, about {minutes} min left</p>
         <button type="button" onClick={() => onShowInfo(block.exercise)} className="mt-2 font-heading text-2xl font-bold leading-tight">
           {block.exercise.name}
         </button>
@@ -83,34 +84,36 @@ export default function StretchSession({ onShowInfo, onFinish }: Props) {
         </button>
       </div>
       {phase.kind === 'ready' && (
-        <p className="-mt-2 text-center text-xs text-muted-foreground">
+        <p className="-mt-2 text-balance text-center text-sm text-muted-foreground">
           {extraOn('stretchSounds', settings?.extras) ? 'It chimes when a hold ends and starts the next one by itself.' : 'It starts the next hold by itself.'}
         </p>
       )}
 
       <RoutineNote text={block.routineNote} />
       {block.exercise.instructions && (
-        <p className="rounded-3xl bg-card p-4 text-sm leading-relaxed text-muted-foreground">{block.exercise.instructions}</p>
+        <p className="text-sm leading-relaxed text-muted-foreground">{block.exercise.instructions}</p>
       )}
 
       {upNext.length > 0 && (
-        <div className="flex flex-col gap-2">
+        <section className="flex flex-col gap-3">
           <SectionHeader>Up next</SectionHeader>
-          {upNext.map(({ block: b, i }) => (
-            <button
-              key={`${b.exercise.uuid}-${i}`}
-              type="button"
-              onClick={() => {
-                jump(i)
-                window.scrollTo({ top: 0, behavior: 'smooth' })
-              }}
-              className="flex items-center justify-between gap-3 rounded-2xl bg-card px-4 py-3 text-left"
-            >
-              <span className="truncate font-medium">{b.exercise.name}</span>
-              <span className="shrink-0 text-sm text-muted-foreground">{holdLength(draft, { b: i, s: 0 })} s × {b.sets.length}</span>
-            </button>
-          ))}
-        </div>
+          <div className="rows overflow-hidden rounded-3xl bg-card">
+            {upNext.map(({ block: b, i }) => (
+              <button
+                key={`${b.exercise.uuid}-${i}`}
+                type="button"
+                onClick={() => {
+                  jump(i)
+                  window.scrollTo({ top: 0, behavior: 'smooth' })
+                }}
+                className="press-row flex min-h-14 w-full items-center justify-between gap-3 text-left"
+              >
+                <span className="truncate font-medium">{b.exercise.name}</span>
+                <span className="shrink-0 text-sm text-muted-foreground">{holdLength(draft, { b: i, s: 0 })} s × {b.sets.length}</span>
+              </button>
+            ))}
+          </div>
+        </section>
       )}
     </div>
   )

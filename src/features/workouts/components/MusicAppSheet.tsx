@@ -20,13 +20,13 @@ export default function MusicAppSheet({ open, onOpenChange, current, onPick }: P
           <SheetTitle className="text-xl">Your music app</SheetTitle>
           <SheetDescription>The music button on the workout screen opens it. Change it any time in Settings → Workouts.</SheetDescription>
         </SheetHeader>
-        <div className="flex flex-col gap-1 pb-safe pt-3">
+        <div className="flex flex-col gap-1 pb-safe pt-3 work:rows work:-mx-5 work:mt-3 work:gap-0 work:py-0">
           {musicAppsHere().map(app => (
             <button
               key={app.id}
               type="button"
               onClick={() => onPick(app)}
-              className={cn('flex min-h-12 items-center justify-between rounded-2xl px-4 text-left transition-colors hover:bg-accent', app.id === current && 'bg-accent')}
+              className={cn('flex min-h-12 items-center justify-between rounded-2xl px-4 text-left transition-colors hover:bg-accent work:min-h-14 work:rounded-none work:px-5 work:hover:bg-transparent', app.id === current && 'bg-accent work:bg-transparent')}
             >
               <span className="font-medium">{app.name}</span>
               {app.id === current && <Check size={18} className="text-primary" />}

@@ -48,7 +48,7 @@ export function aimTag({ kind, fill }: ProgressHint, unit: WeightUnit = 'kg'): A
 }
 
 export interface ExerciseAim {
-  /** Last time's sets in a line, as a done exercise reads in the workout: "64 kg × 9 · 8 · 7". */
+  /** Last time's sets in a line, much as a done exercise reads in the workout: "64 kg × 9 · 8 · 7". */
   last?: string
   /** A machine done at another gym but never at this one (gyms.ts). */
   newHere?: boolean
@@ -66,7 +66,7 @@ function lastLine(block: BlockDraft): string | undefined {
     kind: s.kind ?? undefined,
     done: true,
   }))
-  return sets?.length ? blockLine({ ...block, sets }) : undefined
+  return sets?.length ? blockLine({ ...block, sets }, ' · ') : undefined
 }
 
 /**

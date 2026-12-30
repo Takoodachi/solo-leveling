@@ -34,7 +34,6 @@ export default function GymPill({ plain = false }: { plain?: boolean }) {
 
   return (
     <>
-      <span aria-hidden>·</span>
       <button
         type="button"
         onClick={() => setOpen(true)}
@@ -46,30 +45,31 @@ export default function GymPill({ plain = false }: { plain?: boolean }) {
         <ChevronDown size={11} className="shrink-0" />
       </button>
       <Sheet open={open} onOpenChange={setOpen}>
-        <SheetContent side="bottom" className="max-h-[90dvh] overflow-y-auto px-4">
+        <SheetContent side="bottom" className="max-h-[90dvh] overflow-y-auto">
           <SheetHeader className="text-left">
-            <SheetTitle className="text-xl">Which gym?</SheetTitle>
+            <SheetTitle>Which gym?</SheetTitle>
             <SheetDescription>
               Machines and cables keep their own weights at each gym, so their numbers come from your last session there. Free weights are the same everywhere.
             </SheetDescription>
           </SheetHeader>
-          <div className="flex flex-col gap-1 pb-safe pt-3">
+          <div className="rows -mx-5 mt-3">
             {gyms.map(g => (
               <button
                 key={g.id}
                 type="button"
                 onClick={() => void pick(g.id)}
-                className={cn('flex min-h-12 items-center justify-between gap-3 rounded-2xl px-4 text-left transition-colors hover:bg-accent', g.id === current && 'bg-accent')}
+                aria-pressed={g.id === current}
+                className="press-row flex min-h-14 w-full items-center justify-between gap-3 text-left"
               >
                 <span className="min-w-0">
                   <span className="block truncate font-medium">{g.name}</span>
-                  {g.id === ranked && <span className="block text-xs text-muted-foreground">Its machines count for ranks</span>}
+                  {g.id === ranked && <span className="block text-sm text-muted-foreground">Its machines count for ranks</span>}
                 </span>
                 {g.id === current && <Check size={18} className="shrink-0 text-primary" />}
               </button>
             ))}
-            <p className="px-4 pt-2 text-xs text-muted-foreground">Add, rename or remove gyms in Settings → Workouts.</p>
           </div>
+          <p className="mt-3 text-sm text-muted-foreground">Add, rename or remove gyms in Settings, under Workouts.</p>
         </SheetContent>
       </Sheet>
     </>

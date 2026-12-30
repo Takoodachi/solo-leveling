@@ -1,14 +1,14 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { Timer } from 'lucide-react'
-import { formatDuration } from '@/lib/format'
+import { formatClock } from '@/lib/cardio'
 import type { Edge } from '../workoutLayout'
 import { useRestLeft } from '../hooks/useRestLeft'
+import RestSlope from './RestSlope'
 
 interface Props {
   /** When the running rest ends; null with none running. */
   endAt: number | null
   totalSeconds: number
-  /** What Auto rest picked it from ("Heavy lift · failure"), under the clock. */
+  /** What Auto rest picked it from ("Heavy lift, failure"), under the clock. */
   why?: string
   onAdjust: (delta: number) => void
   onSkip: () => void
@@ -35,20 +35,15 @@ export default function RestBanner({ endAt, totalSeconds, why, onAdjust, onSkip,
           role="timer"
           aria-live="polite"
         >
-          <div className="h-1 bg-secondary">
-            {/* Scaled, not resized: it moves the whole rest long, and a width would have the page laid out and painted again on every frame of it */}
-            <div className="h-full origin-left bg-primary transition-transform duration-300 ease-linear" style={{ transform: `scaleX(${pct})` }} />
-          </div>
-          <div className="flex items-center gap-3 p-3">
-            <Timer size={20} className="ml-1 text-primary" />
+          <RestSlope left={pct} className="mx-4 mt-3" />
+          <div className="flex items-center gap-2 px-4 pb-3 pt-2">
             <div className="min-w-0 flex-1">
-              <p className="text-[0.6875rem] uppercase tracking-wider text-muted-foreground">Rest</p>
-              <p className="font-heading text-2xl font-bold tabular-nums leading-none">{formatDuration(secondsLeft)}</p>
-              {why && <p className="mt-1 truncate text-[0.6875rem] text-muted-foreground">{why}</p>}
+              <p className="font-heading text-[2.125rem] font-bold leading-none tracking-tight tabular-nums">{formatClock(secondsLeft / 60)}</p>
+              <p className="mt-1 truncate text-sm text-muted-foreground">{why || 'Rest'}</p>
             </div>
-            <button type="button" onClick={() => onAdjust(-15)} className="h-10 rounded-full bg-secondary px-3 text-sm font-semibold">−15</button>
-            <button type="button" onClick={() => onAdjust(15)} className="h-10 rounded-full bg-secondary px-3 text-sm font-semibold">+15</button>
-            <button type="button" onClick={onSkip} className="h-10 rounded-full bg-foreground px-4 text-sm font-semibold text-background">Skip</button>
+            <button type="button" onClick={() => onAdjust(-15)} className="press h-11 rounded-full bg-secondary px-3 text-sm font-semibold">−15</button>
+            <button type="button" onClick={() => onAdjust(15)} className="press h-11 rounded-full bg-secondary px-3 text-sm font-semibold">+15</button>
+            <button type="button" onClick={onSkip} className="press h-11 rounded-full bg-secondary px-4 text-sm font-semibold">Skip</button>
           </div>
         </motion.div>
       )}

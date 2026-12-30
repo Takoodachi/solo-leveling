@@ -16,10 +16,11 @@ const Toaster = ({ ...props }: ToasterProps) => {
         classNames: {
           // pointer-events-auto: an open dialog switches them off for everything outside it
           toast:
-            "group toast pointer-events-auto group-[.toaster]:bg-background group-[.toaster]:text-foreground group-[.toaster]:border-border group-[.toaster]:shadow-lg",
+            "group toast pointer-events-auto group-[.toaster]:bg-background group-[.toaster]:text-foreground group-[.toaster]:border-border group-[.toaster]:shadow-lg work:!rounded-2xl work:!border-foreground/10 work:!bg-popover work:!text-sm work:!shadow-xl",
+          title: "work:!font-semibold",
           description: "group-[.toast]:text-muted-foreground",
           actionButton:
-            "group-[.toast]:bg-primary group-[.toast]:text-primary-foreground",
+            "group-[.toast]:bg-primary group-[.toast]:text-primary-foreground work:!h-9 work:!bg-transparent work:!px-2 work:!text-sm work:!font-semibold work:!text-primary",
           cancelButton:
             "group-[.toast]:bg-muted group-[.toast]:text-muted-foreground",
         },

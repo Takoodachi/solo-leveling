@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import { cn } from '@/lib/utils'
@@ -14,7 +14,7 @@ import { parsePositive } from '@/features/workouts/types'
 import { replacementBlock } from '@/features/workouts/replaceExercise'
 import { setModeFor } from '@/lib/workoutMath'
 import ExercisePickerSheet from '@/features/workouts/components/ExercisePickerSheet'
-import ExerciseInfoSheet from '@/features/workouts/components/ExerciseInfoSheet'
+import WorkoutInfoSheet from '@/features/workouts/components/WorkoutInfoSheet'
 import FinishWorkoutDialog from '@/features/workouts/components/FinishWorkoutDialog'
 import DiscardWorkoutDialog from '@/features/workouts/components/DiscardWorkoutDialog'
 import CustomizeWorkoutSheet from '@/features/workouts/components/CustomizeWorkoutSheet'
@@ -54,6 +54,11 @@ export default function ActiveWorkoutPage() {
 
   // Keep the screen on for the whole session.
   useWakeLock(!!draft && !editing)
+  // This screen has a look of its own (index.css, data-workout). On <html>: its sheets and dialogs are drawn outside it
+  useLayoutEffect(() => {
+    document.documentElement.dataset.workout = ''
+    return () => { delete document.documentElement.dataset.workout }
+  }, [])
   // Finished (saved, or an edit called off): the draft stays until this screen is gone, so it
   // never draws an empty frame on its way out
   useEffect(() => () => dropFinished(), [])
@@ -156,7 +161,7 @@ export default function ActiveWorkoutPage() {
           title={replacing ? `Replace ${replacing.exercise.name}` : 'Replace exercise'}
           initialCategory={replacing?.exercise.category}
         />
-        <ExerciseInfoSheet exercise={info} onClose={() => setInfo(null)} />
+        <WorkoutInfoSheet exercise={info} onClose={() => setInfo(null)} />
         <CustomizeWorkoutSheet open={customizeOpen} onOpenChange={setCustomizeOpen} />
 
         <FinishWorkoutDialog

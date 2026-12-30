@@ -143,7 +143,7 @@ export function useLiftCard({ block, blockIdx, onSetDone, liftRank, rankContext,
     const up = rankUpFromSet(block.exercise.uuid, kgSets[setIdx], others, liftRank, rankCtx)
     if (!up) return
     toast(up.from ? `Rank up! ${up.to.label}` : `Ranked ${up.to.label}`, {
-      description: up.from ? `${block.exercise.name} · was ${up.from.label}` : block.exercise.name,
+      description: up.from ? `${block.exercise.name}, was ${up.from.label}` : block.exercise.name,
       icon: <RankBadge tier={up.to.tier.key} size={28} />,
     })
   }

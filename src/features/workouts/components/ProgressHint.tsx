@@ -22,13 +22,13 @@ interface Props {
 export function CompactHint({ hint, onUse }: Omit<Props, 'className'>) {
   const [full, setFull] = useState(false)
   return (
-    <div className="mt-2.5 flex items-start gap-2 text-[0.8125rem] leading-snug">
+    <div className="mt-2.5 flex items-start gap-2 text-sm leading-snug">
       <HintIcon kind={hint.kind} size={15} className="mt-0.5 text-primary" />
       <button type="button" onClick={() => setFull(!full)} aria-expanded={full} className={cn('min-w-0 flex-1 text-left', !full && 'line-clamp-2')}>
         <b>{hint.title}.</b> <span className="text-foreground/75">{hint.why}</span>
       </button>
       {onUse && (
-        <button type="button" onClick={onUse} className="relative h-8 shrink-0 rounded-full bg-secondary px-3.5 text-xs font-semibold after:absolute after:-inset-1.5 hover:bg-accent">
+        <button type="button" onClick={onUse} className="relative h-8 shrink-0 rounded-full bg-secondary px-3.5 text-sm font-semibold after:absolute after:-inset-1.5 hover:bg-accent">
           Use
         </button>
       )}
@@ -42,11 +42,11 @@ export default function ProgressHint({ hint, onUse, className }: Props) {
     <div className={cn('mb-3 flex items-center gap-3 rounded-2xl bg-primary/10 px-3 py-2', className)}>
       <HintIcon kind={hint.kind} size={16} className="text-primary" />
       <div className="min-w-0 flex-1">
-        <p className="text-sm font-semibold leading-tight">{hint.title}</p>
-        <p className="mt-0.5 text-xs text-muted-foreground">{hint.why}</p>
+        <p className="text-sm font-semibold leading-tight work:text-base work:leading-tight">{hint.title}</p>
+        <p className="mt-0.5 text-xs text-muted-foreground work:text-sm">{hint.why}</p>
       </div>
       {onUse && (
-        <button type="button" onClick={onUse} className="h-9 shrink-0 rounded-full bg-secondary px-3 text-xs font-semibold hover:bg-accent">
+        <button type="button" onClick={onUse} className="h-9 shrink-0 rounded-full bg-secondary px-3 text-sm font-semibold hover:bg-accent">
           Use
         </button>
       )}

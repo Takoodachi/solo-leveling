@@ -9,6 +9,15 @@ export default {
   ],
   theme: {
     extend: {
+      // Tailwind's own sizes, except while the workout screen is up: it has its own (index.css, data-workout)
+      fontSize: {
+        sm: ['var(--text-sm, 0.875rem)', '1.25rem'],
+        base: ['1rem', 'var(--leading-base, 1.5rem)'],
+        lg: ['var(--text-lg, 1.125rem)', 'var(--leading-lg, 1.75rem)'],
+        xl: ['1.25rem', 'var(--leading-lg, 1.75rem)'],
+        '2xl': ['var(--text-2xl, 1.5rem)', 'var(--leading-2xl, 2rem)'],
+        '4xl': ['var(--text-4xl, 2.25rem)', 'var(--leading-4xl, 2.5rem)'],
+      },
       fontFamily: {
         sans: ['"Inter Variable"', 'system-ui', '-apple-system', 'sans-serif'],
         heading: ['"Outfit Variable"', '"Inter Variable"', 'system-ui', 'sans-serif'],
@@ -79,5 +88,9 @@ export default {
       },
     },
   },
-  plugins: [require('tailwindcss-animate')],
+  plugins: [
+    require('tailwindcss-animate'),
+    // work:… = only on the workout screen, its sheets and dialogs included (index.css, data-workout)
+    ({ addVariant }) => addVariant('work', ':root[data-workout] &'),
+  ],
 }
